@@ -690,17 +690,6 @@
 
   </xsl:template>
 
-  <xsl:stylesheet version="3.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-    xmlns:xs="http://www.w3.org/2001/XMLSchema"
-    xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
-    xmlns:rel="http://schemas.openxmlformats.org/package/2006/relationships"
-
-    xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"
-
-    xmlns="http://www.w3.org/1999/xhtml" xmlns:xsw="http://coko.foundation/xsweet"
-    exclude-result-prefixes="#all">
-
-
     <xsl:template match="w:tc">
       <td>
 
@@ -977,7 +966,4 @@
 
     </xsl:variable>
 
-
-
-  </xsl:stylesheet>
 </xsl:stylesheet>
