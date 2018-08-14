@@ -31,6 +31,8 @@
   <xsl:variable name="footnotes-file" select="resolve-uri('footnotes.xml', document-uri(/))"/>
   <xsl:variable name="styles-file"    select="resolve-uri('styles.xml',    document-uri(/))"/>
   <xsl:variable name="rels-file"      select="resolve-uri('_rels/document.xml.rels',    document-uri(/))"/>
+  <xsl:variable name="docx-base"  select="resolve-uri('.',  document-uri(/))"/>
+
   <!-- We have no interest in stylesWithEffects.xml. -->
 
   <!--<xsl:variable name="endnotes-file" select="'x'"/>
@@ -756,7 +758,7 @@
     <img>
       <!-- If we can, we will grab the target of an external link -->
       <xsl:for-each select="key('rels-by-id',@r:embed,$relations-doc)">
-        <xsl:attribute name="src" select="@Target"/>
+        <xsl:attribute name="src" select="concat($docx-base,@Target)"/>
       </xsl:for-each>
     </img>
   </xsl:template>
@@ -767,7 +769,7 @@
     <img>
       <!-- If we can, we will grab the target of an external link -->
       <xsl:for-each select="key('rels-by-id',@r:id,$relations-doc)">
-        <xsl:attribute name="src" select="@Target"/>
+        <xsl:attribute name="src" select="concat($docx-base,@Target"/>
       </xsl:for-each>
     </img>
   </xsl:template>
