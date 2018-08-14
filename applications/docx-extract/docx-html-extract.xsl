@@ -769,7 +769,7 @@
     <img>
       <!-- If we can, we will grab the target of an external link -->
       <xsl:for-each select="key('rels-by-id',@r:id,$relations-doc)">
-        <xsl:attribute name="src" select="concat($docx-base,@Target"/>
+        <xsl:attribute name="src" select="concat($docx-base,@Target)"/>
       </xsl:for-each>
     </img>
   </xsl:template>
