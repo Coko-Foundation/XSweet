@@ -187,9 +187,9 @@
 		    </menclose>
 	  </xsl:template>
 
-	  <xsl:template match="*">
+	  <!-- <xsl:template match="*">
 		    <xsl:apply-templates select="*"/>
-	  </xsl:template>
+	  </xsl:template> -->
 
 		<xsl:template match="node() | @*">
 	    <xsl:copy>
