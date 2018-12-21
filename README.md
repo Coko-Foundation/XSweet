@@ -11,9 +11,9 @@
 |XSweet             |Capture end- and footnotes as linked HTML      |               |&#x2714; |XSweet/XSweet#2, XSweet/XSweet#22|
 |Editoria Typescript|Preserve note linkages for Wax                 |               |&#x2714; |XSweet/editoria_typescript#8|
 |XSweet             |Recreate Word tables as HTML                   |               |&#x2714; |XSweet/XSweet#66|
-|Editoria Typescript|Handle tables in Wax                           |               |         |     |
+|Editoria Typescript|Handle tables in Wax                           |&#x2714;       |         |     |
 |XSweet             |Basic list HTML representation                 |               |&#x2714; |XSweet/XSweet#106|
-|XSweet             |Capture list type (unordered, numbered, etc.)  |               |         |     |
+|XSweet             |Capture list type (unordered, numbered, etc.)  |&#x2714;       |         |     |
 |HTMLevator         |Heading inferrer                               |               |&#x2714; |XSweet/HTMLevator/#13|
 |HTMLevator         |Heading inferencer Word style improvements     |               |         |XSweet/HTMLevator/#14|
 |HTMLevator         |Plain-text output                              |               |&#x2714; |XSweet/HTMLevator/#12|
@@ -22,9 +22,10 @@
 |HTMLevator         |Support customized transformations             |               |&#x2714; |     |
 |XSweet             |Extract images to HTML; store image files      |no but priority|         |XSweet/XSweet#110|
 |Editoria Typescript|Convert image references for porting to Wax    |no but priority|         |     |
-|XSweet             |Capture Math (possibly multipe formats)        |no but priority|         |     |
+|XSweet             |Capture Math (possibly multipe formats)        |&#x2714; OMML supported  |         |XSweet/XSweet#154     |
 |XSweet             |Support auto-generated fields                  |               |         |XSweet/XSweet#98|
 |XSweet             |Support for language features                  |               |         |     |
+|XSweet             |Support for multiple citation formats          |no but priority|         |     |
 
 For full XSweet documentation, visit http://xsweet.coko.foundation/xsweet-core.
 
