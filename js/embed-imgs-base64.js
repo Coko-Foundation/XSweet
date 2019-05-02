@@ -19,7 +19,7 @@ const base64Encode = file => {
 const ogImgEls = htmlFile.match(/<img src="file:.*?">/g);
 // create corresponding array of img paths
 const imgPaths = ogImgEls.map(function(el) {
-  return el.slice(15, el.length - 2);
+  return el.slice(15, el.lastIndexOf('"'));
 });
 
 // swap out img path elements with inline base64 picture elements
