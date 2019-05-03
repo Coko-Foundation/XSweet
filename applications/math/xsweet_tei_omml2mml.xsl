@@ -9,6 +9,7 @@
 		xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"
 		version="3.0"
                 exclude-result-prefixes="m w">
+	<xsl:output indent="no"/>
 	<!-- %% Global Definitions -->
 
 	<!-- Every single unicode character that is recognized by OMML as an operator -->
