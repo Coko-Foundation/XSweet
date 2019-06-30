@@ -27,6 +27,6 @@
 |XSweet             |Support for language features                  |               |         |     |
 |XSweet             |Support for multiple citation formats          |no but priority|         |     |
 
-For full XSweet documentation, visit http://xsweet.coko.foundation/xsweet-core.
+For full XSweet documentation, visit https://xsweet.org/xsweet-core/.
 
 Check out the other XSweet tools at https://gitlab.coko.foundation/XSweet.
