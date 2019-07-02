@@ -254,9 +254,9 @@ Note that inline styling information isn't removed even if it is copied to a hig
 ## <a name="lists"></a>Lists
 Lists are promoted according to the `xsweet-list-level` property, extracted from the MS Word <`w:ilvl w:val=[integer]>` property. Each list item becomes a `<li>` with  a `<p>` inside it. XSweet currently extracts all lists as unordered lists.
 
-### `PROMOTE-lists.xsl`<strong>``</strong>
+### `PROMOTE-lists.xsl`
 A wrapper that runs `mark-lists.xsl` then `itemize-lists.xsl` in sequence
-##### `mark-lists.xsl`<strong>``</strong>
+##### `mark-lists.xsl`
 Wraps elements that have the `xsweet-list-level` property in a wrapper to mark them as lists, grouping and nesting according to `xsweet-list-level` value.
 
 ### `itemize-lists.xsl`
@@ -312,8 +312,9 @@ Extracted MathML in Firefox:
 ## <a name="rinse"></a>Final Rinse
 `html-polish/final-rinse.xml`
 The last step in the XSweet pipeline targeting HTML (except serialization to HTML if desired):
-* Removes redundant inline tags (e.g. <code><b></code>, <code><i></code>, <code><u></code>) that are expressed instead as CSS `style` attributes
-* Inserts placeholder comments into empty <code><div></code>s and <code><p></code>s to ensure they are retained
+<ul>
+* Removes redundant inline tags (e.g. <b>, <i>, <u>) that are expressed instead as CSS `style` attributes
+* Inserts placeholder comments into empty <div>s and <p>s to ensure they are retained
 * Removes extraneous noise from endnote and footnote references
 * When possible, removes redundant styling repeated on child elements
 
