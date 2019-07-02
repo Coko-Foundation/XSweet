@@ -311,10 +311,10 @@ Extracted MathML in Firefox:
 
 ## <a name="rinse"></a>Final Rinse
 `html-polish/final-rinse.xml`
+
 The last step in the XSweet pipeline targeting HTML (except serialization to HTML if desired):
-<ul>
-* Removes redundant inline tags (e.g. <b>, <i>, <u>) that are expressed instead as CSS `style` attributes
-* Inserts placeholder comments into empty <div>s and <p>s to ensure they are retained
+* Removes redundant inline tags (e.g. `<b>`, `<i>`, `<u>`) that are expressed instead as CSS `style` attributes
+* Inserts placeholder comments into empty `<div>`s and `<p>`s to ensure they are retained
 * Removes extraneous noise from endnote and footnote references
 * When possible, removes redundant styling repeated on child elements
 
