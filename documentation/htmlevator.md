@@ -7,14 +7,14 @@ HTMLevator is a series of enhancement utilities for improving HTML documents. Th
 
 ## Contents
 * [Heading promotion](#heading)
-  * [Formatting-based analysis](#format-based")
-  * [Outline-level heading promotion](#outline-based")
-  * [Custom configuration](#custom-hp")
+  * [Formatting-based analysis](#format-based)
+  * [Outline-level heading promotion](#outline-based)
+  * [Custom configuration](#custom-hp)
 * [Plain text URL linking](#url)
 * [Plain text list tagging](#list-detection)
 * [Copyediting cleanup](#ucp)
-  * [ucp-text-macros.xsl](#text-cleanup")
-  * [ucp-mappings.xsl](#ucp-mappings")
+  * [ucp-text-macros.xsl](#text-cleanup)
+  * [ucp-mappings.xsl](#ucp-mappings)
 * [Custom transformations (experimental)](#custom-trans)
 * [Section inferrer (experimental)](#sections)
 

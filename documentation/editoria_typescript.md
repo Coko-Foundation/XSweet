@@ -98,5 +98,5 @@ Note that we have made the decision convert underlining to italics. Wax does not
 * Inline markup on whitespace only (spaces, tabs) is removed, e.g. `<b> <b>`
 * `tabs` are removed: `<span class="tab">`
 * Paragraphs or headings with only whitespace or no content at all are removed, e.g. `<p></p>`, `<p> </p>`, `<h1></h1>`
-* Internal-to-Word bookmarks are removed - [see this example](xsweet-core.md/#links)
+* Internal-to-Word bookmarks are removed - [see this example](xsweet_core.md#links)
 * `<head><style>` tag is removed
