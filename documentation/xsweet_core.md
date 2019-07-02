@@ -312,14 +312,12 @@ Extracted MathML in Firefox:
 ## <a name="rinse"></a>Final Rinse
 `html-polish/final-rinse.xml`
 The last step in the XSweet pipeline targeting HTML (except serialization to HTML if desired):
-<ul>
-* Removes redundant inline tags (e.g. `<b>`, `<i>`, `<u>`) that are expressed instead as CSS `style` attributes
-* Inserts placeholder comments into empty `<div>`s and `<p>`s to ensure they are retained
+* Removes redundant inline tags (e.g. <code><b></code>, <code><i></code>, <code><u></code>) that are expressed instead as CSS `style` attributes
+* Inserts placeholder comments into empty <code><div></code>s and <code><p></code>s to ensure they are retained
 * Removes extraneous noise from endnote and footnote references
 * When possible, removes redundant styling repeated on child elements
-</ul>
-<a name="additional"></a>
-## Additional XSL sheets
+
+## <a name="additional"></a>Additional XSL sheets
 
 ### <a name="css"></a>`css-abstract`
 An XSL sheet that attempts to abstract style information specified on HTML tags into classes with similar formatting. This sheet is experimental and not actively maintained. For our purposes, it turns out having style information specified at a lower level enables much better analysis in other steps (e.g. heading promotion).
