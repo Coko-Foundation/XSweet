@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<x:description xmlns:x="http://www.jenitennison.com/xslt/xspec"
+               xmlns="http://www.w3.org/1999/xhtml"
+               stylesheet="../join-elements.xsl">
+
+  <x:scenario label="adjacent repeat tags">
+    <x:context>
+      <p style="text-align: center">
+        <b>Part I: </b><b>United</b><b> and </b><b>Divided</b>
+      </p>
+    </x:context>
+    <x:expect label="should be joined">
+      <p style="text-align: center">
+        <b>Part I: United and Divided</b>
+      </p>
+    </x:expect>
+  </x:scenario>
+
+  <x:scenario label="divs, ps, and tabs">
+    <x:context>
+      <p>paragraph paragraph</p>
+      <p>paragraph paragraph</p>
+      <p><tab/><tab/></p>
+      <div>divs</div><div> on divs</div>
+    </x:context>
+    <x:expect label="should not be joined">
+      <p>paragraph paragraph</p>
+      <p>paragraph paragraph</p>
+      <p><tab/><tab/></p>
+      <div>divs</div><div> on divs</div>
+    </x:expect>
+  </x:scenario>
+</x:description>
