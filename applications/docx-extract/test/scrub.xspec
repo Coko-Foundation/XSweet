@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<x:description xmlns:x="http://www.jenitennison.com/xslt/xspec"
+               xmlns="http://www.w3.org/1999/xhtml"
+               stylesheet="../scrub.xsl">
+
+  <x:scenario label="kern, iCs, lang, vertAlign, noProof, and position tags">
+    <x:context>
+      <p><kern>Szanton</kern></p>
+      <p><iCs>Beyan</iCs></p>
+      <p><lang>c'est</lang></p>
+      <p><vertAlign> This is a reference and addendum to jazz scholar </vertAlign></p>
+      <noProof><p>Szanton</p></noProof>
+      <p><position>Nik D</position><position>ouglas, </position>Szanton</p>
+    </x:context>
+    <x:expect label="should be removed">
+      <p>Szanton</p>
+      <p>Beyan</p>
+      <p>c'est</p>
+      <p> This is a reference and addendum to jazz scholar </p>
+      <p>Szanton</p>
+      <p>Nik Douglas, Szanton</p>
+    </x:expect>
+  </x:scenario>
+
+  <x:scenario label="empty inline elements">
+    <x:context>
+      <p>cars can go <b></b>real <i></i>fast</p>
+    </x:context>
+    <x:expect label="should be removed">
+      <p>cars can go real fast</p>
+    </x:expect>
+  </x:scenario>
+
+  <x:scenario label="formatting applied to ws only">
+    <x:context>
+      <p>the<b> </b>real<i> </i>deal</p>
+    </x:context>
+    <x:expect label="should be removed">
+      <p>the real deal</p>
+    </x:expect>
+  </x:scenario>
+
+
+
+</x:description>
