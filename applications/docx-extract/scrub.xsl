@@ -41,6 +41,11 @@
 
   <!-- Remove any 'p' element that has nothing but whitespace. -->
   <!--<xsl:template match="p[not(matches(.,'\S'))]"/>-->
+  
+  <!-- Remove any inline formatting on only whitespace. -->
+  <xsl:template match="p//*[(matches(.,'\s'))]">
+    <xsl:apply-templates/>
+  </xsl:template>
 
   <!-- We're going to keep 'tab' although invalid in the target - since it is too early to expand (presumably to tab/ws) -->
   <xsl:template match="tab" priority="99">
