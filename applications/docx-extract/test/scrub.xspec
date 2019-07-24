@@ -32,10 +32,10 @@
   </x:scenario>
 
   <x:scenario label="formatting applied to ws only">
-    <x:context>
+    <x:context xml:space="preserve">
       <p>the<b> </b>real<i> </i>deal</p>
     </x:context>
-    <x:expect label="should be removed">
+    <x:expect label="should be removed" xml:space="preserve">
       <p>the real deal</p>
     </x:expect>
   </x:scenario>
