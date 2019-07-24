@@ -43,7 +43,7 @@
   <!--<xsl:template match="p[not(matches(.,'\S'))]"/>-->
   
   <!-- Remove any inline formatting on only whitespace. -->
-  <xsl:template match="p//*[(matches(.,'\s'))]">
+  <xsl:template match="p//*[not(matches(.,'\S'))]">
     <xsl:apply-templates/>
   </xsl:template>
 
