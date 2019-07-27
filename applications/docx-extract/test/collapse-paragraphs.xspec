@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<x:description xmlns:x="http://www.jenitennison.com/xslt/xspec"
+               xmlns="http://www.w3.org/1999/xhtml"
+               stylesheet="../collapse-paragraphs.xsl">
+
+  <x:scenario label="whole-para formatting as child element style attributes">
+    <x:context>
+      <p style="color: blue">
+        <span style="font-weight: bold">blue bold text</span>
+      </p>
+    </x:context>
+    <x:expect label="gets picked up by parent p style attributes">
+      <p style="color: blue; font-weight: bold">
+        <span style="font-weight: bold">blue bold text</span>
+      </p>
+    </x:expect>
+  </x:scenario>
+
+  <x:scenario label="whole-para formatting as inline tags">
+    <x:context>
+      <p style="color: blue">
+        <b>blue bold text</b>
+      </p>
+      <p style="color: blue">
+        <i>blue bold text</i>
+      </p>
+      <p style="color: blue">
+        <u>blue bold text</u>
+      </p>
+    </x:context>
+    <x:expect label="gets picked up by parent p style attributes">
+      <p style="color: blue; font-weight: bold">
+        <b>blue bold text</b>
+      </p>
+      <p style="color: blue; font-style: italic">
+        <i>blue bold text</i>
+      </p>
+      <p style="color: blue; text-decoration: underline">
+        <u>blue bold text</u>
+      </p>
+    </x:expect>
+  </x:scenario>
+
+  <!-- this is commented out in the xsl; (see notes in sheet and issue #140) -->
+  <!-- <x:scenario label="spans with only whole-paragraph style attributes that can be expressed on the p">
+    <x:context>
+
+    </x:context>
+    <x:expect label="get removed">
+
+    </x:expect>
+  </x:scenario> -->
+
+</x:description>
