@@ -802,4 +802,26 @@
     </xsl:copy>
   </xsl:template>
   
+  <xsl:template match="w:ins|w:del">    
+    <xsl:choose>
+          <xsl:when test="name() = 'w:ins'">
+            <ins>
+              <xsl:attribute name="id"><xsl:value-of select="@w:id"/></xsl:attribute>
+              <xsl:attribute name="data-author"><xsl:value-of select="@w:author"/></xsl:attribute>
+              <xsl:attribute name="datetime"><xsl:value-of select="@w:date"/></xsl:attribute>
+              <xsl:attribute name="style"><xsl:text>color:green</xsl:text></xsl:attribute>
+              <xsl:apply-templates />
+            </ins>  
+          </xsl:when>
+          <xsl:otherwise>
+            <del>
+              <xsl:attribute name="id"><xsl:value-of select="@w:id"/></xsl:attribute>
+              <xsl:attribute name="data-author"><xsl:value-of select="@w:author"/></xsl:attribute>
+              <xsl:attribute name="datetime"><xsl:value-of select="@w:date"/></xsl:attribute>
+              <xsl:attribute name="style"><xsl:text>color:red</xsl:text></xsl:attribute>              
+              <xsl:apply-templates />
+            </del>
+          </xsl:otherwise>
+        </xsl:choose>            
+  </xsl:template>
 </xsl:stylesheet>
