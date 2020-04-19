@@ -1,7 +1,7 @@
 # XSweet - Handle Track Changes
 The objective is to add the functionality to retain the track changes recorded in MS Office Word Open XML documents.
 
-> **Note:** Please refer to [issue 162](https://gitlab.coko.foundation/XSweet/XSweet/issues/162) on Track Changes documented by Alex Theg [@atheg](https://gitlab.coko.foundation/atheg)
+> **Note:** Please refer to [issue 162](https://gitlab.coko.foundation/XSweet/XSweet/issues/162) on Track Changes documented by  [Alex Theg](https://gitlab.coko.foundation/atheg)
 
 Track changes type:
 1.  Character/Text Changes:
