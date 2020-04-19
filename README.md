@@ -16,3 +16,4 @@ Current Status:
 |--|--|--|
 | Character Changes | Insertion or deletion tag <w:ins> and <w:del> should be transformed to native html tags &lt;ins&gt; and &lt;del&gt; tags respectively | WIP |
 
+
