@@ -12,8 +12,10 @@ Track changes type:
 		Formatting changes are recorded in "w:rPrChange",  all the inline and other formattings should be retained during the transformation.  Development for fomatting changes will start once the development on Character changes is completed.
 
 Current Status:
-|  Type| description  | Status |
-|--|--|--|
+
+| Type | description | Status |
+| ------ | ------ | ------ |
 | Character Changes | Insertion or deletion tag <w:ins> and <w:del> should be transformed to native html tags &lt;ins&gt; and &lt;del&gt; tags respectively | WIP |
+
 
 
