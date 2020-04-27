@@ -26,7 +26,6 @@
 |XSweet             |Support auto-generated fields                  |               |         |XSweet/XSweet#98|
 |XSweet             |Support for language features                  |               |         |     |
 |XSweet             |Support for multiple citation formats          |no but priority|         |     |
-|XSweet             |Handle track changes                           |&#x2714;       |         |XSweet/XSweet#162, XSweet/XSweet#164|
 
 For full XSweet documentation, visit https://xsweet.org/xsweet-core/.
 
