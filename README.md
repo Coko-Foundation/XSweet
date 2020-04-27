@@ -1,21 +1,33 @@
-# XSweet - Handle Track Changes
-The objective is to add the functionality to retain the track changes recorded in MS Office Word Open XML documents.
+# XSweet docx to html extraction and more
 
-> **Note:** Please refer to [issue 162](https://gitlab.coko.foundation/XSweet/XSweet/issues/162) on Track Changes documented by  [Alex Theg](https://gitlab.coko.foundation/atheg)
+*Including extraction of document contents from MS Office Open XML into HTML*
 
-Track changes type:
-1.  Character/Text Changes:
-		Character insertion and deletion are preserved by "w:ins" and "w:del" tags, these tags also holds the informations such as @id, @author and @date-time which should be retained during the transformation. We will utilize the standard html tags &lt;ins&gt; and &lt;del&gt;  respectively.
-		
+## Roadmap
 
-2. Formatting Changes:
-		Formatting changes are recorded in "w:rPrChange",  all the inline and other formattings should be retained during the transformation.  Development for fomatting changes will start once the development on Character changes is completed.
+|Project            |Description                                    |In progress?   |Done     |Issue|
+|:---:              |:---:                                          |:---:          |:---:    |:---:|
+|XSweet             |Inline and class formatting extraction         |               |&#x2714; |XSweet/XSweet#13|
+|XSweet             |Capture hyperlinks from MS Word                |               |&#x2714; |XSweet/XSweet#3|
+|XSweet             |Capture end- and footnotes as linked HTML      |               |&#x2714; |XSweet/XSweet#2, XSweet/XSweet#22|
+|Editoria Typescript|Preserve note linkages for Wax                 |               |&#x2714; |XSweet/editoria_typescript#8|
+|XSweet             |Recreate Word tables as HTML                   |               |&#x2714; |XSweet/XSweet#66|
+|Editoria Typescript|Handle tables in Wax                           |&#x2714;       |         |     |
+|XSweet             |Basic list HTML representation                 |               |&#x2714; |XSweet/XSweet#106|
+|XSweet             |Capture list type (unordered, numbered, etc.)  |&#x2714;       |         |     |
+|HTMLevator         |Heading inferrer                               |               |&#x2714; |XSweet/HTMLevator/#13|
+|HTMLevator         |Heading inferencer Word style improvements     |               |         |XSweet/HTMLevator/#14|
+|HTMLevator         |Plain-text output                              |               |&#x2714; |XSweet/HTMLevator/#12|
+|HTMLevator         |Section inferrer                               |               |&#x2714; |     |
+|HTMLevator         |Copyediting cleanups and mappings              |               |&#x2714; |XSweet/editoria_typescript/issues#21|
+|HTMLevator         |Support customized transformations             |               |&#x2714; |     |
+|XSweet             |Extract images to HTML; store image files      |no but priority|         |XSweet/XSweet#110|
+|Editoria Typescript|Convert image references for porting to Wax    |no but priority|         |     |
+|XSweet             |Capture Math (possibly multipe formats)        |&#x2714; OMML supported  |         |XSweet/XSweet#154     |
+|XSweet             |Support auto-generated fields                  |               |         |XSweet/XSweet#98|
+|XSweet             |Support for language features                  |               |         |     |
+|XSweet             |Support for multiple citation formats          |no but priority|         |     |
+|XSweet             |Handle track changes                           |&#x2714;       |         |XSweet/XSweet#162, XSweet/XSweet#164|
 
-Current Status:
+For full XSweet documentation, visit https://xsweet.org/xsweet-core/.
 
-| Type | description | Status |
-| ------ | ------ | ------ |
-| Character Changes | Insertion or deletion tag <w:ins> and <w:del> should be transformed to native html tags &lt;ins&gt; and &lt;del&gt; tags respectively | Merge Request |
-
-
-
+Check out the other XSweet tools at https://gitlab.coko.foundation/XSweet.
