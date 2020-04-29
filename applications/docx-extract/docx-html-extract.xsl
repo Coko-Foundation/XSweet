@@ -804,10 +804,9 @@
 
   <xsl:template match="w:ins|w:del">    
     <xsl:element name="{local-name()}">
-      <xsl:attribute name="id"          select="@w:id"/>
+      <xsl:attribute name="id"          select="string-join(('tc',@w:id),'-')"/>
       <xsl:attribute name="data-author" select="@w:author"/>
-      <xsl:attribute name="datetime"    select="@w:date"/>
-      <!-- xsl:attribute name="style">color:green</xsl:attribute -->
+      <xsl:attribute name="datetime"    select="@w:date"/>      
       <xsl:apply-templates />
     </xsl:element>
   </xsl:template>
