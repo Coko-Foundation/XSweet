@@ -811,4 +811,73 @@
     </xsl:element>
   </xsl:template>
   
+  <xsl:template match="w:rPrChange" priority="20">
+    <track-change>
+      <xsl:attribute name="id" select="string-join(('tc',./@w:id),'-')" />           
+      <xsl:attribute name="data-author" select="./@w:author" />
+      <xsl:attribute name="datetime" select="@w:date"/>
+      <xsl:choose>
+        <xsl:when test="(count(./parent::node()/child::*) &gt; 1)">
+          <xsl:attribute name="data-status"><xsl:text>add-formatting</xsl:text></xsl:attribute>                  
+        </xsl:when>
+        <xsl:otherwise>
+          <xsl:attribute name="data-status"><xsl:text>delete-formatting</xsl:text></xsl:attribute>          
+        </xsl:otherwise>
+      </xsl:choose>      
+      <xsl:if test="(count(./parent::node()/child::*) &gt; 1)">
+        <xsl:attribute name="data-addedtype">        
+          <xsl:value-of select="xsw:tcFormatValues(./parent::node()/child::*)"/>
+        </xsl:attribute> 
+      </xsl:if>
+      <xsl:if test="(count(./w:rPr/*) &gt; 0)">
+        <xsl:attribute name="data-oldtype">        
+          <xsl:value-of select="xsw:tcFormatValues(./w:rPr/*)"/>
+        </xsl:attribute>  
+      </xsl:if>      
+      <xsl:value-of select="./ancestor-or-self::w:r/w:t" />      
+    </track-change>
+  </xsl:template>
+   
+  <xsl:function name="xsw:tcFormatValues">
+    <xsl:param name="tc-path" />            
+    <xsl:for-each select="$tc-path">
+      <xsl:if test="name() = ('w:b', 'w:bCs')">
+        <xsl:text>font-weight: bold;</xsl:text>
+      </xsl:if>
+      <xsl:if test="name() = ('w:i', 'w:iCs')">
+        <xsl:text>font-style: italic;</xsl:text>
+      </xsl:if>
+      <xsl:if test="name() = 'w:caps'">
+        <xsl:text>text-transform: uppercase;</xsl:text>
+      </xsl:if>      
+      <xsl:if test="name() = 'w:strike'">
+        <xsl:text>text-decoration: line-through;</xsl:text>
+      </xsl:if>
+      <xsl:if test="name() = 'w:dstrike'">
+        <xsl:text>text-decoration: line-through; text-decoration-style: double;</xsl:text>
+      </xsl:if>
+      <xsl:if test="name() = 'w:smallCaps'">
+        <xsl:text>font-variant: small-caps;</xsl:text>
+      </xsl:if>      
+      <xsl:if test="name() = 'w:color'">
+        <xsl:text>color: </xsl:text> <xsl:value-of select="@w:val/replace(., '^\d', '#$0')"/><xsl:text>;</xsl:text>
+      </xsl:if>
+      <xsl:if test="name() = 'w:sz'">
+        <xsl:text>font-size: </xsl:text><xsl:value-of select="@w:val div 2"/><xsl:text>pt;</xsl:text>
+      </xsl:if>      
+      <xsl:if test="name() = 'w:u'">
+        <xsl:text>font-style: underline;</xsl:text>
+      </xsl:if>            
+      <xsl:if test="(name() = 'w:vertAlign') and (@w:val = 'subscript')">
+        <xsl:text>vertical-align: sub;</xsl:text>
+      </xsl:if>
+      <xsl:if test="(name() = 'w:vertAlign') and (@w:val = 'superscript')">
+        <xsl:text>vertical-align: super;</xsl:text>
+      </xsl:if>
+      <xsl:if test="(name() = 'w:highlight')">
+        <xsl:text>background-color: </xsl:text><xsl:value-of select="@w:val"/><xsl:text>;</xsl:text>
+      </xsl:if>
+    </xsl:for-each>
+  </xsl:function>
+
 </xsl:stylesheet>
