@@ -779,7 +779,7 @@
 
 <!-- Tables -->
 
-  <!-- <xsl:include href="docx-table-extract.xsl"/> -->
+  <xsl:include href="docx-table-extract.xsl"/>
 
   <!-- Math -->
   
