@@ -666,7 +666,7 @@
   <xsl:template mode="build-properties"  as="element(xsw:prop)*" match="w:color">
     <xsl:if test="not(@w:val='000000')">
       <xsw:prop name="color">
-        <xsl:value-of select="@w:val/replace(., '^\d', '#$0')"/>
+        <xsl:value-of select="concat('#', @w:val)"/>
       </xsw:prop>
     </xsl:if>
   </xsl:template>
@@ -779,7 +779,7 @@
 
 <!-- Tables -->
 
-  <xsl:include href="docx-table-extract.xsl"/>
+  <!-- <xsl:include href="docx-table-extract.xsl"/> -->
 
   <!-- Math -->
   
@@ -816,14 +816,6 @@
       <xsl:attribute name="id" select="string-join(('tc',./@w:id),'-')" />           
       <xsl:attribute name="data-author" select="./@w:author" />
       <xsl:attribute name="datetime" select="@w:date"/>
-      <xsl:choose>
-        <xsl:when test="(count(./parent::node()/child::*) &gt; 1)">
-          <xsl:attribute name="data-status"><xsl:text>add-formatting</xsl:text></xsl:attribute>                  
-        </xsl:when>
-        <xsl:otherwise>
-          <xsl:attribute name="data-status"><xsl:text>delete-formatting</xsl:text></xsl:attribute>          
-        </xsl:otherwise>
-      </xsl:choose>      
       <xsl:if test="(count(./parent::node()/child::*) &gt; 1)">
         <xsl:attribute name="data-addedtype">        
           <xsl:value-of select="xsw:tcFormatValues(./parent::node()/child::*)"/>
@@ -841,10 +833,10 @@
   <xsl:function name="xsw:tcFormatValues">
     <xsl:param name="tc-path" />            
     <xsl:for-each select="$tc-path">
-      <xsl:if test="name() = ('w:b', 'w:bCs')">
+      <xsl:if test="name() = 'w:b'">
         <xsl:text>font-weight: bold;</xsl:text>
       </xsl:if>
-      <xsl:if test="name() = ('w:i', 'w:iCs')">
+      <xsl:if test="name() = 'w:i'">
         <xsl:text>font-style: italic;</xsl:text>
       </xsl:if>
       <xsl:if test="name() = 'w:caps'">
@@ -860,7 +852,7 @@
         <xsl:text>font-variant: small-caps;</xsl:text>
       </xsl:if>      
       <xsl:if test="name() = 'w:color'">
-        <xsl:text>color: </xsl:text> <xsl:value-of select="@w:val/replace(., '^\d', '#$0')"/><xsl:text>;</xsl:text>
+        <xsl:text>color: </xsl:text><xsl:value-of select="concat('#', @w:val)"/><xsl:text>;</xsl:text>
       </xsl:if>
       <xsl:if test="name() = 'w:sz'">
         <xsl:text>font-size: </xsl:text><xsl:value-of select="@w:val div 2"/><xsl:text>pt;</xsl:text>
