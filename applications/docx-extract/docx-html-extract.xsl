@@ -569,6 +569,7 @@
   <!--<w:ilvl w:val="0"/>-->
 
   <xsl:template mode="build-properties"  as="element(xsw:prop)*" match="w:numPr">
+    <xsw:prop name="xsweet-list-type">numbered</xsw:prop>
     <xsl:apply-templates mode="#current"/>
   </xsl:template>
 
