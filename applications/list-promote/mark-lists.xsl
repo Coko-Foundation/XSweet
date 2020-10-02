@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xsl:stylesheet version="2.0"
+<xsl:stylesheet version="3.0"
   xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
   xmlns:xs="http://www.w3.org/2001/XMLSchema"
   xmlns:xsw="http://coko.foundation/xsweet"
@@ -78,7 +78,8 @@
 
   <xsl:function name="xsw:list-level" as="xs:integer?">
     <xsl:param name="whose" as="element()"/>
-    <xsl:variable name="list-assignment" select="tokenize($whose/@style,'\s*;\s*')[matches(.,'xsweet-list-level:')]"/>
+    <!--<xsl:variable name="list-assignment" select="tokenize($whose/@style,'\s*;\s*')[matches(.,'xsweet-list-level:')]"/>-->
+    <xsl:variable name="list-assignment" select="$whose/@data-xsweet-list-level"/>
     <!-- level is only the value, ordinarily a whole number (zero or positive integer) -->
     <xsl:sequence select="if (exists($list-assignment)) then xs:integer(replace($list-assignment,'^.*list-level:\s*','')) else ()"/>
   </xsl:function>

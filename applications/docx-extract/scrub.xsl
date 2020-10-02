@@ -41,6 +41,11 @@
 
   <!-- Remove any 'p' element that has nothing but whitespace. -->
   <!--<xsl:template match="p[not(matches(.,'\S'))]"/>-->
+  
+  <!-- Remove any inline formatting on only whitespace. -->
+  <xsl:template match="p//*[not(matches(.,'\S'))]">
+    <xsl:apply-templates/>
+  </xsl:template>
 
   <!-- We're going to keep 'tab' although invalid in the target - since it is too early to expand (presumably to tab/ws) -->
   <xsl:template match="tab" priority="99">
@@ -60,6 +65,13 @@
   <!-- Matching b, i and u if they have only whitespace text content w/ other formatting properties
        this includes <b> </b> and <b><tab/></b> -->
 
+  <!-- copy everything in the ooxml math namespace -->
+  <xsl:template xmlns:oom="http://schemas.openxmlformats.org/officeDocument/2006/math"
+    match="oom:*" priority="10">
+    <xsl:copy>
+      <xsl:apply-templates select="node() | @*"/>
+    </xsl:copy>
+  </xsl:template>
 
   <xsl:template priority="5" match="img | br | hr">
     <xsl:copy>

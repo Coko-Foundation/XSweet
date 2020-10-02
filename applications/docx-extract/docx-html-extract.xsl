@@ -4,15 +4,21 @@
   xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"
   xmlns:rel="http://schemas.openxmlformats.org/package/2006/relationships"
 
+  xmlns:v="urn:schemas-microsoft-com:vml"
+  xmlns:o="urn:schemas-microsoft-com:office:office"
   xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+  xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"
 
   xmlns="http://www.w3.org/1999/xhtml" xmlns:xsw="http://coko.foundation/xsweet"
-  exclude-result-prefixes="#all">
-
+  exclude-result-prefixes="#all"
+  
+  xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"
+  xmlns:mml="http://www.w3.org/1998/Math/MathML"
+  >
   <!-- XSweet: step 1 of docx extraction - pulling the main text, notes and styles.... [3a] -->
   <!-- Input: a WordML document.xml file as extracted from .docx input, with its related (neighbor) files in place -->
   <!-- Output: Spammy HTML, pretty cruddy, expect to perform cleanup ... -->
-  
+
 
   <!-- For docs on WordML, see (at least):
 
@@ -28,6 +34,8 @@
   <xsl:variable name="footnotes-file" select="resolve-uri('footnotes.xml', document-uri(/))"/>
   <xsl:variable name="styles-file"    select="resolve-uri('styles.xml',    document-uri(/))"/>
   <xsl:variable name="rels-file"      select="resolve-uri('_rels/document.xml.rels',    document-uri(/))"/>
+  <xsl:variable name="docx-base"  select="resolve-uri('.',  document-uri(/))"/>
+
   <!-- We have no interest in stylesWithEffects.xml. -->
 
   <!--<xsl:variable name="endnotes-file" select="'x'"/>
@@ -189,6 +197,15 @@
         <xsl:apply-templates mode="render-css" select="w:pPr"/>
       </xsl:variable>
 
+      <!-- Echoing XSweet properties as semantic data-* attributes -->
+      <xsl:variable name="semantic-properties"
+        select="tokenize($style, '\s*;\s*')[matches(., 'xsweet-(outline|list)-level')]"/>
+      <xsl:for-each select="$semantic-properties">
+        <xsl:attribute name="data-{ replace(., ':.*$', '')}">
+          <xsl:value-of select=". ! replace(., '.*:\s*', '')"/>
+        </xsl:attribute>
+      </xsl:for-each>
+
       <!-- Adding the attribute only when there is a value. -->
       <xsl:if test="matches($style, '\S')">
         <xsl:attribute name="style" select="$style"/>
@@ -197,6 +214,7 @@
       <xsl:if test="$debug">
         <xsl:apply-templates select="w:pPr" mode="build-properties"/>
       </xsl:if>
+
 
       <xsl:apply-templates select="*"/>
     </p>
@@ -228,7 +246,7 @@
   </xsl:template>
 
   <!-- more table handling in module docx-table-extract.xsl -->
-  
+
 
   <!-- Drop in default traversal -->
   <xsl:template match="w:pPr"/>
@@ -366,34 +384,34 @@
   <xsl:template priority="10" match="w:rPr/w:kern | w:rPr/w:color[@w:val='000000']">
     <xsl:call-template name="tuck-next"/>
   </xsl:template>
-  
-  <xsl:template priority="10" match="w:rPr/w:b[@w:val=('0','none')]">
+
+  <xsl:template priority="10" match="w:rPr/w:b[@w:val=('0','none','false')]">
     <span style="font-weight: normal">
       <xsl:call-template name="tuck-next"/>
     </span>
   </xsl:template>
-  
-  <xsl:template priority="10" match="w:rPr/w:i[@w:val=('0','none')]">
+
+  <xsl:template priority="10" match="w:rPr/w:i[@w:val=('0','none','false')]">
     <span style="font-style: normal">
       <xsl:call-template name="tuck-next"/>
     </span>
   </xsl:template>
-  
-  <xsl:template priority="10" match="w:rPr/w:u[@w:val=('0','none')]">
+
+  <xsl:template priority="10" match="w:rPr/w:u[@w:val=('0','none','false')]">
     <span style="text-decoration: none">
       <xsl:call-template name="tuck-next"/>
     </span>
   </xsl:template>
-  
+
   <!--<xsl:template priority="10" match="w:rPr/w:smallCaps[@w:val=('0','none')]">
     <span style="font-variant: normal">
       <xsl:call-template name="tuck-next"/>
     </span>
   </xsl:template>-->
-  
-  
-  
-  
+
+
+
+
   <!-- http://webapp.docx4java.org/OnlineDemo/ecma376/WordML/ST_VerticalAlignRun.html -->
   <!--<w:vertAlign w:val="superscript"/>-->
   <xsl:template priority="4" match="w:rPr/w:vertAlign[@w:val='superscript']">
@@ -525,7 +543,7 @@
       <xsl:apply-templates mode="#current"/>
     </xsw:style>
   </xsl:template>
-  
+
   <xsl:template mode="build-properties" as="element()*" match="w:tblSstyle">
     <!--w:link pulls in character level styles - and gets us infinite loops ... -->
     <xsl:apply-templates mode="#current" select="key('styles-by-id',@w:val, $styles)"/>
@@ -533,7 +551,7 @@
       <xsl:apply-templates mode="#current"/>
     </xsw:style>
   </xsl:template>
-  
+
   <xsl:template mode="build-properties"  as="element(xsw:prop)*" match="w:ind">
     <xsl:apply-templates mode="#current" select="@w:left | @w:right | @w:firstLine | @w:hanging"/>
   </xsl:template>
@@ -572,10 +590,10 @@
     </xsl:variable>
     <xsw:prop name="{$property-name}"><xsl:value-of select=". div 20"/>pt</xsw:prop>
   </xsl:template>
-  
+
   <!-- Suppress @w:left when there is a @w:hanging .... -->
   <xsl:template mode="build-properties" priority="2" as="element(xsw:prop)*" match="w:ind[matches(@w:hanging,'\S')]/@w:left"/>
-  
+
   <!-- With apologies, not supporting other values of text alignment in Word. -->
   <xsl:template priority="2" mode="build-properties"  as="element(xsw:prop)*"  match="w:jc[@w:val=('left','right','center','both')]">
     <xsw:prop name="text-align">
@@ -601,22 +619,22 @@
       <xsl:apply-templates mode="set-property" select="."/>
     </xsw:prop>
   </xsl:template>
-  
+
   <xsl:template mode="set-property" match="w:b[@w:val=('0','none')]">normal</xsl:template>
   <xsl:template mode="set-property" match="w:b">bold</xsl:template>
-  
+
 <!-- Note italics, bold and underline are dropped except when set in a style. They are picked
      up through the "tucking" traversal. -->
-  
+
   <xsl:template mode="build-properties"  as="element(xsw:prop)" match="w:style//w:i">
     <xsw:prop name="font-style">
       <xsl:apply-templates mode="set-property" select="."/>
     </xsw:prop>
   </xsl:template>
-  
+
   <xsl:template mode="set-property" match="w:i[@w:val=('0','none')]">normal</xsl:template>
   <xsl:template mode="set-property" match="w:i">italic</xsl:template>
-  
+
   <!-- Inoperable when no value is given -->
   <xsl:template mode="build-properties"  as="element(xsw:prop)?" match="w:style//w:u[empty(@w:val)]" priority="2"/>
   <xsl:template mode="build-properties"  as="element(xsw:prop)"  match="w:style//w:u">
@@ -624,10 +642,10 @@
       <xsl:apply-templates mode="set-property" select="."/>
     </xsw:prop>
   </xsl:template>
-  
+
   <xsl:template mode="set-property" match="w:u[@w:val=('0','none')]">none</xsl:template>
   <xsl:template mode="set-property" match="w:u">underline</xsl:template>
-  
+
   <xsl:template mode="build-properties"  as="element(xsw:prop)*" match="w:szCs[. = (../w:sz)]"/>
 
   <!-- Font size for complex scripts (szCs) is just noise. -->
@@ -640,15 +658,15 @@
   <xsl:template mode="build-properties"  as="element(xsw:prop)" match="w:smallCaps[not(@w:val=('0','none'))]">
     <xsw:prop name="font-variant">small-caps</xsw:prop>
   </xsl:template>
-  
+
   <xsl:template mode="build-properties"  as="element(xsw:prop)" match="w:smallCaps[@w:val=('0','none')]">
     <xsw:prop name="font-variant">normal</xsw:prop>
   </xsl:template>
-  
+
   <xsl:template mode="build-properties"  as="element(xsw:prop)*" match="w:color">
     <xsl:if test="not(@w:val='000000')">
       <xsw:prop name="color">
-        <xsl:value-of select="@w:val/replace(., '^\d', '#$0')"/>
+        <xsl:value-of select="concat('#', @w:val)"/>
       </xsw:prop>
     </xsl:if>
   </xsl:template>
@@ -738,6 +756,120 @@
 
   </xsl:template>
 
+  <!-- blip is "binary large image or picture" http://officeopenxml.com/drwPic-ImageData.php -->
+  <xsl:template match="a:blip">
+    <img>
+      <!-- If we can, we will grab the target of an external link -->
+      <xsl:for-each select="key('rels-by-id',@r:embed,$relations-doc)">
+        <xsl:attribute name="src" select="concat($docx-base,@Target)"/>
+      </xsl:for-each>
+    </img>
+  </xsl:template>
+
+
+
+  <xsl:template match="v:imagedata">
+    <img>
+      <!-- If we can, we will grab the target of an external link -->
+      <xsl:for-each select="key('rels-by-id',@r:id,$relations-doc)">
+        <xsl:attribute name="src" select="concat($docx-base,@Target)"/>
+      </xsl:for-each>
+    </img>
+  </xsl:template>
+
+<!-- Tables -->
+
   <xsl:include href="docx-table-extract.xsl"/>
+
+  <!-- Math -->
   
+  <xsl:template match="m:oMathPara">
+    <p>
+      <xsl:apply-templates/>
+    </p>
+  </xsl:template>
+  
+  <xsl:template match="m:oMath">
+    <math xmlns="http://www.w3.org/1998/Math/MathML">
+      <xsl:apply-templates/>
+    </math>
+  </xsl:template>
+  
+  <xsl:template match="mml:* | m:*">
+    <xsl:copy copy-namespaces="no">
+      <xsl:copy-of select="@*" copy-namespaces="no"/>
+      <xsl:apply-templates/>
+    </xsl:copy>
+  </xsl:template>
+
+  <xsl:template match="w:ins|w:del">    
+    <xsl:element name="{local-name()}">
+      <xsl:attribute name="id"          select="string-join(('tc',@w:id),'-')"/>
+      <xsl:attribute name="data-author" select="@w:author"/>
+      <xsl:attribute name="datetime"    select="@w:date"/>      
+      <xsl:apply-templates />
+    </xsl:element>
+  </xsl:template>
+  
+  <xsl:template match="w:rPrChange" priority="20">
+    <track-change>
+      <xsl:attribute name="id" select="string-join(('tc',./@w:id),'-')" />           
+      <xsl:attribute name="data-author" select="./@w:author" />
+      <xsl:attribute name="datetime" select="@w:date"/>
+      <xsl:if test="(count(./parent::node()/child::*) &gt; 1)">
+        <xsl:attribute name="data-addedtype">        
+          <xsl:value-of select="xsw:tcFormatValues(./parent::node()/child::*)"/>
+        </xsl:attribute> 
+      </xsl:if>
+      <xsl:if test="(count(./w:rPr/*) &gt; 0)">
+        <xsl:attribute name="data-oldtype">        
+          <xsl:value-of select="xsw:tcFormatValues(./w:rPr/*)"/>
+        </xsl:attribute>  
+      </xsl:if>      
+      <xsl:value-of select="./ancestor-or-self::w:r/w:t" />      
+    </track-change>
+  </xsl:template>
+   
+  <xsl:function name="xsw:tcFormatValues">
+    <xsl:param name="tc-path" />            
+    <xsl:for-each select="$tc-path">
+      <xsl:if test="name() = 'w:b'">
+        <xsl:text>font-weight: bold;</xsl:text>
+      </xsl:if>
+      <xsl:if test="name() = 'w:i'">
+        <xsl:text>font-style: italic;</xsl:text>
+      </xsl:if>
+      <xsl:if test="name() = 'w:caps'">
+        <xsl:text>text-transform: uppercase;</xsl:text>
+      </xsl:if>      
+      <xsl:if test="name() = 'w:strike'">
+        <xsl:text>text-decoration: line-through;</xsl:text>
+      </xsl:if>
+      <xsl:if test="name() = 'w:dstrike'">
+        <xsl:text>text-decoration: line-through; text-decoration-style: double;</xsl:text>
+      </xsl:if>
+      <xsl:if test="name() = 'w:smallCaps'">
+        <xsl:text>font-variant: small-caps;</xsl:text>
+      </xsl:if>      
+      <xsl:if test="name() = 'w:color'">
+        <xsl:text>color: </xsl:text><xsl:value-of select="concat('#', @w:val)"/><xsl:text>;</xsl:text>
+      </xsl:if>
+      <xsl:if test="name() = 'w:sz'">
+        <xsl:text>font-size: </xsl:text><xsl:value-of select="@w:val div 2"/><xsl:text>pt;</xsl:text>
+      </xsl:if>      
+      <xsl:if test="name() = 'w:u'">
+        <xsl:text>font-style: underline;</xsl:text>
+      </xsl:if>            
+      <xsl:if test="(name() = 'w:vertAlign') and (@w:val = 'subscript')">
+        <xsl:text>vertical-align: sub;</xsl:text>
+      </xsl:if>
+      <xsl:if test="(name() = 'w:vertAlign') and (@w:val = 'superscript')">
+        <xsl:text>vertical-align: super;</xsl:text>
+      </xsl:if>
+      <xsl:if test="(name() = 'w:highlight')">
+        <xsl:text>background-color: </xsl:text><xsl:value-of select="@w:val"/><xsl:text>;</xsl:text>
+      </xsl:if>
+    </xsl:for-each>
+  </xsl:function>
+
 </xsl:stylesheet>

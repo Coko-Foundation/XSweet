@@ -22,35 +22,24 @@
     <p:pipe port="result" step="ready"/>
   </p:output>
   
-  <p:output port="_O1_lists-marked" primary="false">
-    <p:pipe port="result" step="infer-lists"/>
-  </p:output>
-  <p:output port="_O2_lists-structured" primary="false">
-    <p:pipe port="result" step="promote-lists"/>
-  </p:output>
-  <p:output port="_O3_with-lists" primary="false">
-    <p:pipe port="result" step="ready-with-lists"/>
+  <p:output port="_O_with-lists" primary="false">
+    <p:pipe port="result" step="list-promotion"/>
   </p:output>
   
-  <p:output port="_P1_header-analysis" primary="false">
-    <p:pipe port="result" step="digest-paragraphs"/>
-  </p:output>
-  <p:output port="_P2_promotion-xslt" primary="false">
-    <p:pipe port="result" step="escalator-xslt"/>
-  </p:output>
-  <p:output port="_P3_with-headers" primary="false">
-    <p:pipe port="result" step="omg-apply-the-header-mapping-xslt"/>
+  <p:output port="_P_with-headers" primary="false">
+    <p:pipe port="result" step="header-promotion"/>
   </p:output>
   
-  <p:serialization port="_A_in"                indent="true" omit-xml-declaration="true"/>
-  <p:serialization port="_M_ready"             indent="true" omit-xml-declaration="true"/>
-  <p:serialization port="_O1_lists-marked"     indent="true"/>
-  <p:serialization port="_O2_lists-structured" indent="true"/>
-  <p:serialization port="_O3_with-lists"       indent="true"/>
-  <p:serialization port="_P1_header-analysis"  indent="true"/>
-  <p:serialization port="_P2_promotion-xslt"   indent="true"/>
-  <p:serialization port="_P3_with-headers"     indent="true"/>
-  <p:serialization port="_Z_FINAL"             indent="true" omit-xml-declaration="true"/>
+  <p:output port="_Q_with-sections" primary="false">
+    <p:pipe port="result" step="section-induction"/>
+  </p:output>
+  
+  <p:serialization port="_A_in"            indent="true" omit-xml-declaration="true"/>
+  <p:serialization port="_M_ready"         indent="true" omit-xml-declaration="true"/>
+  <p:serialization port="_O_with-lists"    indent="true"/>
+  <p:serialization port="_P_with-headers"  indent="true"/>
+  <p:serialization port="_Q_with-sections" indent="true"/>
+  <p:serialization port="_Z_FINAL"         indent="true" omit-xml-declaration="true"/>
   
   <p:import href="docx-extract/docx-document-production.xpl"/>
   
@@ -72,51 +61,24 @@
     </p:input>
   </p:identity>
 
-  <p:xslt name="infer-lists">
+  <p:xslt name="list-promotion">
     <p:input port="stylesheet">
-      <p:document href="list-promote/mark-lists.xsl"/>
+      <p:document href="list-promote/PROMOTE-lists.xsl"/>
     </p:input>
   </p:xslt>
   
-  <p:xslt name="promote-lists">
+  <p:xslt name="header-promotion">
     <p:input port="stylesheet">
-      <p:document href="list-promote/itemize-lists.xsl"/>
+      <p:document href="../../HTMLevator/applications/header-promote/header-promotion-CHOOSE.xsl"/>
     </p:input>
   </p:xslt>
   
-  
-  <p:identity name="ready-with-lists"/>
-
-  <!-- To produce the header mapping xslt we go back to the normalized source:
-       first we build an analysis table -->
-  <p:xslt name="digest-paragraphs">
+  <p:xslt name="section-induction">
     <p:input port="stylesheet">
-      <p:document href="header-promote/digest-paragraphs.xsl"/>
+      <p:document href="../../HTMLevator/applications/induce-sections/induce-sections.xsl"/>
     </p:input>
   </p:xslt>
   
-  <!-- Then we generate an XSLT stylesheet from it -->
-  <p:xslt name="escalator-xslt">
-    <p:input port="stylesheet">
-      <p:document href="header-promote/make-header-escalator-xslt.xsl"/>
-    </p:input>
-  </p:xslt>
-
-  <!-- Now we go back to 'ready' -->
-  <p:identity>
-    <p:input port="source">
-      <p:pipe port="result" step="ready-with-lists"/>
-    </p:input>
-  </p:identity>
-  
-  <!-- This is the loop! where we apply the stylesheet we have generated -->
-  <p:xslt name="omg-apply-the-header-mapping-xslt">
-    <p:input port="stylesheet">
-      <p:pipe port="result" step="escalator-xslt"/>
-    </p:input>
-  </p:xslt>
-  
-  <!--<p:identity name="infer-lists"/>-->
   <p:xslt name="cleanup">
     <p:input port="stylesheet">
       <p:document href="html-polish/final-rinse.xsl"/>
