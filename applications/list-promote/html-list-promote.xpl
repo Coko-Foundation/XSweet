@@ -4,7 +4,7 @@
   xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
   xmlns:xs="http://www.w3.org/2001/XMLSchema"
   xmlns:c="http://www.w3.org/ns/xproc-step" version="1.0"
-  type="xsw:html-header-promote" name="html-header-promote">
+  type="xsw:html-list-promote" name="html-list-promote">
 
   <!-- XSweet: XProc implementation of two-step list promotion pipeline. -->
   

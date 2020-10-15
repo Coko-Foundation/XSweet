@@ -61,7 +61,7 @@
        this includes <b> </b> and <b><tab/></b> -->
 
 
-  <xsl:template priority="5" match="img | br | hr">
+  <xsl:template priority="5" match="img | br | hr | input">
     <xsl:copy>
       <xsl:apply-templates select="node() | @*"/>
     </xsl:copy>

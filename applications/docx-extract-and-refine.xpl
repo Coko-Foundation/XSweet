@@ -47,7 +47,7 @@
     <p:pipe port="result" step="analysis"/>
   </p:output>
   
-  <p:serialization port="_Z_FINAL"     indent="true" omit-xml-declaration="true"/>
+  <p:serialization port="_Z_FINAL"     indent="false" omit-xml-declaration="true"/>
   <p:serialization port="_0_ooxml_document" indent="true" omit-xml-declaration="true"/>
   <p:serialization port="_A_extracted" indent="true" omit-xml-declaration="true"/>
   <p:serialization port="_B_arranged"  indent="true" omit-xml-declaration="true"/>
@@ -64,14 +64,15 @@
   
   <p:import href="docx-extract/docx-document-production.xpl"/>
   
+  <!-- docx-file-uri must be a URI, not a simple file name (path) -->
   <p:variable name="document-path" select="concat('jar:',$docx-file-uri,'!/word/document.xml')"/>
+
   <!--<p:variable name="document-xml"  select="doc($document-path)"/>-->
   <!-- Validate HTML5 results here:  http://validator.w3.org/nu/ -->
 
   <p:load name="wordml-document">
     <p:with-option name="href" select="$document-path"/>
   </p:load>
-  
   
   <xsw:docx-document-production name="document-production"/>
   
