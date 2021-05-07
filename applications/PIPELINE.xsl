@@ -22,6 +22,7 @@
     <xsw:transform>htmlevator/applications/ucp-cleanup/ucp-text-macros.xsl</xsw:transform>
     <xsw:transform>htmlevator/applications/ucp-cleanup/ucp-mappings.xsl</xsw:transform>
     <xsw:transform>typescript/p-split-around-br.xsl</xsw:transform>
+    <xsw:transform>typescript/header-adjust/header-adjust.xsl</xsw:transform>
     <xsw:transform>typescript/editoria-basic.xsl</xsw:transform>
     <xsw:transform>typescript/editoria-reduce.xsl</xsw:transform>
   </xsl:variable>
