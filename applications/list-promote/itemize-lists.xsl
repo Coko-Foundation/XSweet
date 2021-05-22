@@ -18,13 +18,26 @@
 
   <!-- Groups can be unwrapped since the induced list structure takes care of everything. -->
   <xsl:template match="xsw:list">
-    <ul>
-      <xsl:for-each-group select="*" group-starting-with="p">
-        <li>
-          <xsl:apply-templates select="current-group()"/>
-        </li>
-      </xsl:for-each-group>
-    </ul>
+  <!-- List format support added here -->
+    <xsl:choose>
+      <xsl:when test="@type != 'bullet'">
+        <ol type="{@type}">
+          <xsl:for-each-group select="*" group-starting-with="p">
+            <li>
+              <xsl:apply-templates select="current-group()"/>
+            </li>
+          </xsl:for-each-group>
+        </ol>
+      </xsl:when>
+      <xsl:otherwise>
+        <ul>
+          <xsl:for-each-group select="*" group-starting-with="p">
+            <li>
+              <xsl:apply-templates select="current-group()"/>
+            </li>
+          </xsl:for-each-group>
+        </ul>
+      </xsl:otherwise>
   </xsl:template>
 
 </xsl:stylesheet>

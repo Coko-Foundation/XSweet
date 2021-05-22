@@ -57,7 +57,7 @@
   <xsl:template name="nest-lists">
     <xsl:param name="level" select="0"/>
     <xsl:param name="who" select="current-group()"/>
-    <xsw:list level="{$level}">
+    <xsw:list level="{$level}" type="{@data-mso-list-format}">
         <xsl:for-each-group select="$who" group-adjacent="xsw:list-level(.) gt $level">
           <!-- grouping key is true() for nominal list items, false if not. -->
           <xsl:choose>

@@ -35,6 +35,7 @@
   <xsl:variable name="styles-file"    select="resolve-uri('styles.xml',    document-uri(/))"/>
   <xsl:variable name="rels-file"      select="resolve-uri('_rels/document.xml.rels',    document-uri(/))"/>
   <xsl:variable name="docx-base"  select="resolve-uri('.',  document-uri(/))"/>
+  <xsl:variable name="numbering-file" select="resolve-uri('numbering.xml',  document-uri(/))"/>
 
   <!-- We have no interest in stylesWithEffects.xml. -->
 
@@ -63,6 +64,12 @@
   <xsl:variable name="relations-doc">
     <xsl:if test="doc-available($rels-file)">
       <xsl:sequence select="doc($rels-file)"/>
+    </xsl:if>
+  </xsl:variable>
+
+  <xsl:variable name="numbering-doc">
+    <xsl:if test="doc-available($numbering-file)">
+      <xsl:sequence select="doc($numbering-file)"/>
     </xsl:if>
   </xsl:variable>
 
@@ -205,6 +212,42 @@
           <xsl:value-of select=". ! replace(., '.*:\s*', '')"/>
         </xsl:attribute>
       </xsl:for-each>
+
+      <!-- Adding attribute to capture list format `data-mso-list-format` -->
+      <xsl:if test="w:pPr/w:numPr">
+        <xsl:for-each select="w:pPr/w:numPr">        
+          <xsl:variable name="listNumId" select="w:numId/@w:val" />
+          <xsl:variable name="listLevel" select="w:ilvl/@w:val" />
+          <xsl:variable name="abstractNumId" select="$numbering-doc/w:numbering/w:num[@w:numId=$listNumId]/w:abstractNumId/@w:val" />
+          <xsl:variable name="listFormat" select="$numbering-doc/w:numbering/w:abstractNum[@w:abstractNumId=$abstractNumId]/w:lvl[@w:ilvl=$listLevel]/w:numFmt/@w:val" />
+          <xsl:variable name="listText" select="$numbering-doc/w:numbering/w:abstractNum[@w:abstractNumId=$abstractNumId]/w:lvl[@w:ilvl=$listLevel]/w:lvlText/@w:val" />
+          <xsl:attribute name="data-mso-list-format">
+              <xsl:choose>
+                  <xsl:when test="$listFormat = 'upperLetter'">
+                    <xsl:text>A</xsl:text>
+                  </xsl:when>
+                  <xsl:when test="$listFormat = 'lowerLetter'">
+                    <xsl:text>a</xsl:text>
+                  </xsl:when>
+                  <xsl:when test="$listFormat = 'upperRoman'">
+                    <xsl:text>I</xsl:text>
+                  </xsl:when>
+                  <xsl:when test="$listFormat = 'lowerRoman'">
+                    <xsl:text>i</xsl:text>
+                  </xsl:when>
+                  <xsl:when test="$listFormat = 'decimal'">
+                    <xsl:text>1</xsl:text>
+                  </xsl:when>
+                  <xsl:when test="$listFormat = 'bullet'">
+                    <xsl:text>bullet</xsl:text>
+                  </xsl:when>
+                  <xsl:otherwise>
+                    <xsl:text>none</xsl:text>
+                  </xsl:otherwise>
+              </xsl:choose>
+          </xsl:attribute>
+        </xsl:for-each>
+      </xsl:if>
 
       <!-- Adding the attribute only when there is a value. -->
       <xsl:if test="matches($style, '\S')">
