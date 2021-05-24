@@ -38,6 +38,7 @@
           </xsl:for-each-group>
         </ul>
       </xsl:otherwise>
+    </xsl:choose>
   </xsl:template>
 
 </xsl:stylesheet>
