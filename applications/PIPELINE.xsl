@@ -25,6 +25,7 @@
     <xsw:transform>typescript/header-adjust/header-adjust.xsl</xsw:transform>
     <xsw:transform>typescript/editoria-basic.xsl</xsw:transform>
     <xsw:transform>typescript/editoria-reduce.xsl</xsw:transform>
+    <xsw:transform>mml2tex/xsweet-invoke-mml2tex.xsl</xsw:transform>
   </xsl:variable>
 
   <!-- Dummy template quiets anxious XSLT engines.  -->
