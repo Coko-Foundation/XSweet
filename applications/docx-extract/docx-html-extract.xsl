@@ -30,8 +30,8 @@
   <!-- Indent should really be no, but for testing. -->
   <xsl:output method="xml" indent="no" omit-xml-declaration="yes"/>
 
-  <xsl:variable name="endnotes-file"  select="resolve-uri('endnotes.xml',  document-uri(/))"/>
-  <xsl:variable name="footnotes-file" select="resolve-uri('footnotes.xml', document-uri(/))"/>
+  <xsl:variable name="endnotes-file"  select="replace(document-uri(.),'document([0-9]*)[.]xml$','endnotes$1.xml')"/>
+  <xsl:variable name="footnotes-file" select="replace(document-uri(.),'document([0-9]*)[.]xml$','footnotes$1.xml')"/>
   <xsl:variable name="styles-file"    select="resolve-uri('styles.xml',    document-uri(/))"/>
   <xsl:variable name="rels-file"      select="resolve-uri('_rels/document.xml.rels',    document-uri(/))"/>
   <xsl:variable name="docx-base"  select="resolve-uri('.',  document-uri(/))"/>
