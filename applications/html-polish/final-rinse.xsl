@@ -36,6 +36,9 @@
   <xsl:template match="style" priority="11">
     <xsl:copy>
       <xsl:copy-of select="@*"/>
+      <xsl:if test=".=''">
+         <xsl:text> body {}</xsl:text>	
+      </xsl:if>
       <xsl:value-of select="replace(string(.),'xsweet','-xsweet')"/>
     </xsl:copy>
   </xsl:template>
