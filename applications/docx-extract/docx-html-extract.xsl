@@ -187,9 +187,11 @@
       <!-- Copying a named style binding to @class -->
       <xsl:for-each select="w:pPr/w:pStyle">
         <!-- strip periods, colons and non-XML name chars (this includes spaces) -->
-        <xsl:attribute name="class">
-          <xsl:value-of select="xsw:safeClass(@w:val)"/>
-        </xsl:attribute>
+	<xsl:if test="@w:val">
+          <xsl:attribute name="class">
+            <xsl:value-of select="xsw:safeClass(@w:val)"/>
+          </xsl:attribute>
+	</xsl:if>
       </xsl:for-each>
 
       <!-- Also promoting (some) properties to CSS @style -->
