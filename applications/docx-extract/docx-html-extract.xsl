@@ -802,13 +802,42 @@
   <!-- blip is "binary large image or picture" http://officeopenxml.com/drwPic-ImageData.php -->
   <xsl:template match="a:blip">
     <img>
+      <!-- data-original-name: Retain the original file name of the image used in the docx -->
+      <xsl:attribute name="data-original-name">
+        <xsl:choose>
+          <!-- 
+                Some word doc (msoffice) application captrues the full file path in @descr attribute, 
+                sometimes it also holds the image description, it totally depends on the application which captures the data in descr.
+                Here pattern ^[A-z]+:\\' for windows format and '^/' for *nix is used to validate the path in descr attribute.
+                LibreOffice never captures the original image name or path
+          -->
+          <xsl:when test="matches(../../pic:nvPicPr/pic:cNvPr/@descr,'^[A-z]+:\\') or matches(../../pic:nvPicPr/pic:cNvPr/@descr,'^/')">
+            <xsl:variable name="image_path" select="../../pic:nvPicPr/pic:cNvPr/@descr" />
+            <xsl:value-of select="xsw:GetFileNameFromPath(xsw:GetFileNameFromPath($image_path,'\\'),'/')" />
+          </xsl:when>        
+          <xsl:when test="../../pic:nvPicPr/pic:cNvPr/@name">
+            <xsl:value-of select="../../pic:nvPicPr/pic:cNvPr/@name" />
+          </xsl:when>
+          <xsl:otherwise>
+            <xsl:text>no-name-found</xsl:text>
+        </xsl:otherwise>
+        </xsl:choose>        
+      </xsl:attribute>
+
+
       <!-- If we can, we will grab the target of an external link -->
       <xsl:for-each select="key('rels-by-id',@r:embed,$relations-doc)">
         <xsl:attribute name="src" select="concat($docx-base,@Target)"/>
       </xsl:for-each>
     </img>
   </xsl:template>
-
+  
+  <!-- GetFileNameFromPath: is used to capture the file name from the full path -->
+  <xsl:function name="xsw:GetFileNameFromPath">
+    <xsl:param name="fullpath" />
+    <xsl:param name="splitter" />
+    <xsl:value-of select="subsequence(reverse(tokenize($fullpath, $splitter)), 1, 1)"/>
+  </xsl:function>
 
 
   <xsl:template match="v:imagedata">

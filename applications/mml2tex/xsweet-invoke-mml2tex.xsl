@@ -19,7 +19,10 @@
   <xsl:param name="use-upgreek-map" select="false()" />
 
   <xsl:template match="mml:math">
-    $$<xsl:apply-templates select="." mode="mathml2tex"/>$$
+    <xsl:variable name="mathcode">
+      <xsl:apply-templates select="." mode="mathml2tex"/>
+    </xsl:variable>
+    <xsl:value-of select="replace($mathcode,'\\','\\\\')" />
   </xsl:template>
   
   <xsl:template match="*|@*|processing-instruction()">
