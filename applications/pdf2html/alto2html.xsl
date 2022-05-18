@@ -5,6 +5,8 @@
   xmlns:xs="http://www.w3.org/2001/XMLSchema"
   xmlns:xsw="http://coko.foundation/xsweet"
   exclude-result-prefixes="#all">
+  <xsl:param name="superstyle" select="'vertical-align:baseline; position:relative; top:-0.4em;'"/>
+  <xsl:param name="substyle" select="'vertical-align:baseline; position:relative; top:0.4em;'"/>
   <xsl:template match="/">
     <html>
       <head>
@@ -17,7 +19,7 @@
   </xsl:template>
   <xsl:template match="alto:Styles">
     <style>
-	<xsl:apply-templates />
+      <xsl:apply-templates />
     </style>
   </xsl:template>
   <xsl:template match="alto:Page">
@@ -49,11 +51,17 @@
        <xsl:if test="@FONTSIZE">
          font-size: <xsl:apply-templates select="@FONTSIZE"/>;
        </xsl:if>
-       <xsl:if test="@FONTSTYLE='italic' or @FONTSTYLE='bold-italic'">
+       <xsl:if test="@FONTSTYLE='italics' or @FONTSTYLE='bold italics'">
          font-style: italic;
        </xsl:if>
-       <xsl:if test="@FONTSTYLE='bold' or @FONTSTYLE='bold-italic'">
+       <xsl:if test="@FONTSTYLE='bold' or @FONTSTYLE='bold italics'">
          font-weight: bold;
+       </xsl:if>
+       <xsl:if test="@FONTSTYLE='superscript'">
+	 <xsl:value-of select="$superstyle"/>
+       </xsl:if>
+       <xsl:if test="@FONTSTYLE='subscript'">
+	 <xsl:value-of select="$substyle"/>
        </xsl:if>
     }
   </xsl:template>
