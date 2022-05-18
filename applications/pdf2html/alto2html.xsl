@@ -7,25 +7,79 @@
   exclude-result-prefixes="#all">
   <xsl:template match="/">
     <html>
-      <xsl:apply-templates select="//alto:Page"/>
+      <head>
+	<xsl:apply-templates select="//alto:Styles"/>
+      </head>
+      <body>
+	<xsl:apply-templates select="//alto:Page"/>
+      </body>
     </html>
   </xsl:template>
-  <xsl:template match="alto:Page">
-    <body>
-      <xsl:apply-templates />
-    </body>
+  <xsl:template match="alto:Styles">
+    <style>
+	<xsl:apply-templates />
+    </style>
   </xsl:template>
-  <xsl:template match="alto:TextBlock">
+  <xsl:template match="alto:Page">
+    <!--TODO: Page-breaks yet to be handled-->
     <div>
+      <xsl:if test="@STYLEREFS">
+	<xsl:attribute name="class">
+	  <xsl:value-of select="@STYLEREFS"/>
+	</xsl:attribute>
+      </xsl:if>
       <xsl:apply-templates />
     </div>
   </xsl:template>
-  <xsl:template match="alto:TextLine[not(position()=last())]">
-      <xsl:apply-templates />
-      <xsl:text>&#x20;</xsl:text>
+  <xsl:template match="alto:TextBlock">
+    <div>
+     <xsl:if test="@STYLEREFS">
+	<xsl:attribute name="class">
+	  <xsl:value-of select="@STYLEREFS"/>
+	</xsl:attribute>
+      </xsl:if>
+       <xsl:apply-templates />
+    </div>
+  </xsl:template>
+  <xsl:template match="alto:TextStyle">
+    .<xsl:value-of select="@ID"/> {
+       <xsl:if test="@FONTTYPE">
+         font-family: <xsl:apply-templates select="@FONTTYPE"/>;
+       </xsl:if>
+       <xsl:if test="@FONTSIZE">
+         font-size: <xsl:apply-templates select="@FONTSIZE"/>;
+       </xsl:if>
+       <xsl:if test="@FONTSTYLE='italic' or @FONTSTYLE='bold-italic'">
+         font-style: italic;
+       </xsl:if>
+       <xsl:if test="@FONTSTYLE='bold' or @FONTSTYLE='bold-italic'">
+         font-weight: bold;
+       </xsl:if>
+    }
+  </xsl:template>
+  <xsl:template match="alto:TextLine">
+    <span>
+     <xsl:if test="@STYLEREFS">
+	<xsl:attribute name="class">
+	  <xsl:value-of select="@STYLEREFS"/>
+	</xsl:attribute>
+      </xsl:if>
+       <xsl:apply-templates />
+      <!--Handling line-breaks here-->
+      <xsl:if test="*[not(position()=last())] or *[not(matches(.,'(\-|­)$'))]">
+	<xsl:text>&#x20;</xsl:text>
+      </xsl:if>
+    </span>
   </xsl:template>
   <xsl:template match="alto:String">
-    <xsl:value-of select="@CONTENT"/>
+    <span>
+      <xsl:if test="@STYLEREFS">
+	<xsl:attribute name="class">
+	  <xsl:value-of select="@STYLEREFS"/>
+	</xsl:attribute>
+      </xsl:if>
+      <xsl:value-of select="@CONTENT"/>
+    </span>
   </xsl:template>
   <xsl:template match="alto:SP">
     <xsl:text>&#x20;</xsl:text>
