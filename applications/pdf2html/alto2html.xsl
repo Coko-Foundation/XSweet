@@ -5,6 +5,7 @@
   xmlns:xs="http://www.w3.org/2001/XMLSchema"
   xmlns:xsw="http://coko.foundation/xsweet"
   exclude-result-prefixes="#all">
+  <xsl:param name="pagestyle" select="'border: solid thin black; margin: 2em;'"/>
   <xsl:param name="superstyle" select="'vertical-align:baseline; position:relative; top:-0.4em;'"/>
   <xsl:param name="substyle" select="'vertical-align:baseline; position:relative; top:0.4em;'"/>
   <xsl:template match="/">
@@ -19,12 +20,15 @@
   </xsl:template>
   <xsl:template match="alto:Styles">
     <style>
+      [data-alto-name=Page] {
+      <xsl:value-of select="$pagestyle" />
+      }
       <xsl:apply-templates />
     </style>
   </xsl:template>
   <xsl:template match="alto:Page">
     <!--TODO: Page-breaks yet to be handled-->
-    <div>
+    <div data-alto-name="{local-name(.)}">
       <xsl:if test="@STYLEREFS">
 	<xsl:attribute name="class">
 	  <xsl:value-of select="@STYLEREFS"/>
@@ -34,7 +38,50 @@
     </div>
   </xsl:template>
   <xsl:template match="alto:TextBlock">
-    <div>
+    <span data-alto-name="{local-name(.)}">
+     <xsl:if test="@STYLEREFS">
+	<xsl:attribute name="class">
+	  <xsl:value-of select="@STYLEREFS"/>
+	</xsl:attribute>
+      </xsl:if>
+       <xsl:apply-templates />
+      <!--Handling line-breaks here-->
+      <xsl:if test="*[not(position()=last())] or *[not(matches(.,'(\-|­|[.])$'))]">
+	<xsl:text>&#x20;</xsl:text>
+      </xsl:if>
+    </span>
+  </xsl:template>
+  <xsl:template match="alto:TextBlock[count(alto:TextLine) = 1]">
+    <xsl:param name="tag">
+      <xsl:choose>
+	<xsl:when test="count(alto:TextLine[1]/alto:SP[@WIDTH &gt; 0.1]) &lt; 6
+                        and matches(alto:TextLine[1]/alto:String[1]/@CONTENT,'^[^a-z]')">
+	  <xsl:text>div</xsl:text>
+	</xsl:when>
+	<xsl:otherwise>
+	  <xsl:text>span</xsl:text>
+	</xsl:otherwise>
+      </xsl:choose>
+    </xsl:param>
+    <xsl:element name="{$tag}">
+      <xsl:attribute name="class">
+	<xsl:value-of select="local-name(.)"/>
+      </xsl:attribute>
+      <xsl:if test="@STYLEREFS">
+	<xsl:attribute name="class">
+	  <xsl:value-of select="@STYLEREFS"/>
+	</xsl:attribute>
+      </xsl:if>
+      <xsl:apply-templates />
+    </xsl:element>
+    <xsl:if test="count(preceding-sibling::alto:TextBlock[1]/alto:TextLine) = 1 
+                  and count(preceding-sibling::alto:TextBlock[1]/alto:TextLine[1]/alto:SP[@WIDTH &gt; 0.1])-count(alto:TextLine[1]/alto:SP[@WIDTH &gt; 0.1]) &gt; 6
+                  and matches(alto:TextLine[1]/alto:String[1]/@CONTENT,'^[a-z]')">
+      <br />
+    </xsl:if>
+  </xsl:template>
+  <xsl:template match="alto:TextBlock[count(alto:TextLine) &gt; 1]">
+    <div data-alto-name="{local-name(.)}">
      <xsl:if test="@STYLEREFS">
 	<xsl:attribute name="class">
 	  <xsl:value-of select="@STYLEREFS"/>
@@ -66,7 +113,7 @@
     }
   </xsl:template>
   <xsl:template match="alto:TextLine">
-    <span>
+    <span data-alto-name="{local-name(.)}">
      <xsl:if test="@STYLEREFS">
 	<xsl:attribute name="class">
 	  <xsl:value-of select="@STYLEREFS"/>
@@ -80,7 +127,7 @@
     </span>
   </xsl:template>
   <xsl:template match="alto:String">
-    <span>
+    <span data-alto-name="{local-name(.)}">
       <xsl:if test="@STYLEREFS">
 	<xsl:attribute name="class">
 	  <xsl:value-of select="@STYLEREFS"/>
@@ -89,7 +136,9 @@
       <xsl:value-of select="@CONTENT"/>
     </span>
   </xsl:template>
-  <xsl:template match="alto:SP">
-    <xsl:text>&#x20;</xsl:text>
+  <xsl:template match="alto:SP[@WIDTH &gt; 0.1]">
+    <span data-alto-name="{local-name(.)}">
+      <xsl:text>&#x20;</xsl:text>
+    </span>
   </xsl:template>
 </xsl:stylesheet>
