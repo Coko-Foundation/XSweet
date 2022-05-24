@@ -8,6 +8,7 @@
   <xsl:param name="pagestyle" select="'border: solid thin black; margin: 2em;'"/>
   <xsl:param name="superstyle" select="'vertical-align:baseline; position:relative; top:-0.4em;'"/>
   <xsl:param name="substyle" select="'vertical-align:baseline; position:relative; top:0.4em;'"/>
+  <xsl:output method="xhtml" />
   <xsl:template match="/">
     <html>
       <head>
@@ -23,11 +24,7 @@
       [data-alto-name=Page] {
       <xsl:value-of select="$pagestyle" />
       }
-      [data-alto-name=tr] {
-      display: table-row;
-      }
-      [data-alto-name=td] {
-      display: table-cell;
+      td {
       border: thin solid black;	   
       }
       <xsl:apply-templates />
@@ -45,7 +42,7 @@
     </div>
   </xsl:template>
   <xsl:template match="alto:TextBlock[count(alto:TextLine[count(alto:SP) &lt; 2]) &gt; 2]" priority="10">
-    <div data-alto-name="tr">
+    <tr>
       <xsl:attribute name="class">
 	<xsl:value-of select="local-name(.)"/>
       </xsl:attribute>
@@ -55,7 +52,7 @@
 	</xsl:attribute>
       </xsl:if>
       <xsl:apply-templates />
-    </div>
+    </tr>
   </xsl:template>
   <xsl:template match="alto:TextBlock">
     <span data-alto-name="{local-name(.)}">
@@ -133,14 +130,14 @@
     }
   </xsl:template>
   <xsl:template match="alto:TextLine[count(../alto:TextLine[count(alto:SP) &lt; 2]) &gt; 2]"  priority="10">
-    <span data-alto-name="td">
+    <td>
       <xsl:if test="@STYLEREFS">
 	<xsl:attribute name="class">
 	  <xsl:value-of select="@STYLEREFS"/>
 	</xsl:attribute>
       </xsl:if>
       <xsl:apply-templates />
-    </span>
+    </td>
   </xsl:template>
   <xsl:template match="alto:TextLine">
     <span data-alto-name="{local-name(.)}">
@@ -157,10 +154,18 @@
     </span>
   </xsl:template>
   <xsl:template match="alto:String">
+    <xsl:param name="styleId" select="@STYLEREFS" />
+    <xsl:param name="styletag" select="//alto:TextStyle[@ID=$styleId]"/>
+    <xsl:param name="style" select="$styletag/@FONTSTYLE" />
     <span data-alto-name="{local-name(.)}">
       <xsl:if test="@STYLEREFS">
 	<xsl:attribute name="class">
 	  <xsl:value-of select="@STYLEREFS"/>
+	</xsl:attribute>
+      </xsl:if>
+      <xsl:if test="$style">
+	<xsl:attribute name="font-style">
+	  <xsl:value-of select="$style"/>
 	</xsl:attribute>
       </xsl:if>
       <xsl:value-of select="@CONTENT"/>
@@ -168,6 +173,11 @@
   </xsl:template>
   <xsl:template match="alto:SP[@WIDTH &gt; 0.1]">
     <span data-alto-name="{local-name(.)}">
+      <xsl:if test="preceding-sibling::alto:String[1]/@STYLEREFS">
+	<xsl:attribute name="class">
+	  <xsl:value-of select="preceding-sibling::alto:String[1]/@STYLEREFS"/>
+	</xsl:attribute>
+      </xsl:if>
       <xsl:text>&#x20;</xsl:text>
     </span>
   </xsl:template>
