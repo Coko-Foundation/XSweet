@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xsl:stylesheet version="3.0"
-  xmlns:alto="http://www.loc.gov/standards/alto/ns-v3#"
-  xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
-  xmlns:xs="http://www.w3.org/2001/XMLSchema"
-  xmlns:xsw="http://coko.foundation/xsweet"
-  exclude-result-prefixes="#all">
+		xmlns:alto="http://www.loc.gov/standards/alto/ns-v3#"
+		xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
+		xmlns:xs="http://www.w3.org/2001/XMLSchema"
+		xmlns:xsw="http://coko.foundation/xsweet"
+		exclude-result-prefixes="#all">
   <xsl:param name="pagestyle" select="'border: solid thin black; margin: 2em;'"/>
   <xsl:param name="superstyle" select="'vertical-align:baseline; position:relative; top:-0.4em;'"/>
   <xsl:param name="substyle" select="'vertical-align:baseline; position:relative; top:0.4em;'"/>
@@ -23,6 +23,13 @@
       [data-alto-name=Page] {
       <xsl:value-of select="$pagestyle" />
       }
+      [data-alto-name=tr] {
+      display: table-row;
+      }
+      [data-alto-name=td] {
+      display: table-cell;
+      border: thin solid black;	   
+      }
       <xsl:apply-templates />
     </style>
   </xsl:template>
@@ -37,14 +44,27 @@
       <xsl:apply-templates />
     </div>
   </xsl:template>
-  <xsl:template match="alto:TextBlock">
-    <span data-alto-name="{local-name(.)}">
-     <xsl:if test="@STYLEREFS">
+  <xsl:template match="alto:TextBlock[count(alto:TextLine[count(alto:SP) &lt; 2]) &gt; 2]" priority="10">
+    <div data-alto-name="tr">
+      <xsl:attribute name="class">
+	<xsl:value-of select="local-name(.)"/>
+      </xsl:attribute>
+      <xsl:if test="@STYLEREFS">
 	<xsl:attribute name="class">
 	  <xsl:value-of select="@STYLEREFS"/>
 	</xsl:attribute>
       </xsl:if>
-       <xsl:apply-templates />
+      <xsl:apply-templates />
+    </div>
+  </xsl:template>
+  <xsl:template match="alto:TextBlock">
+    <span data-alto-name="{local-name(.)}">
+      <xsl:if test="@STYLEREFS">
+	<xsl:attribute name="class">
+	  <xsl:value-of select="@STYLEREFS"/>
+	</xsl:attribute>
+      </xsl:if>
+      <xsl:apply-templates />
       <!--Handling line-breaks here-->
       <xsl:if test="*[not(position()=last())] or *[not(matches(.,'(\-|­|[.])$'))]">
 	<xsl:text>&#x20;</xsl:text>
@@ -64,7 +84,7 @@
       </xsl:choose>
     </xsl:param>
     <xsl:element name="{$tag}">
-      <xsl:attribute name="class">
+      <xsl:attribute name="data-alto-name">
 	<xsl:value-of select="local-name(.)"/>
       </xsl:attribute>
       <xsl:if test="@STYLEREFS">
@@ -82,44 +102,54 @@
   </xsl:template>
   <xsl:template match="alto:TextBlock[count(alto:TextLine) &gt; 1]">
     <div data-alto-name="{local-name(.)}">
-     <xsl:if test="@STYLEREFS">
+      <xsl:if test="@STYLEREFS">
 	<xsl:attribute name="class">
 	  <xsl:value-of select="@STYLEREFS"/>
 	</xsl:attribute>
       </xsl:if>
-       <xsl:apply-templates />
+      <xsl:apply-templates />
     </div>
   </xsl:template>
   <xsl:template match="alto:TextStyle">
     .<xsl:value-of select="@ID"/> {
-       <xsl:if test="@FONTTYPE">
-         font-family: <xsl:apply-templates select="@FONTTYPE"/>;
-       </xsl:if>
-       <xsl:if test="@FONTSIZE">
-         font-size: <xsl:apply-templates select="@FONTSIZE"/>;
-       </xsl:if>
-       <xsl:if test="@FONTSTYLE='italics' or @FONTSTYLE='bold italics'">
-         font-style: italic;
-       </xsl:if>
-       <xsl:if test="@FONTSTYLE='bold' or @FONTSTYLE='bold italics'">
-         font-weight: bold;
-       </xsl:if>
-       <xsl:if test="@FONTSTYLE='superscript'">
-	 <xsl:value-of select="$superstyle"/>
-       </xsl:if>
-       <xsl:if test="@FONTSTYLE='subscript'">
-	 <xsl:value-of select="$substyle"/>
-       </xsl:if>
+    <xsl:if test="@FONTTYPE">
+      font-family: <xsl:apply-templates select="@FONTTYPE"/>;
+    </xsl:if>
+    <xsl:if test="@FONTSIZE">
+      font-size: <xsl:apply-templates select="@FONTSIZE"/>;
+    </xsl:if>
+    <xsl:if test="@FONTSTYLE='italics' or @FONTSTYLE='bold italics'">
+      font-style: italic;
+    </xsl:if>
+    <xsl:if test="@FONTSTYLE='bold' or @FONTSTYLE='bold italics'">
+      font-weight: bold;
+    </xsl:if>
+    <xsl:if test="@FONTSTYLE='superscript'">
+      <xsl:value-of select="$superstyle"/>
+    </xsl:if>
+    <xsl:if test="@FONTSTYLE='subscript'">
+      <xsl:value-of select="$substyle"/>
+    </xsl:if>
     }
   </xsl:template>
-  <xsl:template match="alto:TextLine">
-    <span data-alto-name="{local-name(.)}">
-     <xsl:if test="@STYLEREFS">
+  <xsl:template match="alto:TextLine[count(../alto:TextLine[count(alto:SP) &lt; 2]) &gt; 2]"  priority="10">
+    <span data-alto-name="td">
+      <xsl:if test="@STYLEREFS">
 	<xsl:attribute name="class">
 	  <xsl:value-of select="@STYLEREFS"/>
 	</xsl:attribute>
       </xsl:if>
-       <xsl:apply-templates />
+      <xsl:apply-templates />
+    </span>
+  </xsl:template>
+  <xsl:template match="alto:TextLine">
+    <span data-alto-name="{local-name(.)}">
+      <xsl:if test="@STYLEREFS">
+	<xsl:attribute name="class">
+	  <xsl:value-of select="@STYLEREFS"/>
+	</xsl:attribute>
+      </xsl:if>
+      <xsl:apply-templates />
       <!--Handling line-breaks here-->
       <xsl:if test="*[not(position()=last())] or *[not(matches(.,'(\-|­)$'))]">
 	<xsl:text>&#x20;</xsl:text>
