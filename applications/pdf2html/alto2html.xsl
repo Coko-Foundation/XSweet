@@ -84,7 +84,7 @@
                         and (preceding-sibling::*[1]/@WIDTH)-(@WIDTH) &gt; 50">
 	  <br/>
 	</xsl:when>
-	<xsl:when test="*[not(position()=last())] or *[not(matches(.,'(\-|­)$'))]">
+	<xsl:when test="*[not(position()=last())] or *[not(matches(alto:String[position()=last()]/@CONTENT,'(\-|­)$'))]">
 	  <xsl:text>&#x20;</xsl:text>
 	</xsl:when>
       </xsl:choose>
