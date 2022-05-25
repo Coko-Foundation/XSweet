@@ -27,85 +27,12 @@
       td {
       border: thin solid black;	   
       }
+      img {
+      background-color: lightgrey;
+      border: thin solid black;	   
+      }
       <xsl:apply-templates />
     </style>
-  </xsl:template>
-  <xsl:template match="alto:Page">
-    <!--TODO: Page-breaks yet to be handled-->
-    <div data-alto-name="{local-name(.)}">
-      <xsl:if test="@STYLEREFS">
-	<xsl:attribute name="class">
-	  <xsl:value-of select="@STYLEREFS"/>
-	</xsl:attribute>
-      </xsl:if>
-      <xsl:apply-templates />
-    </div>
-  </xsl:template>
-  <xsl:template match="alto:TextBlock[count(alto:TextLine[count(alto:SP) &lt; 2]) &gt; 2]" priority="10">
-    <tr>
-      <xsl:attribute name="class">
-	<xsl:value-of select="local-name(.)"/>
-      </xsl:attribute>
-      <xsl:if test="@STYLEREFS">
-	<xsl:attribute name="class">
-	  <xsl:value-of select="@STYLEREFS"/>
-	</xsl:attribute>
-      </xsl:if>
-      <xsl:apply-templates />
-    </tr>
-  </xsl:template>
-  <xsl:template match="alto:TextBlock">
-    <span data-alto-name="{local-name(.)}">
-      <xsl:if test="@STYLEREFS">
-	<xsl:attribute name="class">
-	  <xsl:value-of select="@STYLEREFS"/>
-	</xsl:attribute>
-      </xsl:if>
-      <xsl:apply-templates />
-      <!--Handling line-breaks here-->
-      <xsl:if test="*[not(position()=last())] or *[not(matches(.,'(\-|­|[.])$'))]">
-	<xsl:text>&#x20;</xsl:text>
-      </xsl:if>
-    </span>
-  </xsl:template>
-  <xsl:template match="alto:TextBlock[count(alto:TextLine) = 1]">
-    <xsl:param name="tag">
-      <xsl:choose>
-	<xsl:when test="count(alto:TextLine[1]/alto:SP[@WIDTH &gt; 0.1]) &lt; 6
-                        and matches(alto:TextLine[1]/alto:String[1]/@CONTENT,'^[^a-z]')">
-	  <xsl:text>div</xsl:text>
-	</xsl:when>
-	<xsl:otherwise>
-	  <xsl:text>span</xsl:text>
-	</xsl:otherwise>
-      </xsl:choose>
-    </xsl:param>
-    <xsl:element name="{$tag}">
-      <xsl:attribute name="data-alto-name">
-	<xsl:value-of select="local-name(.)"/>
-      </xsl:attribute>
-      <xsl:if test="@STYLEREFS">
-	<xsl:attribute name="class">
-	  <xsl:value-of select="@STYLEREFS"/>
-	</xsl:attribute>
-      </xsl:if>
-      <xsl:apply-templates />
-    </xsl:element>
-    <xsl:if test="count(preceding-sibling::alto:TextBlock[1]/alto:TextLine) = 1 
-                  and count(preceding-sibling::alto:TextBlock[1]/alto:TextLine[1]/alto:SP[@WIDTH &gt; 0.1])-count(alto:TextLine[1]/alto:SP[@WIDTH &gt; 0.1]) &gt; 6
-                  and matches(alto:TextLine[1]/alto:String[1]/@CONTENT,'^[a-z]')">
-      <br />
-    </xsl:if>
-  </xsl:template>
-  <xsl:template match="alto:TextBlock[count(alto:TextLine) &gt; 1]">
-    <div data-alto-name="{local-name(.)}">
-      <xsl:if test="@STYLEREFS">
-	<xsl:attribute name="class">
-	  <xsl:value-of select="@STYLEREFS"/>
-	</xsl:attribute>
-      </xsl:if>
-      <xsl:apply-templates />
-    </div>
   </xsl:template>
   <xsl:template match="alto:TextStyle">
     .<xsl:value-of select="@ID"/> {
@@ -129,7 +56,43 @@
     </xsl:if>
     }
   </xsl:template>
-  <xsl:template match="alto:TextLine[count(../alto:TextLine[count(alto:SP) &lt; 2]) &gt; 2]"  priority="10">
+  <xsl:template match="alto:Page">
+    <!--TODO: Page-breaks yet to be handled-->
+    <div data-alto-name="{local-name(.)}">
+      <xsl:apply-templates />
+    </div>
+  </xsl:template>
+  <xsl:template match="alto:TextBlock">
+    <div data-alto-name="{local-name(.)}" max="{max(//alto:TextLine/@WIDTH)}" sum="{sum(alto:TextLine/@WIDTH)}">
+      <xsl:apply-templates />
+    </div>
+  </xsl:template>
+  <!--preprocessing for table structures-->
+  <xsl:template match="alto:TextBlock[count(alto:TextLine) &gt; 1
+                       and max(//alto:TextLine/@WIDTH) &gt; sum(alto:TextLine/@WIDTH)-10
+                       ]" priority="10">
+    <tr>
+      <xsl:apply-templates />
+    </tr>
+  </xsl:template>
+  <xsl:template match="alto:TextLine">
+    <span data-alto-name="{local-name(.)}">
+      <xsl:apply-templates />
+      <!--Handling line-breaks here-->
+      <xsl:choose>
+	<xsl:when test="local-name(preceding-sibling::*[1])='TextLine'
+                        and (preceding-sibling::*[1]/@WIDTH)-(@WIDTH) &gt; 50">
+	  <br/>
+	</xsl:when>
+	<xsl:when test="*[not(position()=last())] or *[not(matches(.,'(\-|­)$'))]">
+	  <xsl:text>&#x20;</xsl:text>
+	</xsl:when>
+      </xsl:choose>
+    </span>
+  </xsl:template>
+  <xsl:template match="alto:TextLine[count(../alto:TextLine) &gt; 1
+                       and max(//alto:TextLine/@WIDTH) &gt; sum(../alto:TextLine/@WIDTH)-10
+                       ]"  priority="10">
     <td>
       <xsl:if test="@STYLEREFS">
 	<xsl:attribute name="class">
@@ -139,20 +102,7 @@
       <xsl:apply-templates />
     </td>
   </xsl:template>
-  <xsl:template match="alto:TextLine">
-    <span data-alto-name="{local-name(.)}">
-      <xsl:if test="@STYLEREFS">
-	<xsl:attribute name="class">
-	  <xsl:value-of select="@STYLEREFS"/>
-	</xsl:attribute>
-      </xsl:if>
-      <xsl:apply-templates />
-      <!--Handling line-breaks here-->
-      <xsl:if test="*[not(position()=last())] or *[not(matches(.,'(\-|­)$'))]">
-	<xsl:text>&#x20;</xsl:text>
-      </xsl:if>
-    </span>
-  </xsl:template>
+
   <xsl:template match="alto:String">
     <xsl:param name="styleId" select="@STYLEREFS" />
     <xsl:param name="styletag" select="//alto:TextStyle[@ID=$styleId]"/>
@@ -180,5 +130,32 @@
       </xsl:if>
       <xsl:text>&#x20;</xsl:text>
     </span>
+  </xsl:template>
+  <xsl:template match="alto:Illustration">
+    <div data-alto-name="{local-name(.)}">
+      [Image placeholder]<br />
+      <xsl:if test="//alto:String[100]/@STYLEREF">
+	<xsl:attribute name="class">
+	  <xsl:value-of select="//alto:String[100]/@STYLEREF"/>
+	</xsl:attribute>
+      </xsl:if>      
+      <img data-alto-name="{local-name(.)}" alt="XXXXX" title="image">
+	<xsl:if test="@FILEID">
+	  <xsl:attribute name="src">
+	    <xsl:value-of select="@FILEID"/>
+	  </xsl:attribute>
+	</xsl:if>      
+	<xsl:if test="@WIDTH">
+	  <xsl:attribute name="width">
+	    <xsl:value-of select="'100'"/>
+	  </xsl:attribute>
+	</xsl:if>      
+	<xsl:if test="@HEIGHT">
+	  <xsl:attribute name="height">
+	    <xsl:value-of select="'100'"/>
+	  </xsl:attribute>
+	</xsl:if>      
+      </img>
+    </div>
   </xsl:template>
 </xsl:stylesheet>

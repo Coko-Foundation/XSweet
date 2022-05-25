@@ -7,11 +7,10 @@ This work will be based on the following PDF to XML libraries:
 
 and the [TEI XSLT libraries](https://tei-c.org/release/doc/tei-xsl/)
 
-Shell script for converting sample PDF to ALTO-XML and TEI-XML:
+We now have an alpha-release, a shell script for PDFALTO pipeline:
 
 ```
-$PATH-TO-PDF-ALTO/pdfalto samples/sample1.pdf samples/sample1.alto.xml
-
-java -jar $PATH-TO-GROBID/grobid-core/build/libs/grobid-core-0.7.1-SNAPSHOT-onejar.jar -dIn samples/ -dOut samples/ -exe processFullText
+applications/pdf2html/scripts/pdf2html.sh sample1.pdf
 
 ```
+The script runs from `git` root folder (of pdf2html branch) and shows-up the HTML in a few seconds in the browser
