@@ -6,12 +6,12 @@
   exclude-result-prefixes="#all">
 
   <xsl:output method="xml" indent="no" omit-xml-declaration="yes"/>
+  <xsl:preserve-space elements="*"/>
 
   <xsl:variable name="transformation-sequence">
     <xsw:transform>alto2html.xsl</xsw:transform>
-    <xsw:transform>merge-spans.xsl</xsw:transform>
-    <xsw:transform>merge-div-spans.xsl</xsw:transform>
-    <xsw:transform>remove-div-spans.xsl</xsw:transform>
+    <xsw:transform>group-table-rows.xsl</xsw:transform>
+    <xsw:transform>format.xsl</xsw:transform>
   </xsl:variable>
 
   <!-- Dummy template quiets anxious XSLT engines.  -->

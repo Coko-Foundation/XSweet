@@ -8,7 +8,8 @@
   <xsl:param name="pagestyle" select="'border: solid thin black; margin: 2em;'"/>
   <xsl:param name="superstyle" select="'vertical-align:baseline; position:relative; top:-0.4em;'"/>
   <xsl:param name="substyle" select="'vertical-align:baseline; position:relative; top:0.4em;'"/>
-  <xsl:output method="xhtml" />
+  <xsl:output method="xhtml" indent="yes"/>
+  <xsl:preserve-space elements="*" />
   <xsl:template match="/">
     <html>
       <head>
@@ -58,18 +59,18 @@
   </xsl:template>
   <xsl:template match="alto:Page">
     <!--TODO: Page-breaks yet to be handled-->
-    <div data-alto-name="{local-name(.)}">
+    <div data-alto-name="{local-name(.)}" data-alto-maxwidth="{max(//alto:TextLine/@WIDTH)}">
       <xsl:apply-templates />
     </div>
   </xsl:template>
   <xsl:template match="alto:TextBlock">
-    <div data-alto-name="{local-name(.)}" max="{max(//alto:TextLine/@WIDTH)}" sum="{sum(alto:TextLine/@WIDTH)}">
+    <div data-alto-name="{local-name(.)}" class="{descendant::alto:String[position()=last()]/@STYLEREFS}">
       <xsl:apply-templates />
     </div>
   </xsl:template>
   <!--preprocessing for table structures-->
   <xsl:template match="alto:TextBlock[count(alto:TextLine) &gt; 1
-                       and max(//alto:TextLine/@WIDTH) &gt; sum(alto:TextLine/@WIDTH)-10
+                       and max(root()//alto:TextLine/@WIDTH) &gt; sum(alto:TextLine/@WIDTH)-10
                        ]" priority="10">
     <tr>
       <xsl:apply-templates />
@@ -81,17 +82,17 @@
       <!--Handling line-breaks here-->
       <xsl:choose>
 	<xsl:when test="local-name(preceding-sibling::*[1])='TextLine'
-                        and (preceding-sibling::*[1]/@WIDTH)-(@WIDTH) &gt; 50">
+                        and (preceding-sibling::*[1]/@WIDTH)-(@WIDTH) &gt; 100">
 	  <br/>
 	</xsl:when>
-	<xsl:when test="*[not(position()=last())] or *[not(matches(alto:String[position()=last()]/@CONTENT,'(\-|­)$'))]">
-	  <xsl:text>&#x20;</xsl:text>
+	<xsl:when test=".[not(position()=last())] or .[not(matches(alto:String[position()=last()]/@CONTENT,'(\-|­)$'))]">
+	  <span data-alto-name="line-break"><xsl:text>&#x20;</xsl:text></span>
 	</xsl:when>
       </xsl:choose>
     </span>
   </xsl:template>
   <xsl:template match="alto:TextLine[count(../alto:TextLine) &gt; 1
-                       and max(//alto:TextLine/@WIDTH) &gt; sum(../alto:TextLine/@WIDTH)-10
+                       and max(root()//alto:TextLine/@WIDTH) &gt; sum(../alto:TextLine/@WIDTH)-10
                        ]"  priority="10">
     <td>
       <xsl:if test="@STYLEREFS">
@@ -127,8 +128,8 @@
 	<xsl:attribute name="class">
 	  <xsl:value-of select="preceding-sibling::alto:String[1]/@STYLEREFS"/>
 	</xsl:attribute>
+	<xsl:text>&#x20;</xsl:text>
       </xsl:if>
-      <xsl:text>&#x20;</xsl:text>
     </span>
   </xsl:template>
   <xsl:template match="alto:Illustration">
