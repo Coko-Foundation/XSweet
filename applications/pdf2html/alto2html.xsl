@@ -59,7 +59,7 @@
   </xsl:template>
   <xsl:template match="alto:Page">
     <!--TODO: Page-breaks yet to be handled-->
-    <div data-alto-name="{local-name(.)}" data-alto-maxwidth="{max(//alto:TextLine/@WIDTH)}">
+    <div data-alto-name="{local-name(.)}" data-alto-maxwidth="{max(descendant::alto:TextLine/@WIDTH)}">
       <xsl:apply-templates />
     </div>
   </xsl:template>
@@ -70,7 +70,7 @@
   </xsl:template>
   <!--preprocessing for table structures-->
   <xsl:template match="alto:TextBlock[count(alto:TextLine) &gt; 1
-                       and max(root()//alto:TextLine/@WIDTH) &gt; sum(alto:TextLine/@WIDTH)-10
+                       and max(//alto:TextLine/@WIDTH) &gt; sum(alto:TextLine/@WIDTH)-10
                        ]" priority="10">
     <tr>
       <xsl:apply-templates />
@@ -108,6 +108,7 @@
     <xsl:param name="styleId" select="@STYLEREFS" />
     <xsl:param name="styletag" select="//alto:TextStyle[@ID=$styleId]"/>
     <xsl:param name="style" select="$styletag/@FONTSTYLE" />
+    <xsl:param name="size" select="$styletag/@FONTSIZE" />
     <span data-alto-name="{local-name(.)}">
       <xsl:if test="@STYLEREFS">
 	<xsl:attribute name="class">
@@ -117,6 +118,11 @@
       <xsl:if test="$style">
 	<xsl:attribute name="font-style">
 	  <xsl:value-of select="$style"/>
+	</xsl:attribute>
+      </xsl:if>
+      <xsl:if test="$size">
+	<xsl:attribute name="font-size">
+	  <xsl:value-of select="$size"/>
 	</xsl:attribute>
       </xsl:if>
       <xsl:value-of select="@CONTENT"/>

@@ -10,6 +10,53 @@
       <xsl:apply-templates select="node()|*|@*" />
     </xsl:copy>
   </xsl:template>
+  <xsl:template match="div[@data-alto-name='TextBlock']">
+    <xsl:param name="lfz" select="descendant::span[@font-size][position()=last()]" />
+    <xsl:param name="maxfs" select="max(//span[@font-size]/@font-size)" />
+    <xsl:param name="smaxfs" select="max(//span[@font-size &lt; $maxfs]/@font-size)" />
+    <xsl:param name="tmaxfs" select="max(//span[@font-size &lt; $smaxfs]/@font-size)" />
+    <xsl:param name="ename">
+      <xsl:choose>
+	<xsl:when test="$lfz
+                        and $maxfs=$lfz/@font-size
+			and $lfz/@font-style='bold'
+			">
+	  <xsl:text>h1</xsl:text>
+	</xsl:when>
+	<xsl:when test="$lfz
+                        and $smaxfs=$lfz/@font-size
+			and $lfz/@font-style='bold'">
+	  <xsl:text>h2</xsl:text>
+	</xsl:when>
+	<xsl:when test="$lfz
+                        and $tmaxfs=$lfz/@font-size
+			and $lfz/@font-style='bold'">
+	  <xsl:text>h3</xsl:text>
+	</xsl:when>
+	<xsl:otherwise>
+	  <xsl:text>div</xsl:text>
+	</xsl:otherwise>
+      </xsl:choose>
+    </xsl:param>
+    <xsl:element name="{$ename}">
+      <xsl:if test="$ename='div'">
+	<!--xsl:attribute name="maxfs" select="$maxfs"/>
+	<xsl:attribute name="smaxfs" select="$smaxfs"/-->
+	<xsl:attribute name="data-alto-name" select="'TextBlock'"/>
+	<xsl:if test="$lfz">
+	  <xsl:attribute name="font-size">
+	    <xsl:value-of select="$lfz/@font-size"/>
+	  </xsl:attribute>
+	</xsl:if>
+	<xsl:if test="@class">
+	  <xsl:attribute name="class">
+	    <xsl:value-of select="@class"/>
+	  </xsl:attribute>
+	</xsl:if>
+      </xsl:if>
+      <xsl:apply-templates />
+    </xsl:element>
+  </xsl:template>
   <xsl:template match="span">
     <xsl:apply-templates />
     <xsl:text>&#x20;</xsl:text>
