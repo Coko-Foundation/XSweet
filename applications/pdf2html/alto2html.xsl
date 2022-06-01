@@ -69,7 +69,7 @@
     </div>
   </xsl:template>
   <xsl:template match="alto:TextBlock[(@HEIGHT*1.0) &gt; (@WIDTH*1.0)
-                                      and (@HEIGHT*1.0) &gt; 50]">
+                                      and (@WIDTH*1.0) &lt; 20]">
     <!--div data-alto-name="{local-name(.)}" class="{descendant::alto:String[position()=last()]/@STYLEREFS}" text-align="vertical">
       <xsl:apply-templates />
     </div-->
