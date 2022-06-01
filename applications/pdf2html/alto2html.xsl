@@ -68,6 +68,12 @@
       <xsl:apply-templates />
     </div>
   </xsl:template>
+  <xsl:template match="alto:TextBlock[(@HEIGHT*1.0) &gt; (@WIDTH*1.0)
+                                      and (@HEIGHT*1.0) &gt; 50]">
+    <!--div data-alto-name="{local-name(.)}" class="{descendant::alto:String[position()=last()]/@STYLEREFS}" text-align="vertical">
+      <xsl:apply-templates />
+    </div-->
+  </xsl:template>
   <!--preprocessing for table structures-->
   <xsl:template match="alto:TextBlock[count(alto:TextLine) &gt; 1
                        and max(//alto:TextLine/@WIDTH) &gt; sum(alto:TextLine/@WIDTH)-10
