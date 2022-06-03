@@ -50,19 +50,19 @@
     <xsl:param name="fmaxfs" select="max(//span[(@font-size*1.0) &lt; ($tmaxfs*1.0)]/@font-size)" />
     <xsl:param name="ename">
       <xsl:choose>
-	<xsl:when test="matches(.,'^\s*[0-9]+[.]?\s')
+	<xsl:when test="matches(.,'^\s*[0-9]+[.]?\s.{3,}')
                         and string-length(.) &lt; 100
 			and ($lfz/@font-style='bold' or not(matches(.,'[a-z]')))
 			">
 	  <xsl:text>h2</xsl:text>
 	</xsl:when>
-	<xsl:when test="matches(.,'^\s*[0-9]+[.][0-9]+\s')
+	<xsl:when test="matches(.,'^\s*[0-9]+[.][0-9]+\s.{3,}')
                         and string-length(.) &lt; 100
 			and ($lfz/@font-style='bold' or not(matches(.,'[a-z]')))
 			">
 	  <xsl:text>h3</xsl:text>
 	</xsl:when>
-	<xsl:when test="matches(.,'^\s*[0-9]+[.][0-9]+[.][0-9]+\s')
+	<xsl:when test="matches(.,'^\s*[0-9]+[.][0-9]+[.][0-9]+\s.{3,}')
                         and string-length(.) &lt; 100
 			and ($lfz/@font-style='bold' or not(matches(.,'[a-z]')))
 			">
@@ -70,24 +70,29 @@
 	</xsl:when>
 	<xsl:when test="($maxfs*1.0)=($lfz/@font-size*1.0)
 			and ($lfz/@font-style='bold' or not(matches(.,'[a-z]')))
+                        and string-length(.) &lt; 100
+                        and not(matches(.,'^[0-9]+$'))
 			">
 	  <xsl:text>h1</xsl:text>
 	</xsl:when>
 	<xsl:when test="($smaxfs*1.0)=($lfz/@font-size*1.0)
-			and ($lfz/@font-style='bold' or not(matches(.,'[a-z]')) or matches(.,'/^[0-9]/'))
+			and ($lfz/@font-style='bold' or not(matches(.,'[a-z]')))
                         and string-length(.) &lt; 100
+                        and not(matches(.,'^[0-9]+$'))
 			">
 	  <xsl:text>h2</xsl:text>
 	</xsl:when>
 	<xsl:when test="($tmaxfs*1.0)=($lfz/@font-size*1.0)
-			and ($lfz/@font-style='bold' or not(matches(.,'/[a-z]/')) or matches(.,'/^[0-9]/'))
+			and ($lfz/@font-style='bold' or not(matches(.,'[a-z]')))
                         and string-length(.) &lt; 100
+                        and not(matches(.,'^[0-9]+$'))
 			">
 	  <xsl:text>h3</xsl:text>
 	</xsl:when>
 	<xsl:when test="($fmaxfs*1.0)=($lfz/@font-size*1.0)
-			and ($lfz/@font-style='bold' or not(matches(.,'/[a-z]/')) or matches(.,'/^[0-9]/'))
+			and ($lfz/@font-style='bold' or not(matches(.,'[a-z]')))
                         and string-length(.) &lt; 100
+                        and not(matches(.,'^[0-9]+$'))
 			">
 	  <xsl:text>h4</xsl:text>
 	</xsl:when>

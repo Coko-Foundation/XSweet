@@ -79,35 +79,42 @@
                        and max(//alto:TextLine/@WIDTH) &gt; sum(alto:TextLine/@WIDTH)-10
                        ]" priority="10">
     <tr>
-      <xsl:apply-templates />
+      <xsl:apply-templates>
+	<xsl:with-param name="alto-info" select="'table'" />
+      </xsl:apply-templates>
     </tr>
   </xsl:template>
   <xsl:template match="alto:TextLine">
-    <span data-alto-name="{local-name(.)}">
-      <xsl:apply-templates />
-      <!--Handling line-breaks here-->
-      <xsl:choose>
-	<xsl:when test="local-name(preceding-sibling::*[1])='TextLine'
-                        and (preceding-sibling::*[1]/@WIDTH)-(@WIDTH) &gt; 100">
-	  <br/>
-	</xsl:when>
-	<xsl:when test=".[not(position()=last())] or .[not(matches(alto:String[position()=last()]/@CONTENT,'(\-|­)$'))]">
-	  <span data-alto-name="line-break"><xsl:text>&#x20;</xsl:text></span>
-	</xsl:when>
-      </xsl:choose>
-    </span>
-  </xsl:template>
-  <xsl:template match="alto:TextLine[count(../alto:TextLine) &gt; 1
-                       and max(root()//alto:TextLine/@WIDTH) &gt; sum(../alto:TextLine/@WIDTH)-10
-                       ]"  priority="10">
-    <td>
-      <xsl:if test="@STYLEREFS">
-	<xsl:attribute name="class">
-	  <xsl:value-of select="@STYLEREFS"/>
-	</xsl:attribute>
-      </xsl:if>
-      <xsl:apply-templates />
-    </td>
+    <xsl:param name="alto-info" />
+    <xsl:choose>
+      <xsl:when test="$alto-info='table'">
+	<td>
+	  <xsl:if test="@STYLEREFS">
+	    <xsl:attribute name="class">
+	      <xsl:value-of select="@STYLEREFS"/>
+	    </xsl:attribute>
+	  </xsl:if>
+	  <xsl:apply-templates>
+	    <xsl:with-param name="alto-info" select="'table'" />
+	  </xsl:apply-templates>
+	</td>
+      </xsl:when>
+      <xsl:otherwise>
+	<span data-alto-name="{local-name(.)}">
+	  <xsl:apply-templates />
+	  <!--Handling line-breaks here-->
+	  <xsl:choose>
+	    <xsl:when test="local-name(preceding-sibling::*[1])='TextLine'
+                            and (preceding-sibling::*[1]/@WIDTH)-(@WIDTH) &gt; 100">
+	      <br/>
+	    </xsl:when>
+	    <xsl:when test=".[not(position()=last())] or .[not(matches(alto:String[position()=last()]/@CONTENT,'(\-|­)$'))]">
+	      <span data-alto-name="line-break"><xsl:text>&#x20;</xsl:text></span>
+	    </xsl:when>
+	  </xsl:choose>
+	</span>
+      </xsl:otherwise>
+    </xsl:choose>
   </xsl:template>
 
   <xsl:template match="alto:String">
@@ -135,12 +142,17 @@
     </span>
   </xsl:template>
   <xsl:template match="alto:SP[@WIDTH &gt; 0.1]">
+    <xsl:param name="alto-info" />
     <span data-alto-name="{local-name(.)}">
       <xsl:if test="preceding-sibling::alto:String[1]/@STYLEREFS">
 	<xsl:attribute name="class">
 	  <xsl:value-of select="preceding-sibling::alto:String[1]/@STYLEREFS"/>
 	</xsl:attribute>
-	<xsl:text>&#x20;</xsl:text>
+      </xsl:if>
+      <xsl:text>&#x20;</xsl:text>
+      <xsl:if test="$alto-info='table'
+                    and @WIDTH &gt; 5">
+	<xsl:text>|&#x20;</xsl:text>
       </xsl:if>
     </span>
   </xsl:template>
