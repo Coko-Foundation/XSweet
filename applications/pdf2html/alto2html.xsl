@@ -78,7 +78,7 @@
   <xsl:template match="alto:TextBlock[count(alto:TextLine) &gt; 1
                        and max(//alto:TextLine/@WIDTH) &gt; sum(alto:TextLine/@WIDTH)-10
                        ]" priority="10">
-    <tr>
+    <tr class="{descendant::alto:String[position()=last()]/@STYLEREFS}">
       <xsl:apply-templates>
 	<xsl:with-param name="alto-info" select="'table'" />
       </xsl:apply-templates>
