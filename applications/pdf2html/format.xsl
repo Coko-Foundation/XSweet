@@ -16,7 +16,7 @@
     <xsl:text>&#x20;</xsl:text>
   </xsl:template>
   <xsl:template match="span[count(*) = 0
-                            and count(../span) &gt; 1
+                            and (count(../span) &gt; 1 or boolean(..[self::td]))
                             and @font-style
                             and not(@class=ancestor::div[1]/@class)
 			    ]">
@@ -40,6 +40,14 @@
 	<xsl:apply-templates />
       </xsl:otherwise>
     </xsl:choose>
+  </xsl:template>
+  <xsl:template match="trx">
+    <xsl:for-each-group select="*" group-starting-with="td[not(@pHPOS) 
+							   or (@HPOS) &lt; (@pHPOS)]">
+      <tr>
+	<xsl:apply-templates select="current-group()" />
+      </tr>
+    </xsl:for-each-group>
   </xsl:template>
   <xsl:template match="div[@data-alto-name='TextBlock'
                        and string-length(.) &lt; 100]">

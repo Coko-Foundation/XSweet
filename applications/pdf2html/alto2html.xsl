@@ -75,10 +75,22 @@
     </div-->
   </xsl:template>
   <!--preprocessing for table structures-->
-  <xsl:template match="alto:TextBlock[count(alto:TextLine) &gt; 1
-                       and max(//alto:TextLine/@WIDTH) &gt; sum(alto:TextLine/@WIDTH)-10
-                       ]" priority="10">
-    <tr class="{descendant::alto:String[position()=last()]/@STYLEREFS}">
+  <xsl:template match="alto:TextBlock[(count(alto:TextLine) &gt; 1
+		                         or (count(alto:TextLine) = 1 
+                                              and count(alto:TextLine[1]/alto:String[matches(@CONTENT,'^([0-9]+[.])?[0-9]+$')]) &gt; 3))
+                                       and max(//alto:TextLine/@WIDTH) &gt; sum(alto:TextLine/@WIDTH)-10
+				       ]" priority="10">
+    <xsl:param name="pHPOS" select="(preceding-sibling::*[1]/@HPOS) + (preceding-sibling::*[1]/@WIDTH)"/>
+    <tr class="{descendant::alto:String[position()=last() and not(matches(@CONTENT,'^([0-9]+[.])?[0-9]+$'))]/@STYLEREFS}">
+      <xsl:if test="preceding-sibling::*[1]/@HPOS">
+	<xsl:attribute name="pHPOS" select="$pHPOS" />
+      </xsl:if>
+      <xsl:if test="@HPOS">
+	<xsl:attribute name="HPOS" select="@HPOS" />
+      </xsl:if>
+      <xsl:if test="@WIDTH">
+	<xsl:attribute name="WIDTH" select="@WIDTH" />
+      </xsl:if>
       <xsl:apply-templates>
 	<xsl:with-param name="alto-info" select="'table'" />
       </xsl:apply-templates>
@@ -86,6 +98,7 @@
   </xsl:template>
   <xsl:template match="alto:TextLine">
     <xsl:param name="alto-info" />
+    <xsl:param name="pHPOS" select="(preceding-sibling::*[1]/@HPOS) + (preceding-sibling::*[1]/@WIDTH)"/>
     <xsl:choose>
       <xsl:when test="$alto-info='table'">
 	<td>
@@ -93,6 +106,15 @@
 	    <xsl:attribute name="class">
 	      <xsl:value-of select="@STYLEREFS"/>
 	    </xsl:attribute>
+	  </xsl:if>
+	  <xsl:if test="preceding-sibling::*[1]/@HPOS">
+	    <xsl:attribute name="pHPOS" select="$pHPOS" />
+	  </xsl:if>
+	  <xsl:if test="@HPOS">
+	    <xsl:attribute name="HPOS" select="@HPOS" />
+	  </xsl:if>
+	  <xsl:if test="@WIDTH">
+	    <xsl:attribute name="WIDTH" select="@WIDTH" />
 	  </xsl:if>
 	  <xsl:apply-templates>
 	    <xsl:with-param name="alto-info" select="'table'" />
