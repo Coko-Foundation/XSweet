@@ -18,13 +18,50 @@
       <xsl:apply-templates select="node()|*|@*" mode="block"/>
     </xsl:copy>
   </xsl:template>
+  <xsl:template match="alto:Page">
+    <xsl:param name="pgw" select="@WIDTH" />
+    <xsl:param name="hpgw" select="((@WIDTH)*0.5)" />
+    <xsl:param name="cTB" select="count(descendant::alto:TextBlock)" />
+    <xsl:param name="chTB" select="count(descendant::alto:TextBlock[(@WIDTH) &lt; ($hpgw)])" />
+    <xsl:param name="cols">
+      <xsl:choose>
+	<xsl:when test="($chTB*2) &gt; ($cTB)">
+	  <xsl:text>2</xsl:text>
+	</xsl:when>
+	<xsl:otherwise>
+	  <xsl:text>1</xsl:text>
+	</xsl:otherwise>
+      </xsl:choose>
+    </xsl:param>
+    <xsl:copy>
+      <xsl:attribute name="page-width" select="$pgw" />
+      <xsl:attribute name="half-page-width" select="$hpgw" />
+      <xsl:attribute name="text-blocks" select="$cTB" />
+      <xsl:attribute name="half-text-blocks" select="$chTB" />
+      <xsl:attribute name="columns" select="$cols"/>
+      <xsl:apply-templates>
+	<xsl:with-param name="columns" select="$cols"/>
+      </xsl:apply-templates>
+    </xsl:copy>
+  </xsl:template>
+
   <xsl:template match="alto:PrintSpace">
-    <xsl:for-each-group select="*" group-starting-with="*[not(preceding-sibling::*[1]) 
-                                                          or (@HPOS) &lt; (preceding-sibling::*[1]/@HPOS) + (preceding-sibling::*[1]/@WIDTH) - 12]">
-      <TextBlock HPOS="{current-group()[1]/@HPOS}" WIDTH="{current-group()[1]/@WIDTH}" pHPOS="{(preceding-sibling::*[1]/@HPOS) + (preceding-sibling::*[1]/@WIDTH)}">
-	<xsl:apply-templates select="current-group()" mode="block"/>
-      </TextBlock>
-    </xsl:for-each-group>
+    <xsl:param name="columns" />
+    <xsl:copy>
+      <xsl:choose>
+	<xsl:when test="($columns) = 1">
+	  <xsl:for-each-group select="*" group-starting-with="*[not(preceding-sibling::*[1]) 
+                                                              or (@HPOS) &lt; (preceding-sibling::*[1]/@HPOS) + (preceding-sibling::*[1]/@WIDTH) - 12]">
+	    <TextBlock HPOS="{current-group()[1]/@HPOS}" WIDTH="{current-group()[1]/@WIDTH}" pHPOS="{(preceding-sibling::*[1]/@HPOS) + (preceding-sibling::*[1]/@WIDTH)}">
+	      <xsl:apply-templates select="current-group()" mode="block"/>
+	    </TextBlock>
+	  </xsl:for-each-group>
+	</xsl:when>
+	<xsl:otherwise>
+	  <xsl:apply-templates />
+	</xsl:otherwise>
+      </xsl:choose>
+    </xsl:copy>
   </xsl:template>
   <xsl:template match="alto:TextBlock" mode="block">
     <xsl:apply-templates mode="block"/>

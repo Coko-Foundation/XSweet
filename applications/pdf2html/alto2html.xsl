@@ -142,8 +142,25 @@
   <xsl:template match="alto:String">
     <xsl:param name="styleId" select="@STYLEREFS" />
     <xsl:param name="styletag" select="//alto:TextStyle[@ID=$styleId]"/>
+    <xsl:param name="family" select="$styletag/@FONTFAMILY" />
     <xsl:param name="style" select="$styletag/@FONTSTYLE" />
     <xsl:param name="size" select="$styletag/@FONTSIZE" />
+    <xsl:param name="familystyle">
+      <xsl:choose>
+	<xsl:when test="matches($family,'medi(um)?$')">
+	  <xsl:text>bold</xsl:text>
+	</xsl:when>
+	<xsl:when test="matches($family,'(ital(ics)?|cmmi[0-9]+)$')">
+	  <xsl:text>italic</xsl:text>
+	</xsl:when>
+	<xsl:when test="matches($family,'(bold|cmbx[0-9]+)$')">
+	  <xsl:text>bold</xsl:text>
+	</xsl:when>
+	<xsl:otherwise>
+	  <xsl:text>none</xsl:text>
+	</xsl:otherwise>
+      </xsl:choose>
+    </xsl:param>
     <span data-alto-name="{local-name(.)}">
       <xsl:if test="@STYLEREFS">
 	<xsl:attribute name="class">
@@ -153,6 +170,11 @@
       <xsl:if test="$style">
 	<xsl:attribute name="font-style">
 	  <xsl:value-of select="$style"/>
+	</xsl:attribute>
+      </xsl:if>
+      <xsl:if test="$familystyle">
+	<xsl:attribute name="family-style">
+	  <xsl:value-of select="$familystyle"/>
 	</xsl:attribute>
       </xsl:if>
       <xsl:if test="$size">

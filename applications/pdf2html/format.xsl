@@ -21,10 +21,10 @@
                             and not(@class=ancestor::div[1]/@class)
 			    ]">
     <xsl:choose>
-      <xsl:when test="@font-style='bold'">
+      <xsl:when test="@font-style='bold' or @family-style='bold'">
 	<b><xsl:apply-templates /></b>
       </xsl:when>
-      <xsl:when test="@font-style='italics'">
+      <xsl:when test="@font-style='italics' or @family-style='italic'">
 	<i><xsl:apply-templates /></i>
       </xsl:when>
       <xsl:when test="@font-style='bold italics'">
@@ -51,7 +51,7 @@
   </xsl:template>
   <xsl:template match="div[@data-alto-name='TextBlock'
                        and string-length(.) &lt; 100]">
-    <xsl:param name="lfz" select="descendant::span[@font-size][position()=last()]" />
+    <xsl:param name="lfz" select="descendant::span[@font-style or @family-style][1]" />
     <xsl:param name="maxfs" select="max(//span[@font-size]/@font-size)" />
     <xsl:param name="smaxfs" select="max(//span[(@font-size*1.0) &lt; ($maxfs*1.0)]/@font-size)" />
     <xsl:param name="tmaxfs" select="max(//span[(@font-size*1.0) &lt; ($smaxfs*1.0)]/@font-size)" />
@@ -60,45 +60,44 @@
       <xsl:choose>
 	<xsl:when test="matches(.,'^\s*[0-9]+[.]?\s.{3,}')
                         and string-length(.) &lt; 100
-			and ($lfz/@font-style='bold' or not(matches(.,'[a-z]')))
-			">
+                        and ($lfz/@font-style='bold' or $lfz/@family-style='bold' or not(matches(.,'[a-z]')))">
 	  <xsl:text>h2</xsl:text>
 	</xsl:when>
 	<xsl:when test="matches(.,'^\s*[0-9]+[.][0-9]+\s.{3,}')
                         and string-length(.) &lt; 100
-			and ($lfz/@font-style='bold' or not(matches(.,'[a-z]')))
+			and ($lfz/@font-style='bold'  or $lfz/@family-style='bold' or not(matches(.,'[a-z]')))
 			">
 	  <xsl:text>h3</xsl:text>
 	</xsl:when>
 	<xsl:when test="matches(.,'^\s*[0-9]+[.][0-9]+[.][0-9]+\s.{3,}')
                         and string-length(.) &lt; 100
-			and ($lfz/@font-style='bold' or not(matches(.,'[a-z]')))
+			and ($lfz/@font-style='bold'  or $lfz/@family-style='bold' or not(matches(.,'[a-z]')))
 			">
 	  <xsl:text>h4</xsl:text>
 	</xsl:when>
 	<xsl:when test="($maxfs*1.0)=($lfz/@font-size*1.0)
-			and ($lfz/@font-style='bold' or not(matches(.,'[a-z]')))
+			and ($lfz/@font-style='bold'  or $lfz/@family-style='bold' or not(matches(.,'[a-z]')))
                         and string-length(.) &lt; 100
                         and not(matches(.,'^[0-9]+$'))
 			">
 	  <xsl:text>h1</xsl:text>
 	</xsl:when>
 	<xsl:when test="($smaxfs*1.0)=($lfz/@font-size*1.0)
-			and ($lfz/@font-style='bold' or not(matches(.,'[a-z]')))
+			and ($lfz/@font-style='bold'  or $lfz/@family-style='bold' or not(matches(.,'[a-z]')))
                         and string-length(.) &lt; 100
                         and not(matches(.,'^[0-9]+$'))
 			">
 	  <xsl:text>h2</xsl:text>
 	</xsl:when>
 	<xsl:when test="($tmaxfs*1.0)=($lfz/@font-size*1.0)
-			and ($lfz/@font-style='bold' or not(matches(.,'[a-z]')))
+			and ($lfz/@font-style='bold'  or $lfz/@family-style='bold' or not(matches(.,'[a-z]')))
                         and string-length(.) &lt; 100
                         and not(matches(.,'^[0-9]+$'))
 			">
 	  <xsl:text>h3</xsl:text>
 	</xsl:when>
 	<xsl:when test="($fmaxfs*1.0)=($lfz/@font-size*1.0)
-			and ($lfz/@font-style='bold' or not(matches(.,'[a-z]')))
+			and ($lfz/@font-style='bold'  or $lfz/@family-style='bold' or not(matches(.,'[a-z]')))
                         and string-length(.) &lt; 100
                         and not(matches(.,'^[0-9]+$'))
 			">
