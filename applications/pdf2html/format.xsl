@@ -13,7 +13,7 @@
   </xsl:template>
   <xsl:template match="span">
     <xsl:apply-templates />
-    <xsl:text>&#x20;</xsl:text>
+    <!--xsl:text>&#x20;</xsl:text-->
   </xsl:template>
   <xsl:template match="span[count(*) = 0
                             and (count(../span) &gt; 1 or boolean(..[self::td]))
@@ -43,7 +43,7 @@
   </xsl:template>
   <xsl:template match="trx">
     <xsl:for-each-group select="*" group-starting-with="td[not(@pHPOS) 
-							   or (@HPOS) &lt; (@pHPOS)]">
+							   or (@HPOS) &lt; (@pHPOS)+5]">
       <tr>
 	<xsl:apply-templates select="current-group()" />
       </tr>

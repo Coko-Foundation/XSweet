@@ -130,8 +130,8 @@
                             and (preceding-sibling::*[1]/@WIDTH)-(@WIDTH) &gt; 100">
 	      <br/>
 	    </xsl:when>
-	    <xsl:when test=".[not(position()=last())] or .[not(matches(alto:String[position()=last()]/@CONTENT,'(\-|­)$'))]">
-	      <span data-alto-name="line-break"><xsl:text>&#x20;</xsl:text></span>
+	    <xsl:when test="not(matches(alto:String[position()=last()]/@CONTENT,'(-|­)$'))">
+	      <span data-alto-name="line-break" last="{alto:String[position()=last()]/@CONTENT}"><xsl:text>&#x20;</xsl:text></span>
 	    </xsl:when>
 	  </xsl:choose>
 	</span>
