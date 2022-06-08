@@ -17,7 +17,7 @@
     </xsl:copy>
   </xsl:template>
   <xsl:template match="div[@data-alto-name='Page']">
-    <div data-alto-name="{@data-alto-name}">
+    <div data-alto-name="{@data-alto-name}" page-width="{@page-width}" text-width="{@text-width}" columns="{@columns}">
       <xsl:for-each-group select="*" group-adjacent="boolean(self::tr)">
 	<xsl:choose>
 	  <xsl:when test="local-name(current-group()[1])='tr'

@@ -19,10 +19,11 @@
     </xsl:copy>
   </xsl:template>
   <xsl:template match="alto:Page">
-    <xsl:param name="pgw" select="@WIDTH" />
-    <xsl:param name="hpgw" select="((@WIDTH)*0.5)" />
+    <xsl:param name="pgW" select="@WIDTH" />
+    <xsl:param name="tW" select="max(//alto:TextBlock/@WIDTH)" />
+    <xsl:param name="htW" select="(($tW)*0.5)" />
     <xsl:param name="cTB" select="count(descendant::alto:TextBlock)" />
-    <xsl:param name="chTB" select="count(descendant::alto:TextBlock[(@WIDTH) &lt; ($hpgw)])" />
+    <xsl:param name="chTB" select="count(descendant::alto:TextBlock[((@WIDTH) &lt; ($htW)) and ((@WIDTH) &gt; (($htW)*0.3))])" />
     <xsl:param name="cols">
       <xsl:choose>
 	<xsl:when test="($chTB*2) &gt; ($cTB)">
@@ -34,8 +35,8 @@
       </xsl:choose>
     </xsl:param>
     <xsl:copy>
-      <xsl:attribute name="page-width" select="$pgw" />
-      <xsl:attribute name="half-page-width" select="$hpgw" />
+      <xsl:attribute name="page-width" select="$pgW" />
+      <xsl:attribute name="text-width" select="$tW" />
       <xsl:attribute name="text-blocks" select="$cTB" />
       <xsl:attribute name="half-text-blocks" select="$chTB" />
       <xsl:attribute name="columns" select="$cols"/>

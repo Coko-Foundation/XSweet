@@ -59,12 +59,15 @@
   </xsl:template>
   <xsl:template match="alto:Page">
     <!--TODO: Page-breaks yet to be handled-->
-    <div data-alto-name="{local-name(.)}" data-alto-maxwidth="{max(descendant::alto:TextLine/@WIDTH)}">
+    <div data-alto-name="{local-name(.)}" data-alto-maxwidth="{max(descendant::alto:TextLine/@WIDTH)}" page-width="{@page-width}" text-width="{@text-width}" columns="{@columns}">
       <xsl:apply-templates />
     </div>
   </xsl:template>
   <xsl:template match="alto:TextBlock">
     <div data-alto-name="{local-name(.)}" class="{descendant::alto:String[position()=last()]/@STYLEREFS}">
+      <xsl:if test="count(alto:TextLine) &gt; 1">
+	<xsl:attribute name="line-height" select="(alto:TextLine[2]/@VPOS) - (alto:TextLine[1]/@VPOS)"/>
+      </xsl:if>
       <xsl:apply-templates />
     </div>
   </xsl:template>
@@ -175,6 +178,11 @@
       <xsl:if test="$familystyle">
 	<xsl:attribute name="family-style">
 	  <xsl:value-of select="$familystyle"/>
+	</xsl:attribute>
+      </xsl:if>
+      <xsl:if test="$family">
+	<xsl:attribute name="font-family">
+	  <xsl:value-of select="$family"/>
 	</xsl:attribute>
       </xsl:if>
       <xsl:if test="$size">
