@@ -49,4 +49,7 @@
       </tr>
     </xsl:for-each-group>
   </xsl:template>
+  <xsl:template match="div[@data-alto-name='Page']">
+    <xsl:apply-templates />
+  </xsl:template>
 </xsl:stylesheet>

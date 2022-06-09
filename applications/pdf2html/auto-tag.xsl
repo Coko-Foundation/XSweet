@@ -94,4 +94,20 @@
       <xsl:apply-templates />
     </xsl:element>
   </xsl:template>
+  <xsl:template match="div[@data-alto-name='Page']/div[1]" priority="1000">
+    <xsl:param name="hd" select="replace(replace(.,'[0-9]+$',''),'^[0-9]+','')"/>
+    <xsl:choose>
+      <xsl:when test="matches(following-sibling::*[1],'^([a-z]|[0-9]+[. ])')
+                      or ../following-sibling::*/div[1][replace(replace(.,'[0-9]+$',''),'^[0-9]+','')=$hd]">
+	<div data-alto-name="header">
+	  <xsl:apply-templates />
+	</div>
+      </xsl:when>
+      <xsl:otherwise>
+	<xsl:copy>
+	  <xsl:apply-templates />
+	</xsl:copy>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
 </xsl:stylesheet>

@@ -22,15 +22,21 @@
   </xsl:template>
   <xsl:template match="alto:Styles">
     <style>
-      [data-alto-name=Page] {
-      <xsl:value-of select="$pagestyle" />
-      }
       td {
-      border: thin solid black;	   
+         border: thin solid black;	   
       }
       img {
-      background-color: lightgrey;
-      border: thin solid black;	   
+         background-color: lightgrey;
+         border: thin solid black;	   
+      }
+      [data-alto-name=footer] {
+          display: none;
+      }
+      [data-alto-name=header] {
+          display: none;
+      }
+      [data-alto-name=Page] {
+          <xsl:value-of select="$pagestyle" />
       }
       <xsl:apply-templates />
     </style>
