@@ -149,8 +149,9 @@
   </xsl:template>
 
   <xsl:template match="alto:String">
+    <xsl:param name="content" select="@CONTENT" />
     <xsl:param name="styleId" select="@STYLEREFS" />
-    <xsl:param name="styletag" select="//alto:TextStyle[@ID=$styleId]"/>
+    <xsl:param name="styletag" select="//alto:TextStyle[@ID=$styleId]" />
     <xsl:param name="family" select="$styletag/@FONTFAMILY" />
     <xsl:param name="style" select="$styletag/@FONTSTYLE" />
     <xsl:param name="size" select="$styletag/@FONTSIZE" />
@@ -196,7 +197,16 @@
 	  <xsl:value-of select="$size"/>
 	</xsl:attribute>
       </xsl:if>
-      <xsl:value-of select="@CONTENT"/>
+      <xsl:choose>
+	<xsl:when test="position()=last()
+			and matches($content,'(-|­)$')
+			and not(//alto:String[not(position()=last()) and matches(@CONTENT,$content)])">
+	  <xsl:value-of select="replace($content,'(-|­)$','')"/>
+	</xsl:when>
+	<xsl:otherwise>
+	  <xsl:value-of select="$content"/>
+	</xsl:otherwise>
+      </xsl:choose>
     </span>
   </xsl:template>
   <xsl:template match="alto:SP[@WIDTH &gt; 0.1]">
