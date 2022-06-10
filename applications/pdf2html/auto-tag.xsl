@@ -5,7 +5,7 @@
 		exclude-result-prefixes="#all">
   <xsl:output method="xhtml" />
   <xsl:template match="div[@data-alto-name='TextBlock'
-                       and string-length(.) &lt; 100]">
+                       and string-length(.) &lt; 100]" priority="100">
     <xsl:param name="lfz" select="descendant::span[@font-style or @family-style][1]" />
     <xsl:param name="maxfs" select="max(//span[@font-size]/@font-size)" />
     <xsl:param name="smaxfs" select="max(//span[(@font-size*1.0) &lt; ($maxfs*1.0)]/@font-size)" />
@@ -94,7 +94,7 @@
       <xsl:apply-templates />
     </xsl:element>
   </xsl:template>
-  <xsl:template match="div[@data-alto-name='Page']/div[1]" priority="1000">
+  <xsl:template match="div[@data-alto-name='Page']/div[1]">
     <xsl:param name="hd" select="replace(replace(.,'[0-9]+$',''),'^[0-9]+','')"/>
     <xsl:choose>
       <xsl:when test="matches(following-sibling::*[1],'^([a-z]|[0-9]+[. ])')
