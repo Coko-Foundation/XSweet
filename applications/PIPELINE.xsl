@@ -7,6 +7,8 @@
 
   <xsl:output method="xml" indent="no" omit-xml-declaration="yes"/>
 
+  <xsl:param name="skip" />
+  
   <xsl:variable name="transformation-sequence">
     <xsw:transform>docx-extract/docx-html-extract.xsl</xsw:transform>
     <xsw:transform>docx-extract/handle-notes.xsl</xsw:transform>
@@ -19,11 +21,15 @@
     <xsw:transform>htmlevator/applications/header-promote/header-promotion-CHOOSE.xsl</xsw:transform>
     <xsw:transform>math/xsweet_tei_omml2mml.xsl</xsw:transform>
     <xsw:transform>html-polish/final-rinse.xsl</xsw:transform>
-    <xsw:transform>htmlevator/applications/ucp-cleanup/ucp-text-macros.xsl</xsw:transform>
+    <xsl:if test="not($skip='ucp-text-macros')">
+      <xsw:transform>htmlevator/applications/ucp-cleanup/ucp-text-macros.xsl</xsw:transform>
+    </xsl:if>
     <xsw:transform>htmlevator/applications/ucp-cleanup/ucp-mappings.xsl</xsw:transform>
     <xsw:transform>typescript/p-split-around-br.xsl</xsw:transform>
     <xsw:transform>typescript/editoria-basic.xsl</xsw:transform>
-    <xsw:transform>typescript/editoria-reduce.xsl</xsw:transform>
+    <xsl:if test="not($skip='editoria-reduce')">
+      <xsw:transform>typescript/editoria-reduce.xsl</xsw:transform>
+    </xsl:if>
   </xsl:variable>
 
   <!-- Dummy template quiets anxious XSLT engines.  -->
