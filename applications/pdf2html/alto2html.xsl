@@ -13,6 +13,7 @@
   <xsl:template match="/">
     <html>
       <head>
+	<meta charset="UTF-8" />
 	<xsl:apply-templates select="//alto:Styles"/>
       </head>
       <body>
