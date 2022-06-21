@@ -19,11 +19,8 @@
     <xsw:transform>htmlevator/applications/header-promote/header-promotion-CHOOSE.xsl</xsw:transform>
     <xsw:transform>math/xsweet_tei_omml2mml.xsl</xsw:transform>
     <xsw:transform>html-polish/final-rinse.xsl</xsw:transform>
-    <xsw:transform>htmlevator/applications/ucp-cleanup/ucp-text-macros.xsl</xsw:transform>
-    <xsw:transform>htmlevator/applications/ucp-cleanup/ucp-mappings.xsl</xsw:transform>
     <xsw:transform>typescript/p-split-around-br.xsl</xsw:transform>
     <xsw:transform>typescript/editoria-basic.xsl</xsw:transform>
-    <xsw:transform>typescript/editoria-reduce.xsl</xsw:transform>
   </xsl:variable>
 
   <!-- Dummy template quiets anxious XSLT engines.  -->
