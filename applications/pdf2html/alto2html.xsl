@@ -4,6 +4,7 @@
 		xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
 		xmlns:xs="http://www.w3.org/2001/XMLSchema"
 		xmlns:xsw="http://coko.foundation/xsweet"
+		xmlns:functx="http://www.functx.com"
 		exclude-result-prefixes="#all">
   <xsl:param name="pagestyle" select="'border: solid thin black; margin: 2em;'"/>
   <xsl:param name="superstyle" select="'vertical-align:baseline; position:relative; top:-0.4em;'"/>
@@ -201,7 +202,7 @@
       <xsl:choose>
 	<xsl:when test="position()=last()
 			and matches($content,'(-|­)$')
-			and not(//alto:String[not(position()=last()) and matches(@CONTENT,$content)])">
+			and not(//alto:String[not(position()=last()) and matches(@CONTENT,functx:escape-for-regex($content))])">
 	  <xsl:value-of select="replace($content,'(-|­)$','')"/>
 	</xsl:when>
 	<xsl:otherwise>
@@ -252,4 +253,14 @@
       </img>
     </div>
   </xsl:template>
+  <xsl:function name="functx:escape-for-regex" as="xs:string">
+    <xsl:param name="arg" as="xs:string?"/>
+
+    <xsl:sequence
+        select=" 
+		replace($arg,
+		'(\.|\[|\]|\\|\||\-|\^|\$|\?|\*|\+|\{|\}|\(|\))','\\$1')
+		"
+        />
+  </xsl:function>
 </xsl:stylesheet>
