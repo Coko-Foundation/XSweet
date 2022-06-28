@@ -36,19 +36,21 @@
   <xsl:template name="chap">
     <xsl:param name="nodes" />
     <xsl:for-each-group select="w:p|w:tbl" group-starting-with="$nodes">
+      <xsl:variable name="doc-dir" select="replace(
+document-uri(/),'document[.]xml$','')" />
       <xsl:variable name="xml-doc-filename"><xsl:text>document</xsl:text><xsl:value-of select="position()" /><xsl:text>.xml</xsl:text></xsl:variable>
       <xsl:variable name="xml-fn-filename"><xsl:text>footnotes</xsl:text><xsl:value-of select="position()" /><xsl:text>.xml</xsl:text></xsl:variable>
       <xsl:variable name="xml-en-filename"><xsl:text>endnotes</xsl:text><xsl:value-of select="position()" /><xsl:text>.xml</xsl:text></xsl:variable>
       <xsl:variable name="group" select="current-group()" />
       <file><xsl:value-of select="$xml-doc-filename" /></file>
-      <xsl:result-document href="{$xml-doc-filename}">
+      <xsl:result-document href="{$doc-dir}{$xml-doc-filename}">
 	<w:document>
 	  <w:body>
 	    <xsl:apply-templates select="$group" />
 	  </w:body>
 	</w:document>
       </xsl:result-document>
-      <xsl:result-document href="{$xml-fn-filename}">
+      <xsl:result-document href="{$doc-dir}{$xml-fn-filename}">
 	<w:footnotes>
 	  <xsl:for-each select="$group//w:r/w:footnoteReference/@w:id">
 	    <xsl:variable name="footnotes-id" select="."/>
@@ -60,7 +62,7 @@
 	  </xsl:for-each>
 	</w:footnotes>
       </xsl:result-document>
-      <xsl:result-document href="{$xml-en-filename}">
+      <xsl:result-document href="{$doc-dir}{$xml-en-filename}">
 	<w:endnotes>
 	  <xsl:for-each select="$group//w:r/w:endnoteReference/@w:id">
 	    <xsl:variable name="endnotes-id" select="."/>
