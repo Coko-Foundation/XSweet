@@ -1,5 +1,5 @@
 PDFALTO="${HOME}/github/pdfalto/pdfalto"
-SAXON="lib/SaxonHE9-9-1-1J/saxon9he.jar"
+SAXON="../../XSweet-wax2/XSweet/lib/SaxonHE10-3J/saxon-he-10.3.jar"
 pdf=$1
 xml=$(echo "${pdf}"|grep -oP "[^\/]+$"|sed "s/[.]pdf/.xml/i")
 echo "xml:${xml}"
