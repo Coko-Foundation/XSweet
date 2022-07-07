@@ -52,11 +52,4 @@
   <xsl:template match="div[@data-alto-name='Page']">
     <xsl:apply-templates />
   </xsl:template>
-  <xsl:template match="body">
-    <body>
-      <container id="main">
-	<xsl:apply-templates />
-      </container>
-    </body>
-  </xsl:template>
 </xsl:stylesheet>
