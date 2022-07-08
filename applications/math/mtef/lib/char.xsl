@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?Xml version="1.0" encoding="UTF-8"?>
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
 		xmlns:xs="http://www.w3.org/2001/XMLSchema"
 		xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"
@@ -18,12 +18,12 @@
     <m:r>
       <w:rPr>
 	<w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/>
-      </w:rPr>
-      <m:t xml:space="preserve">
-        <xsl:call-template name="charhex">
-          <xsl:with-param name="mt_code_value" select="mt_code_value/text()" />
-        </xsl:call-template>
-      </m:t>
+	</w:rPr>`
+	<m:t xml:space="preserve">
+          <xsl:call-template name="charhex">
+            <xsl:with-param name="mt_code_value" select="mt_code_value/text()" />
+          </xsl:call-template>
+	</m:t>
     </m:r>
   </xsl:template>
 
@@ -38,1561 +38,867 @@
     </m:r>
   </xsl:template>
 
-
-  
-    <!-- All Char rules -->
-
-
-    <xsl:template match="char[mt_code_value='0x0020' and variation='textmode']">
-      <xsl:text disable-output-escaping="yes">&amp;#x00A0;</xsl:text>
-    </xsl:template>
-
-
-
-    <!-- PLUS ABOVE EQUALS -->
-    <xsl:param name="map-private-to-unicode">
-      <charmap private-hex='E901'>&#x2A72;</charmap>
-      <charmap private-hex='E902'>&#x2A71;</charmap>
-      <charmap private-hex='E903'>&#x2A26;</charmap>
-    </xsl:param>
-
-
-
-    <!-- PLUS BELOW TILDE -->
-    <xsl:template match="char[mt_code_value='0xE904' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2A24;</xsl:text></mo>
-    </xsl:template>
-
-    <!-- PLUS BELOW TILDE -->
-    <xsl:template match="char[mt_code_value='0xE904' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2A24;</xsl:text>
-    </xsl:template>
-
-    <!-- SUPERSET OF OR EQUAL TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xE90B' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2287;</xsl:text></mo>
-    </xsl:template>
-
-    <!-- SUPERSET OF OR EQUAL TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xE90B' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2287;</xsl:text>
-    </xsl:template>
-
-    <!-- SUBSET OF OR EQUAL TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xE90C' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2286;</xsl:text></mo>
-    </xsl:template>
-
-    <!-- SUBSET OF OR EQUAL TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xE90C' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2286;</xsl:text>
-    </xsl:template>
-
-    <!-- LESS-THAN EQUAL TO (DOUBLE) OR GREATER-THAN -->
-    <xsl:template match="char[mt_code_value='0xE922' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x22DA;</xsl:text></mo>
-    </xsl:template>
-
-    <!-- LESS-THAN EQUAL TO (DOUBLE) OR GREATER-THAN -->
-    <xsl:template match="char[mt_code_value='0xE922' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x22DA;</xsl:text>
-    </xsl:template>
-
-    <!-- UNSUPPORTED: EQUIVALENT TO OR GREATER-THAN -->
-    <xsl:template match="char[mt_code_value='0xE923' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
-
-    <!-- UNSUPPORTED: EQUIVALENT TO OR GREATER-THAN -->
-    <xsl:template match="char[mt_code_value='0xE923' and variation='textmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
-
-    <!-- TILDE WITH DOT -->
-    <xsl:template match="char[mt_code_value='0xE924' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2A6A;</xsl:text></mo>
-    </xsl:template>
-
-    <!-- TILDE WITH DOT -->
-    <xsl:template match="char[mt_code_value='0xE924' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2A6A;</xsl:text>
-    </xsl:template>
-
-    <!-- TILDE WITH TWO DOTS -->
-    <xsl:template match="char[mt_code_value='0xE925' and variation='mathmode']">
-        <mover accent='true'><mo><xsl:text disable-output-escaping="yes">&amp;#x223B;</xsl:text></mo><mo><xsl:text disable-output-escaping="yes">&amp;#x00A8;</xsl:text></mo></mover>
-    </xsl:template>
-
-    <!-- UNSUPPORTED: TILDE WITH TWO DOTS -->
-    <xsl:template match="char[mt_code_value='0xE925' and variation='textmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
-
-    <!-- GREATER-THAN EQUAL TO (DOUBLE) OR LESS-THAN -->
-    <xsl:template match="char[mt_code_value='0xE92D' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x22DB;</xsl:text></mo>
-    </xsl:template>
-
-    <!-- GREATER-THAN EQUAL TO (DOUBLE) OR LESS-THAN -->
-    <xsl:template match="char[mt_code_value='0xE92D' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x22DB;</xsl:text>
-    </xsl:template>
-
-    <!-- LESS-THAN OR APPROXIMATELY EQUAL TO -->
-    <xsl:template match="char[mt_code_value='0xE932' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2272;</xsl:text></mo>
-    </xsl:template>
-
-    <!-- LESS-THAN OR APPROXIMATELY EQUAL TO -->
-    <xsl:template match="char[mt_code_value='0xE932' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2272;</xsl:text>
-    </xsl:template>
-
-    <!-- GREATER-THAN OR APPROXIMATELY EQUAL TO -->
-    <xsl:template match="char[mt_code_value='0xE933' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2273;</xsl:text></mo>
-    </xsl:template>
-
-    <!-- GREATER-THAN OR APPROXIMATELY EQUAL TO -->
-    <xsl:template match="char[mt_code_value='0xE933' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2273;</xsl:text>
-    </xsl:template>
-
-    <!-- PRECEDES OR EQUIVALENT TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xE93A' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x227E;</xsl:text></mo>
-    </xsl:template>
-
-    <!-- PRECEDES OR EQUIVALENT TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xE93A' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x227E;</xsl:text>
-    </xsl:template>
-
-    <!-- SUCCEEDS OR EQUIVALENT TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xE93B' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x227F;</xsl:text></mo>
-    </xsl:template>
-
-    <!-- SUCCEEDS OR EQUIVALENT TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xE93B' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x227F;</xsl:text>
-    </xsl:template>
-
-    <!-- MEDIUM DOT OPERATOR (FREE RADICAL) -->
-    <xsl:template match="char[mt_code_value='0xE98F' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x00B7;</xsl:text></mo>
-    </xsl:template>
-
-    <!-- MEDIUM DOT OPERATOR (FREE RADICAL) -->
-    <xsl:template match="char[mt_code_value='0xE98F' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x00B7;</xsl:text>
-    </xsl:template>
-
-    <!-- NOT LESS-THAN OR EQUAL TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xEA06' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2270;</xsl:text></mo>
-    </xsl:template>
-
-    <!-- NOT LESS-THAN OR EQUAL TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xEA06' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2270;</xsl:text>
-    </xsl:template>
-
-    <!-- NOT GREATER-THAN OR EQUAL TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xEA07' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2271;</xsl:text></mo>
-    </xsl:template>
-
-    <!-- NOT GREATER-THAN OR EQUAL TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xEA07' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2271;</xsl:text>
-    </xsl:template>
+  <!-- Private Unicode characters -->
+  <xsl:param name="map-private-to-unicode">
+    <charmap private-hex='0020'>&#x00A0;</charmap>
+    <charmap private-hex='E901'>&#x2A72;</charmap>
+    <charmap private-hex='E902'>&#x2A71;</charmap>
+    <charmap private-hex='E903'>&#x2A26;</charmap>
+    <charmap private-hex='E904'>&#x2A24;</charmap>
+    <charmap private-hex='E90B'>&#x2287;</charmap>
+    <charmap private-hex='E90C'>&#x2286;</charmap>
+    <charmap private-hex='E922'>&#x22DA;</charmap>
+    <charmap private-hex='E924'>&#x2A6A;</charmap>
+    <charmap private-hex='E924'>&#x223B;</charmap>
+    <charmap private-hex='E92D'>&#x22DB;</charmap>
+    <charmap private-hex='E932'>&#x2272;</charmap>
+    <charmap private-hex='E933'>&#x2273;</charmap>
+    <charmap private-hex='E93A'>&#x227E;</charmap>
+    <charmap private-hex='E93B'>&#x227F;</charmap>
+    <charmap private-hex='E98F'>&#x00B7;</charmap>
+    <charmap private-hex='E98F'>&#x2270;</charmap>
+    <charmap private-hex='EA07'>&#x2271;</charmap>
+    <!-- NEITHER SUPERSET OF NOR EQUAL TO (DOUBLE) -->
+    <charmap private-hex='EA0B'>&#x2289;</charmap>
 
     <!-- NEITHER SUPERSET OF NOR EQUAL TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xEA0B' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2289;</xsl:text></mo>
-    </xsl:template>
-
-    <!-- NEITHER SUPERSET OF NOR EQUAL TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xEA0B' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2289;</xsl:text>
-    </xsl:template>
+    <charmap private-hex='EA0B'>&#x2289;</charmap>
 
     <!-- NEITHER SUBSET OF NOR EQUAL TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xEA0C' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2288;</xsl:text></mo>
-    </xsl:template>
+    <charmap private-hex='EA0C'>&#x2288;</charmap>
 
     <!-- NEITHER SUBSET OF NOR EQUAL TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xEA0C' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2288;</xsl:text>
-    </xsl:template>
+    <charmap private-hex='EA0C'>&#x2288;</charmap>
 
     <!-- LESS-THAN BUT NOT APPROXIMATELY EQUAL TO -->
-    <xsl:template match="char[mt_code_value='0xEA32' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2A89;</xsl:text></mo>
-    </xsl:template>
+    <charmap private-hex='EA32'>&#x2A89;</charmap>
 
     <!-- LESS-THAN BUT NOT APPROXIMATELY EQUAL TO -->
-    <xsl:template match="char[mt_code_value='0xEA32' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2A89;</xsl:text>
-    </xsl:template>
+    <charmap private-hex='EA32'>&#x2A89;</charmap>
 
     <!-- GREATER-THAN BUT NOT APPROXIMATELY EQUAL TO -->
-    <xsl:template match="char[mt_code_value='0xEA33' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2A8A;</xsl:text></mo>
-    </xsl:template>
+    <charmap private-hex='EA33'>&#x2A8A;</charmap>
 
     <!-- GREATER-THAN BUT NOT APPROXIMATELY EQUAL TO -->
-    <xsl:template match="char[mt_code_value='0xEA33' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2A8A;</xsl:text>
-    </xsl:template>
+    <charmap private-hex='EA33'>&#x2A8A;</charmap>
 
     <!-- LESS-THAN OR NOT EQUAL TO (SINGLE) -->
-    <xsl:template match="char[mt_code_value='0xEA34' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2268;</xsl:text></mo>
-    </xsl:template>
+    <charmap private-hex='EA34'>&#x2268;</charmap>
 
     <!-- LESS-THAN OR NOT EQUAL TO (SINGLE) -->
-    <xsl:template match="char[mt_code_value='0xEA34' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2268;</xsl:text>
-    </xsl:template>
+    <charmap private-hex='EA34'>&#x2268;</charmap>
 
     <!-- GREATER-THAN OR NOT EQUAL TO (SINGLE) -->
-    <xsl:template match="char[mt_code_value='0xEA35' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2269;</xsl:text></mo>
-    </xsl:template>
+    <charmap private-hex='EA35'>&#x2269;</charmap>
 
     <!-- GREATER-THAN OR NOT EQUAL TO (SINGLE) -->
-    <xsl:template match="char[mt_code_value='0xEA35' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2269;</xsl:text>
-    </xsl:template>
+    <charmap private-hex='EA35'>&#x2269;</charmap>
 
     <!-- PRECEDES BUT NOT EQUIVALENT TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xEA3A' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x22E8;</xsl:text></mo>
-    </xsl:template>
+    <charmap private-hex='EA3A'>&#x22E8;</charmap>
 
     <!-- PRECEDES BUT NOT EQUIVALENT TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xEA3A' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x22E8;</xsl:text>
-    </xsl:template>
+    <charmap private-hex='EA3A'>&#x22E8;</charmap>
 
     <!-- SUCCEEDS BUT NOT EQUIVALENT TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xEA3B' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x22E9;</xsl:text></mo>
-    </xsl:template>
+    <charmap private-hex='EA3B'>&#x22E9;</charmap>
 
     <!-- SUCCEEDS BUT NOT EQUIVALENT TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xEA3B' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x22E9;</xsl:text>
-    </xsl:template>
+    <charmap private-hex='EA3B'>&#x22E9;</charmap>
 
     <!-- PRECEDES BUT NOT EQUAL TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xEA40' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2AB5;</xsl:text></mo>
-    </xsl:template>
+    <charmap private-hex='EA40'>&#x2AB5;</charmap>
 
     <!-- PRECEDES BUT NOT EQUAL TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xEA40' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2AB5;</xsl:text>
-    </xsl:template>
+    <charmap private-hex='EA40'>&#x2AB5;</charmap>
 
     <!-- SUCCEEDS BUT NOT EQUAL TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xEA41' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2AB6;</xsl:text></mo>
-    </xsl:template>
+    <charmap private-hex='EA41'>&#x2AB6;</charmap>
 
     <!-- SUCCEEDS BUT NOT EQUAL TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xEA41' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2AB6;</xsl:text>
-    </xsl:template>
+    <charmap private-hex='EA41'>&#x2AB6;</charmap>
 
     <!-- NOT SUBSET OF NOR EQUAL TO -->
-    <xsl:template match="char[mt_code_value='0xEA42' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2288;</xsl:text></mo>
-    </xsl:template>
+    <charmap private-hex='EA42'>&#x2288;</charmap>
 
     <!-- NOT SUBSET OF NOR EQUAL TO -->
-    <xsl:template match="char[mt_code_value='0xEA42' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2288;</xsl:text>
-    </xsl:template>
+    <charmap private-hex='EA42'>&#x2288;</charmap>
 
     <!-- NOT SUPERSET OF NOR EQUAL TO -->
-    <xsl:template match="char[mt_code_value='0xEA43' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2289;</xsl:text></mo>
-    </xsl:template>
+    <charmap private-hex='EA43'>&#x2289;</charmap>
 
     <!-- NOT SUPERSET OF NOR EQUAL TO -->
-    <xsl:template match="char[mt_code_value='0xEA43' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2289;</xsl:text>
-    </xsl:template>
+    <charmap private-hex='EA43'>&#x2289;</charmap>
 
     <!-- SUBSET OF OR NOT EQUAL TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xEA44' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x228A;</xsl:text></mo>
-    </xsl:template>
+    <charmap private-hex='EA44'>&#x228A;</charmap>
 
     <!-- SUBSET OF OR NOT EQUAL TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xEA44' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x228A;</xsl:text>
-    </xsl:template>
+    <charmap private-hex='EA44'>&#x228A;</charmap>
 
     <!-- SUPERSET OF OR NOT EQUAL TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xEA45' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x228B;</xsl:text></mo>
-    </xsl:template>
+    <charmap private-hex='EA45'>&#x228B;</charmap>
 
     <!-- SUPERSET OF OR NOT EQUAL TO (DOUBLE) -->
-    <xsl:template match="char[mt_code_value='0xEA45' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x228B;</xsl:text>
-    </xsl:template>
+    <charmap private-hex='EA45'>&#x228B;</charmap>
 
     <!-- RIGHTWARDS ARROW ABOVE SHORT LEFTWARDS ARROW -->
-    <xsl:template match="char[mt_code_value='0xEB01' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2942;</xsl:text></mo>
-    </xsl:template>
+    <charmap private-hex='EB01'>&#x2942;</charmap>
 
     <!-- SHORT RIGHTWARDS ARROW ABOVE LEFTWARDS ARROW -->
-    <xsl:template match="char[mt_code_value='0xEB02' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2944;</xsl:text></mo>
-    </xsl:template>
+    <charmap private-hex='EB02'>&#x2944;</charmap>
 
     <!-- DOUBLE ARROW NORTHEAST SOUTHWEST -->
-    <xsl:template match="char[mt_code_value='0xEB05' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2922;</xsl:text></mo>
-    </xsl:template>
+    <charmap private-hex='EB05'>&#x2922;</charmap>
 
     <!-- DOUBLE ARROW NORTHWEST SOUTHEAST -->
-    <xsl:template match="char[mt_code_value='0xEB06' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2921;</xsl:text></mo>
-    </xsl:template>
+    <charmap private-hex='EB06'>&#x2921;</charmap>
 
     <!-- COMBINING TILDE TWO SPACE -->
-    <xsl:template match="char[mt_code_value='0xEE04' and variation='mathmode']">
-        <mo stretchy='true'>&amp;#x02DC;</mo>
-    </xsl:template>
+    <charmap private-hex='EE04'>&#x02DC;</charmap>
 
     <!-- COMBINING TILDE THREE SPACE -->
-    <xsl:template match="char[mt_code_value='0xEE05' and variation='mathmode']">
-        <mo stretchy='true'>&amp;#x02DC;</mo>
-    </xsl:template>
+    <charmap private-hex='EE05'>&#x02DC;</charmap>
 
     <!-- COMBINING TILDE FOUR SPACE -->
-    <xsl:template match="char[mt_code_value='0xEE06' and variation='mathmode']">
-        <mo stretchy='true'>&amp;#x02DC;</mo>
-    </xsl:template>
+    <charmap private-hex='EE06'>&#x02DC;</charmap>
 
     <!-- COMBINING CIRCUMFLEX TWO SPACE -->
-    <xsl:template match="char[mt_code_value='0xEE07' and variation='mathmode']">
-        <mo stretchy='true'>&amp;#x005E;</mo>
-    </xsl:template>
+    <charmap private-hex='EE07'>&#x005E;</charmap>
 
     <!-- COMBINING CIRCUMFLEX THREE SPACE -->
-    <xsl:template match="char[mt_code_value='0xEE08' and variation='mathmode']">
-        <mo stretchy='true'>&amp;#x005E;</mo>
-    </xsl:template>
+    <charmap private-hex='EE08'>&#x005E;</charmap>
 
     <!-- COMBINING CIRCUMFLEX FOUR SPACE -->
-    <xsl:template match="char[mt_code_value='0xEE09' and variation='mathmode']">
-        <mo stretchy='true'>&amp;#x005E;</mo>
-    </xsl:template>
+    <charmap private-hex='EE09'>&#x005E;</charmap>
 
     <!-- COMBINING ARC TWO SPACE -->
-    <xsl:template match="char[mt_code_value='0xEE0A' and variation='mathmode']">
-        <mo stretchy='true'>&amp;#x2322;</mo>
-    </xsl:template>
+    <charmap private-hex='EE0A'>&#x2322;</charmap>
 
     <!-- COMBINING ARC THREE SPACE -->
-    <xsl:template match="char[mt_code_value='0xEE0B' and variation='mathmode']">
-        <mo stretchy='true'>&amp;#x2322;</mo>
-    </xsl:template>
+    <charmap private-hex='EE0B'>&#x2322;</charmap>
 
     <!-- COMBINING ARC FOUR SPACE -->
-    <xsl:template match="char[mt_code_value='0xEE0C' and variation='mathmode']">
-        <mo stretchy='true'>&amp;#x2322;</mo>
-    </xsl:template>
+    <charmap private-hex='EE0C'>&#x2322;</charmap>
 
     <!-- QUADRUPLE PRIME -->
-    <xsl:template match="char[mt_code_value='0xEE19' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2057;</xsl:text></mo>
-    </xsl:template>
+    <charmap private-hex='EE19'>&#x2057;</charmap>
 
     <!-- QUADRUPLE PRIME -->
-    <xsl:template match="char[mt_code_value='0xEE19' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2057;</xsl:text>
-    </xsl:template>
+    <charmap private-hex='EE19'>&#x2057;</charmap>
 
     <!-- ALIGNMENT MARK -->
-    <xsl:template match="char[mt_code_value='0xEF00' and variation='mathmode']">
-        <malignmark/>
-    </xsl:template>
+    <charmap private-hex='EF00'><malignmark/></charmap>
 
     <!-- ALIGNMENT MARK -->
-    <xsl:template match="char[mt_code_value='0xEF00' and variation='textmode']">
-        <malignmark/>
-    </xsl:template>
+    <charmap private-hex='EF00'><malignmark/></charmap>
 
     <!-- MT ZERO SPACE -->
-    <xsl:template match="char[mt_code_value='0xEF01' and variation='mathmode']">
-        <mtext><xsl:text disable-output-escaping="yes">&amp;#x200B;</xsl:text></mtext>
-    </xsl:template>
+    <charmap private-hex='EF01'>&#x200B;</charmap>
 
     <!-- MT ZERO SPACE -->
-    <xsl:template match="char[mt_code_value='0xEF01' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x200B;</xsl:text>
-    </xsl:template>
+    <charmap private-hex='EF01'>&#x200B;</charmap>
 
     <!-- MT THIN SPACE -->
-    <xsl:template match="char[mt_code_value='0xEF02' and variation='mathmode']">
-        <mtext><xsl:text disable-output-escaping="yes">&amp;#x2009;</xsl:text></mtext>
-    </xsl:template>
+    <charmap private-hex='EF02'>&#x2009;</charmap>
 
     <!-- MT THIN SPACE -->
-    <xsl:template match="char[mt_code_value='0xEF02' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2009;</xsl:text>
-    </xsl:template>
+    <charmap private-hex='EF02'>&#x2009;</charmap>
 
     <!-- MT MEDIUM SPACE -->
-    <xsl:template match="char[mt_code_value='0xEF03' and variation='mathmode']">
-        <mtext><xsl:text disable-output-escaping="yes">&amp;#x205F;</xsl:text></mtext>
-    </xsl:template>
+    <charmap private-hex='EF03'>&#x205F;</charmap>
 
     <!-- MT MEDIUM SPACE -->
-    <xsl:template match="char[mt_code_value='0xEF03' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x205F;</xsl:text>
-    </xsl:template>
+    <charmap private-hex='EF03'>&#x205F;</charmap>
 
     <!-- MT THICK SPACE -->
-    <xsl:template match="char[mt_code_value='0xEF04' and variation='mathmode']">
-        <mtext><xsl:text disable-output-escaping="yes">&amp;#x2009;</xsl:text></mtext>
-    </xsl:template>
+    <charmap private-hex='EF04'>&#x2009;</charmap>
 
     <!-- MT THICK SPACE -->
-    <xsl:template match="char[mt_code_value='0xEF04' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2009;</xsl:text>
-    </xsl:template>
+    <charmap private-hex='EF04'>&#x2009;</charmap>
 
     <!-- MT EM SPACE -->
-    <xsl:template match="char[mt_code_value='0xEF05' and variation='mathmode']">
-        <mtext><xsl:text disable-output-escaping="yes">&amp;#x2003;</xsl:text></mtext>
-    </xsl:template>
+    <charmap private-hex='EF05'>&#x2003;</charmap>
 
     <!-- MT EM SPACE -->
-    <xsl:template match="char[mt_code_value='0xEF05' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2003;</xsl:text>
-    </xsl:template>
+    <charmap private-hex='EF05'>&#x2003;</charmap>
 
     <!-- MT 2 EM SPACE -->
-    <xsl:template match="char[mt_code_value='0xEF06' and variation='mathmode']">
-        <mtext><xsl:text disable-output-escaping="yes">&amp;#x2003;</xsl:text>&amp;#x2003;</mtext>
-    </xsl:template>
+    <charmap private-hex='EF06'>&#x2003;&#x2003;</charmap>
 
     <!-- MT 2 EM SPACE -->
-    <xsl:template match="char[mt_code_value='0xEF06' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2003;&amp;#x2003;</xsl:text>
-    </xsl:template>
+    <charmap private-hex='EF06'>&#x2003;&#x2003;</charmap>
 
     <!-- UNSUPPORTED: range: Private Use Area -->
-    <xsl:template match="char[mt_code_value='0xEF07' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='EF07'>Unsupported character</charmap>
 
     <!-- UNSUPPORTED: range: Private Use Area -->
-    <xsl:template match="char[mt_code_value='0xEF07' and variation='textmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='EF07'>Unsupported character</charmap>
 
     <!-- MT 1 POINT SPACE -->
-    <xsl:template match="char[mt_code_value='0xEF08' and variation='mathmode']">
-        <mtext><xsl:text disable-output-escaping="yes">&amp;#x200A;</xsl:text></mtext>
-    </xsl:template>
+    <charmap private-hex='EF08'>&#x200A;</charmap>
 
     <!-- MT 1 POINT SPACE -->
-    <xsl:template match="char[mt_code_value='0xEF08' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x200A;</xsl:text>
-    </xsl:template>
+    <charmap private-hex='EF08'>&#x200A;</charmap>
 
 
     <!-- MATHEMATICAL FRAKTUR CAPITAL A -->
-    <xsl:template match="char[mt_code_value='0xF000' and variation='mathmode']">
-        <mi mathvariant='fraktur'>A</mi>
-    </xsl:template>
+    <charmap private-hex='F000'><mi mathvariant='fraktur'>A</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR CAPITAL B -->
-    <xsl:template match="char[mt_code_value='0xF001' and variation='mathmode']">
-        <mi mathvariant='fraktur'>B</mi>
-    </xsl:template>
+    <charmap private-hex='F001'><mi mathvariant='fraktur'>B</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR CAPITAL C -->
-    <xsl:template match="char[mt_code_value='0x212D' and variation='mathmode']">
-        <mi><xsl:text disable-output-escaping="yes">&amp;#x212D;</xsl:text></mi>
-    </xsl:template>
+    <charmap private-hex='212D'>&#x212D;</charmap>
 
     <!-- UNSUPPORTED: range: Private Use Area -->
-    <xsl:template match="char[mt_code_value='0xF002' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='F002'>Unsupported character</charmap>
 
     <!-- MATHEMATICAL FRAKTUR CAPITAL D -->
-    <xsl:template match="char[mt_code_value='0xF003' and variation='mathmode']">
-        <mi mathvariant='fraktur'>D</mi>
-    </xsl:template>
+    <charmap private-hex='F003'><mi mathvariant='fraktur'>D</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR CAPITAL E -->
-    <xsl:template match="char[mt_code_value='0xF004' and variation='mathmode']">
-        <mi mathvariant='fraktur'>E</mi>
-    </xsl:template>
+    <charmap private-hex='F004'><mi mathvariant='fraktur'>E</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR CAPITAL F -->
-    <xsl:template match="char[mt_code_value='0xF005' and variation='mathmode']">
-        <mi mathvariant='fraktur'>F</mi>
-    </xsl:template>
+    <charmap private-hex='F005'><mi mathvariant='fraktur'>F</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR CAPITAL G -->
-    <xsl:template match="char[mt_code_value='0xF006' and variation='mathmode']">
-        <mi mathvariant='fraktur'>G</mi>
-    </xsl:template>
+    <charmap private-hex='F006'><mi mathvariant='fraktur'>G</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR CAPITAL H -->
-    <xsl:template match="char[mt_code_value='0x210C' and variation='mathmode']">
-        <mi><xsl:text disable-output-escaping="yes">&amp;#x210C;</xsl:text></mi>
-    </xsl:template>
+    <charmap private-hex='210C'>&#x210C;</charmap>
 
     <!-- UNSUPPORTED -->
-    <xsl:template match="char[mt_code_value='0xF007' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='F007'>Unsupported character</charmap>
 
     <!-- MATHEMATICAL FRAKTUR CAPITAL I -->
-    <xsl:template match="char[mt_code_value='0x2111' and variation='mathmode']">
-        <mi><xsl:text disable-output-escaping="yes">&amp;#x2111;</xsl:text></mi>
-    </xsl:template>
+    <charmap private-hex='2111'>&#x2111;</charmap>
 
     <!-- UNSUPPORTED -->
-    <xsl:template match="char[mt_code_value='0xF008' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='F008'>Unsupported character</charmap>
     <!-- MATHEMATICAL FRAKTUR CAPITAL J -->
-    <xsl:template match="char[mt_code_value='0xF009' and variation='mathmode']">
-        <mi mathvariant='fraktur'>J</mi>
-    </xsl:template>
+    <charmap private-hex='F009'><mi mathvariant='fraktur'>J</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR CAPITAL K -->
-    <xsl:template match="char[mt_code_value='0xF00A' and variation='mathmode']">
-        <mi mathvariant='fraktur'>K</mi>
-    </xsl:template>
+    <charmap private-hex='F00A'><mi mathvariant='fraktur'>K</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR CAPITAL L -->
-    <xsl:template match="char[mt_code_value='0xF00B' and variation='mathmode']">
-        <mi mathvariant='fraktur'>L</mi>
-    </xsl:template>
+    <charmap private-hex='F00B'><mi mathvariant='fraktur'>L</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR CAPITAL M -->
-    <xsl:template match="char[mt_code_value='0xF00C' and variation='mathmode']">
-        <mi mathvariant='fraktur'>M</mi>
-    </xsl:template>
+    <charmap private-hex='F00C'><mi mathvariant='fraktur'>M</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR CAPITAL N -->
-    <xsl:template match="char[mt_code_value='0xF00D' and variation='mathmode']">
-        <mi mathvariant='fraktur'>N</mi>
-    </xsl:template>
+    <charmap private-hex='F00D'><mi mathvariant='fraktur'>N</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR CAPITAL O -->
-    <xsl:template match="char[mt_code_value='0xF00E' and variation='mathmode']">
-        <mi mathvariant='fraktur'>O</mi>
-    </xsl:template>
+    <charmap private-hex='F00E'><mi mathvariant='fraktur'>O</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR CAPITAL P -->
-    <xsl:template match="char[mt_code_value='0xF00F' and variation='mathmode']">
-        <mi mathvariant='fraktur'>P</mi>
-    </xsl:template>
+    <charmap private-hex='F00F'><mi mathvariant='fraktur'>P</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR CAPITAL Q -->
-    <xsl:template match="char[mt_code_value='0xF010' and variation='mathmode']">
-        <mi mathvariant='fraktur'>Q</mi>
-    </xsl:template>
+    <charmap private-hex='F010'><mi mathvariant='fraktur'>Q</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR CAPITAL R -->
-    <xsl:template match="char[mt_code_value='0x211C' and variation='mathmode']">
-        <mi><xsl:text disable-output-escaping="yes">&amp;#x211C;</xsl:text></mi>
-    </xsl:template>
+    <charmap private-hex='211C'>&#x211C;</charmap>
 
     <!-- UNSUPPORTED -->
-    <xsl:template match="char[mt_code_value='0xF011' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='F011'>Unsupported character</charmap>
     <!-- MATHEMATICAL FRAKTUR CAPITAL S -->
-    <xsl:template match="char[mt_code_value='0xF012' and variation='mathmode']">
-        <mi mathvariant='fraktur'>S</mi>
-    </xsl:template>
+    <charmap private-hex='F012'><mi mathvariant='fraktur'>S</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR CAPITAL T -->
-    <xsl:template match="char[mt_code_value='0xF013' and variation='mathmode']">
-        <mi mathvariant='fraktur'>T</mi>
-    </xsl:template>
+    <charmap private-hex='F013'><mi mathvariant='fraktur'>T</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR CAPITAL U -->
-    <xsl:template match="char[mt_code_value='0xF014' and variation='mathmode']">
-        <mi mathvariant='fraktur'>U</mi>
-    </xsl:template>
+    <charmap private-hex='F014'><mi mathvariant='fraktur'>U</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR CAPITAL V -->
-    <xsl:template match="char[mt_code_value='0xF015' and variation='mathmode']">
-        <mi mathvariant='fraktur'>V</mi>
-    </xsl:template>
+    <charmap private-hex='F015'><mi mathvariant='fraktur'>V</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR CAPITAL W -->
-    <xsl:template match="char[mt_code_value='0xF016' and variation='mathmode']">
-        <mi mathvariant='fraktur'>W</mi>
-    </xsl:template>
+    <charmap private-hex='F016'><mi mathvariant='fraktur'>W</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR CAPITAL X -->
-    <xsl:template match="char[mt_code_value='0xF017' and variation='mathmode']">
-        <mi mathvariant='fraktur'>X</mi>
-    </xsl:template>
+    <charmap private-hex='F017'><mi mathvariant='fraktur'>X</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR CAPITAL Y -->
-    <xsl:template match="char[mt_code_value='0xF018' and variation='mathmode']">
-        <mi mathvariant='fraktur'>Y</mi>
-    </xsl:template>
+    <charmap private-hex='F018'><mi mathvariant='fraktur'>Y</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR CAPITAL Z -->
-    <xsl:template match="char[mt_code_value='0x2128' and variation='mathmode']">
-        <mi><xsl:text disable-output-escaping="yes">&amp;#x2128;</xsl:text></mi>
-    </xsl:template>
+    <charmap private-hex='2128'>&#x2128;</charmap>
 
     <!-- UNSUPPORTED -->
-    <xsl:template match="char[mt_code_value='0xF019' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='F019'>Unsupported character</charmap>
     <!-- MATHEMATICAL FRAKTUR SMALL A -->
-    <xsl:template match="char[mt_code_value='0xF01A' and variation='mathmode']">
-        <mi mathvariant='fraktur'>a</mi>
-    </xsl:template>
+    <charmap private-hex='F01A'><mi mathvariant='fraktur'>a</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR SMALL B -->
-    <xsl:template match="char[mt_code_value='0xF01B' and variation='mathmode']">
-        <mi mathvariant='fraktur'>b</mi>
-    </xsl:template>
+    <charmap private-hex='F01B'><mi mathvariant='fraktur'>b</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR SMALL C -->
-    <xsl:template match="char[mt_code_value='0xF01C' and variation='mathmode']">
-        <mi mathvariant='fraktur'>c</mi>
-    </xsl:template>
+    <charmap private-hex='F01C'><mi mathvariant='fraktur'>c</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR SMALL D -->
-    <xsl:template match="char[mt_code_value='0xF01D' and variation='mathmode']">
-        <mi mathvariant='fraktur'>d</mi>
-    </xsl:template>
+    <charmap private-hex='F01D'><mi mathvariant='fraktur'>d</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR SMALL E -->
-    <xsl:template match="char[mt_code_value='0xF01E' and variation='mathmode']">
-        <mi mathvariant='fraktur'>e</mi>
-    </xsl:template>
+    <charmap private-hex='F01E'><mi mathvariant='fraktur'>e</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR SMALL F -->
-    <xsl:template match="char[mt_code_value='0xF01F' and variation='mathmode']">
-        <mi mathvariant='fraktur'>f</mi>
-    </xsl:template>
+    <charmap private-hex='F01F'><mi mathvariant='fraktur'>f</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR SMALL G -->
-    <xsl:template match="char[mt_code_value='0xF020' and variation='mathmode']">
-        <mi mathvariant='fraktur'>g</mi>
-    </xsl:template>
+    <charmap private-hex='F020'><mi mathvariant='fraktur'>g</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR SMALL H -->
-    <xsl:template match="char[mt_code_value='0xF021' and variation='mathmode']">
-        <mi mathvariant='fraktur'>h</mi>
-    </xsl:template>
+    <charmap private-hex='F021'><mi mathvariant='fraktur'>h</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR SMALL I -->
-    <xsl:template match="char[mt_code_value='0xF022' and variation='mathmode']">
-        <mi mathvariant='fraktur'>i</mi>
-    </xsl:template>
+    <charmap private-hex='F022'><mi mathvariant='fraktur'>i</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR SMALL J -->
-    <xsl:template match="char[mt_code_value='0xF023' and variation='mathmode']">
-        <mi mathvariant='fraktur'>j</mi>
-    </xsl:template>
+    <charmap private-hex='F023'><mi mathvariant='fraktur'>j</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR SMALL K -->
-    <xsl:template match="char[mt_code_value='0xF024' and variation='mathmode']">
-        <mi mathvariant='fraktur'>k</mi>
-    </xsl:template>
+    <charmap private-hex='F024'><mi mathvariant='fraktur'>k</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR SMALL L -->
-    <xsl:template match="char[mt_code_value='0xF025' and variation='mathmode']">
-        <mi mathvariant='fraktur'>l</mi>
-    </xsl:template>
+    <charmap private-hex='F025'><mi mathvariant='fraktur'>l</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR SMALL M -->
-    <xsl:template match="char[mt_code_value='0xF026' and variation='mathmode']">
-        <mi mathvariant='fraktur'>m</mi>
-    </xsl:template>
+    <charmap private-hex='F026'><mi mathvariant='fraktur'>m</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR SMALL N -->
-    <xsl:template match="char[mt_code_value='0xF027' and variation='mathmode']">
-        <mi mathvariant='fraktur'>n</mi>
-    </xsl:template>
+    <charmap private-hex='F027'><mi mathvariant='fraktur'>n</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR SMALL O -->
-    <xsl:template match="char[mt_code_value='0xF028' and variation='mathmode']">
-        <mi mathvariant='fraktur'>o</mi>
-    </xsl:template>
+    <charmap private-hex='F028'><mi mathvariant='fraktur'>o</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR SMALL P -->
-    <xsl:template match="char[mt_code_value='0xF029' and variation='mathmode']">
-        <mi mathvariant='fraktur'>p</mi>
-    </xsl:template>
+    <charmap private-hex='F029'><mi mathvariant='fraktur'>p</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR SMALL Q -->
-    <xsl:template match="char[mt_code_value='0xF02A' and variation='mathmode']">
-        <mi mathvariant='fraktur'>q</mi>
-    </xsl:template>
+    <charmap private-hex='F02A'><mi mathvariant='fraktur'>q</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR SMALL R -->
-    <xsl:template match="char[mt_code_value='0xF02B' and variation='mathmode']">
-        <mi mathvariant='fraktur'>r</mi>
-    </xsl:template>
+    <charmap private-hex='F02B'><mi mathvariant='fraktur'>r</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR SMALL S -->
-    <xsl:template match="char[mt_code_value='0xF02C' and variation='mathmode']">
-        <mi mathvariant='fraktur'>s</mi>
-    </xsl:template>
+    <charmap private-hex='F02C'><mi mathvariant='fraktur'>s</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR SMALL T -->
-    <xsl:template match="char[mt_code_value='0xF02D' and variation='mathmode']">
-        <mi mathvariant='fraktur'>t</mi>
-    </xsl:template>
+    <charmap private-hex='F02D'><mi mathvariant='fraktur'>t</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR SMALL U -->
-    <xsl:template match="char[mt_code_value='0xF02E' and variation='mathmode']">
-        <mi mathvariant='fraktur'>u</mi>
-    </xsl:template>
+    <charmap private-hex='F02E'><mi mathvariant='fraktur'>u</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR SMALL V -->
-    <xsl:template match="char[mt_code_value='0xF02F' and variation='mathmode']">
-        <mi mathvariant='fraktur'>v</mi>
-    </xsl:template>
+    <charmap private-hex='F02F'><mi mathvariant='fraktur'>v</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR SMALL W -->
-    <xsl:template match="char[mt_code_value='0xF030' and variation='mathmode']">
-        <mi mathvariant='fraktur'>w</mi>
-    </xsl:template>
+    <charmap private-hex='F030'><mi mathvariant='fraktur'>w</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR SMALL X -->
-    <xsl:template match="char[mt_code_value='0xF031' and variation='mathmode']">
-        <mi mathvariant='fraktur'>x</mi>
-    </xsl:template>
+    <charmap private-hex='F031'><mi mathvariant='fraktur'>x</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR SMALL Y -->
-    <xsl:template match="char[mt_code_value='0xF032' and variation='mathmode']">
-        <mi mathvariant='fraktur'>y</mi>
-    </xsl:template>
+    <charmap private-hex='F032'><mi mathvariant='fraktur'>y</mi></charmap>
 
     <!-- MATHEMATICAL FRAKTUR SMALL Z -->
-    <xsl:template match="char[mt_code_value='0xF033' and variation='mathmode']">
-        <mi mathvariant='fraktur'>z</mi>
-    </xsl:template>
+    <charmap private-hex='F033'><mi mathvariant='fraktur'>z</mi></charmap>
 
 
     <!-- MATHEMATICAL DOUBLE-STRUCK CAPITAL A -->
-    <xsl:template match="char[mt_code_value='0xF080' and variation='mathmode']">
-        <mi mathvariant='double-struck'>A</mi>
-    </xsl:template>
+    <charmap private-hex='F080'><mi mathvariant='double-struck'>A</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK CAPITAL B -->
-    <xsl:template match="char[mt_code_value='0xF081' and variation='mathmode']">
-        <mi mathvariant='double-struck'>B</mi>
-    </xsl:template>
+    <charmap private-hex='F081'><mi mathvariant='double-struck'>B</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK CAPITAL C -->
-    <xsl:template match="char[mt_code_value='0x2102' and variation='mathmode']">
-        <mi><xsl:text disable-output-escaping="yes">&amp;#x2102;</xsl:text></mi>
-    </xsl:template>
+    <charmap private-hex='2102'>&#x2102;</charmap>
 
     <!-- UNSUPPORTED -->
-    <xsl:template match="char[mt_code_value='0xF082' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='F082'>Unsupported character</charmap>
     <!-- MATHEMATICAL DOUBLE-STRUCK CAPITAL D -->
-    <xsl:template match="char[mt_code_value='0xF083' and variation='mathmode']">
-        <mi mathvariant='double-struck'>D</mi>
-    </xsl:template>
+    <charmap private-hex='F083'><mi mathvariant='double-struck'>D</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK CAPITAL E -->
-    <xsl:template match="char[mt_code_value='0xF084' and variation='mathmode']">
-        <mi mathvariant='double-struck'>E</mi>
-    </xsl:template>
+    <charmap private-hex='F084'><mi mathvariant='double-struck'>E</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK CAPITAL F -->
-    <xsl:template match="char[mt_code_value='0xF085' and variation='mathmode']">
-        <mi mathvariant='double-struck'>F</mi>
-    </xsl:template>
+    <charmap private-hex='F085'><mi mathvariant='double-struck'>F</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK CAPITAL G -->
-    <xsl:template match="char[mt_code_value='0xF086' and variation='mathmode']">
-        <mi mathvariant='double-struck'>G</mi>
-    </xsl:template>
+    <charmap private-hex='F086'><mi mathvariant='double-struck'>G</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK CAPITAL H -->
-    <xsl:template match="char[mt_code_value='0x210D' and variation='mathmode']">
-        <mi><xsl:text disable-output-escaping="yes">&amp;#x210D;</xsl:text></mi>
-    </xsl:template>
+    <charmap private-hex='210D'>&#x210D;</charmap>
 
     <!-- UNSUPPORTED -->
-    <xsl:template match="char[mt_code_value='0xF087' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='F087'>Unsupported character</charmap>
     <!-- MATHEMATICAL DOUBLE-STRUCK CAPITAL I -->
-    <xsl:template match="char[mt_code_value='0xF088' and variation='mathmode']">
-        <mi mathvariant='double-struck'>I</mi>
-    </xsl:template>
+    <charmap private-hex='F088'><mi mathvariant='double-struck'>I</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK CAPITAL J -->
-    <xsl:template match="char[mt_code_value='0xF089' and variation='mathmode']">
-        <mi mathvariant='double-struck'>J</mi>
-    </xsl:template>
+    <charmap private-hex='F089'><mi mathvariant='double-struck'>J</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK CAPITAL K -->
-    <xsl:template match="char[mt_code_value='0xF08A' and variation='mathmode']">
-        <mi mathvariant='double-struck'>K</mi>
-    </xsl:template>
+    <charmap private-hex='F08A'><mi mathvariant='double-struck'>K</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK CAPITAL L -->
-    <xsl:template match="char[mt_code_value='0xF08B' and variation='mathmode']">
-        <mi mathvariant='double-struck'>L</mi>
-    </xsl:template>
+    <charmap private-hex='F08B'><mi mathvariant='double-struck'>L</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK CAPITAL M -->
-    <xsl:template match="char[mt_code_value='0xF08C' and variation='mathmode']">
-        <mi mathvariant='double-struck'>M</mi>
-    </xsl:template>
+    <charmap private-hex='F08C'><mi mathvariant='double-struck'>M</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK CAPITAL N -->
-    <xsl:template match="char[mt_code_value='0x2115' and variation='mathmode']">
-        <mi><xsl:text disable-output-escaping="yes">&amp;#x2115;</xsl:text></mi>
-    </xsl:template>
+    <charmap private-hex='2115'>&#x2115;</charmap>
 
     <!-- UNSUPPORTED -->
-    <xsl:template match="char[mt_code_value='0xF08D' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='F08D'>Unsupported character</charmap>
     <!-- MATHEMATICAL DOUBLE-STRUCK CAPITAL O -->
-    <xsl:template match="char[mt_code_value='0xF08E' and variation='mathmode']">
-        <mi mathvariant='double-struck'>O</mi>
-    </xsl:template>
+    <charmap private-hex='F08E'><mi mathvariant='double-struck'>O</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK CAPITAL P -->
-    <xsl:template match="char[mt_code_value='0x2119' and variation='mathmode']">
-        <mi><xsl:text disable-output-escaping="yes">&amp;#x2119;</xsl:text></mi>
-    </xsl:template>
+    <charmap private-hex='2119'>&#x2119;</charmap>
 
     <!-- UNSUPPORTED -->
-    <xsl:template match="char[mt_code_value='0xF08F' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='F08F'>Unsupported character</charmap>
     <!-- MATHEMATICAL DOUBLE-STRUCK CAPITAL Q -->
-    <xsl:template match="char[mt_code_value='0x211A' and variation='mathmode']">
-        <mi><xsl:text disable-output-escaping="yes">&amp;#x211A;</xsl:text></mi>
-    </xsl:template>
+    <charmap private-hex='211A'>&#x211A;</charmap>
 
     <!-- UNSUPPORTED -->
-    <xsl:template match="char[mt_code_value='0xF090' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='F090'>Unsupported character</charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK CAPITAL R -->
-    <xsl:template match="char[mt_code_value='0x211D' and variation='mathmode']">
-        <mi><xsl:text disable-output-escaping="yes">&amp;#x211D;</xsl:text></mi>
-    </xsl:template>
+    <charmap private-hex='211D'>&#x211D;</charmap>
 
     <!-- UNSUPPORTED -->
-    <xsl:template match="char[mt_code_value='0xF091' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='F091'>Unsupported character</charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK CAPITAL S -->
-    <xsl:template match="char[mt_code_value='0xF092' and variation='mathmode']">
-        <mi mathvariant='double-struck'>S</mi>
-    </xsl:template>
+    <charmap private-hex='F092'><mi mathvariant='double-struck'>S</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK CAPITAL T -->
-    <xsl:template match="char[mt_code_value='0xF093' and variation='mathmode']">
-        <mi mathvariant='double-struck'>T</mi>
-    </xsl:template>
+    <charmap private-hex='F093'><mi mathvariant='double-struck'>T</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK CAPITAL U -->
-    <xsl:template match="char[mt_code_value='0xF094' and variation='mathmode']">
-        <mi mathvariant='double-struck'>U</mi>
-    </xsl:template>
+    <charmap private-hex='F094'><mi mathvariant='double-struck'>U</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK CAPITAL V -->
-    <xsl:template match="char[mt_code_value='0xF095' and variation='mathmode']">
-        <mi mathvariant='double-struck'>V</mi>
-    </xsl:template>
+    <charmap private-hex='F095'><mi mathvariant='double-struck'>V</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK CAPITAL W -->
-    <xsl:template match="char[mt_code_value='0xF096' and variation='mathmode']">
-        <mi mathvariant='double-struck'>W</mi>
-    </xsl:template>
+    <charmap private-hex='F096'><mi mathvariant='double-struck'>W</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK CAPITAL X -->
-    <xsl:template match="char[mt_code_value='0xF097' and variation='mathmode']">
-        <mi mathvariant='double-struck'>X</mi>
-    </xsl:template>
+    <charmap private-hex='F097'><mi mathvariant='double-struck'>X</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK CAPITAL Y -->
-    <xsl:template match="char[mt_code_value='0xF098' and variation='mathmode']">
-        <mi mathvariant='double-struck'>Y</mi>
-    </xsl:template>
+    <charmap private-hex='F098'><mi mathvariant='double-struck'>Y</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK CAPITAL Z -->
-    <xsl:template match="char[mt_code_value='0x2124' and variation='mathmode']">
-        <mi><xsl:text disable-output-escaping="yes">&amp;#x2124;</xsl:text></mi>
-    </xsl:template>
+    <charmap private-hex='2124'>&#x2124;</charmap>
 
     <!-- UNSUPPORTED -->
-    <xsl:template match="char[mt_code_value='0xF099' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='F099'>Unsupported character</charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK SMALL A -->
-    <xsl:template match="char[mt_code_value='0xF09A' and variation='mathmode']">
-        <mi mathvariant='double-struck'>a</mi>
-    </xsl:template>
+    <charmap private-hex='F09A'><mi mathvariant='double-struck'>a</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK SMALL B -->
-    <xsl:template match="char[mt_code_value='0xF09B' and variation='mathmode']">
-        <mi mathvariant='double-struck'>b</mi>
-    </xsl:template>
+    <charmap private-hex='F09B'><mi mathvariant='double-struck'>b</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK SMALL C -->
-    <xsl:template match="char[mt_code_value='0xF09C' and variation='mathmode']">
-        <mi mathvariant='double-struck'>c</mi>
-    </xsl:template>
+    <charmap private-hex='F09C'><mi mathvariant='double-struck'>c</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK SMALL D -->
-    <xsl:template match="char[mt_code_value='0xF09D' and variation='mathmode']">
-        <mi mathvariant='double-struck'>d</mi>
-    </xsl:template>
+    <charmap private-hex='F09D'><mi mathvariant='double-struck'>d</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK SMALL E -->
-    <xsl:template match="char[mt_code_value='0xF09E' and variation='mathmode']">
-        <mi mathvariant='double-struck'>e</mi>
-    </xsl:template>
+    <charmap private-hex='F09E'><mi mathvariant='double-struck'>e</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK SMALL F -->
-    <xsl:template match="char[mt_code_value='0xF09F' and variation='mathmode']">
-        <mi mathvariant='double-struck'>f</mi>
-    </xsl:template>
+    <charmap private-hex='F09F'><mi mathvariant='double-struck'>f</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK SMALL G -->
-    <xsl:template match="char[mt_code_value='0xF0A0' and variation='mathmode']">
-        <mi mathvariant='double-struck'>g</mi>
-    </xsl:template>
+    <charmap private-hex='F0A0'><mi mathvariant='double-struck'>g</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK SMALL H -->
-    <xsl:template match="char[mt_code_value='0xF0A1' and variation='mathmode']">
-        <mi mathvariant='double-struck'>h</mi>
-    </xsl:template>
+    <charmap private-hex='F0A1'><mi mathvariant='double-struck'>h</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK SMALL I -->
-    <xsl:template match="char[mt_code_value='0xF0A2' and variation='mathmode']">
-        <mi mathvariant='double-struck'>i</mi>
-    </xsl:template>
+    <charmap private-hex='F0A2'><mi mathvariant='double-struck'>i</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK SMALL J -->
-    <xsl:template match="char[mt_code_value='0xF0A3' and variation='mathmode']">
-        <mi mathvariant='double-struck'>j</mi>
-    </xsl:template>
+    <charmap private-hex='F0A3'><mi mathvariant='double-struck'>j</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK SMALL K -->
-    <xsl:template match="char[mt_code_value='0xF0A4' and variation='mathmode']">
-        <mi mathvariant='double-struck'>k</mi>
-    </xsl:template>
+    <charmap private-hex='F0A4'><mi mathvariant='double-struck'>k</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK SMALL L -->
-    <xsl:template match="char[mt_code_value='0xF0A5' and variation='mathmode']">
-        <mi mathvariant='double-struck'>l</mi>
-    </xsl:template>
+    <charmap private-hex='F0A5'><mi mathvariant='double-struck'>l</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK SMALL M -->
-    <xsl:template match="char[mt_code_value='0xF0A6' and variation='mathmode']">
-        <mi mathvariant='double-struck'>m</mi>
-    </xsl:template>
+    <charmap private-hex='F0A6'><mi mathvariant='double-struck'>m</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK SMALL N -->
-    <xsl:template match="char[mt_code_value='0xF0A7' and variation='mathmode']">
-        <mi mathvariant='double-struck'>n</mi>
-    </xsl:template>
+    <charmap private-hex='F0A7'><mi mathvariant='double-struck'>n</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK SMALL O -->
-    <xsl:template match="char[mt_code_value='0xF0A8' and variation='mathmode']">
-        <mi mathvariant='double-struck'>o</mi>
-    </xsl:template>
+    <charmap private-hex='F0A8'><mi mathvariant='double-struck'>o</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK SMALL P -->
-    <xsl:template match="char[mt_code_value='0xF0A9' and variation='mathmode']">
-        <mi mathvariant='double-struck'>p</mi>
-    </xsl:template>
+    <charmap private-hex='F0A9'><mi mathvariant='double-struck'>p</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK SMALL Q -->
-    <xsl:template match="char[mt_code_value='0xF0AA' and variation='mathmode']">
-        <mi mathvariant='double-struck'>q</mi>
-    </xsl:template>
+    <charmap private-hex='F0AA'><mi mathvariant='double-struck'>q</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK SMALL R -->
-    <xsl:template match="char[mt_code_value='0xF0AB' and variation='mathmode']">
-        <mi mathvariant='double-struck'>r</mi>
-    </xsl:template>
+    <charmap private-hex='F0AB'><mi mathvariant='double-struck'>r</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK SMALL S -->
-    <xsl:template match="char[mt_code_value='0xF0AC' and variation='mathmode']">
-        <mi mathvariant='double-struck'>s</mi>
-    </xsl:template>
+    <charmap private-hex='F0AC'><mi mathvariant='double-struck'>s</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK SMALL T -->
-    <xsl:template match="char[mt_code_value='0xF0AD' and variation='mathmode']">
-        <mi mathvariant='double-struck'>t</mi>
-    </xsl:template>
+    <charmap private-hex='F0AD'><mi mathvariant='double-struck'>t</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK SMALL U -->
-    <xsl:template match="char[mt_code_value='0xF0AE' and variation='mathmode']">
-        <mi mathvariant='double-struck'>u</mi>
-    </xsl:template>
+    <charmap private-hex='F0AE'><mi mathvariant='double-struck'>u</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK SMALL V -->
-    <xsl:template match="char[mt_code_value='0xF0AF' and variation='mathmode']">
-        <mi mathvariant='double-struck'>v</mi>
-    </xsl:template>
+    <charmap private-hex='F0AF'><mi mathvariant='double-struck'>v</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK SMALL W -->
-    <xsl:template match="char[mt_code_value='0xF0B0' and variation='mathmode']">
-        <mi mathvariant='double-struck'>w</mi>
-    </xsl:template>
+    <charmap private-hex='F0B0'><mi mathvariant='double-struck'>w</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK SMALL X -->
-    <xsl:template match="char[mt_code_value='0xF0B1' and variation='mathmode']">
-        <mi mathvariant='double-struck'>x</mi>
-    </xsl:template>
+    <charmap private-hex='F0B1'><mi mathvariant='double-struck'>x</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK SMALL Y -->
-    <xsl:template match="char[mt_code_value='0xF0B2' and variation='mathmode']">
-        <mi mathvariant='double-struck'>y</mi>
-    </xsl:template>
+    <charmap private-hex='F0B2'><mi mathvariant='double-struck'>y</mi></charmap>
 
     <!-- MATHEMATICAL DOUBLE-STRUCK SMALL Z -->
-    <xsl:template match="char[mt_code_value='0xF0B3' and variation='mathmode']">
-        <mi mathvariant='double-struck'>z</mi>
-    </xsl:template>
+    <charmap private-hex='F0B3'><mi mathvariant='double-struck'>z</mi></charmap>
 
 
 
     <!-- BLACKBOARD-BOLD DIGIT ZERO -->
-    <xsl:template match="char[mt_code_value='0xF0C0' and variation='mathmode']">
-        <mn mathvariant='double-struck'>0</mn>
-    </xsl:template>
+    <charmap private-hex='F0C0'>
+    <mn mathvariant='double-struck'>0</mn></charmap>
 
     <!-- BLACKBOARD-BOLD DIGIT ONE -->
-    <xsl:template match="char[mt_code_value='0xF0C1' and variation='mathmode']">
-        <mn mathvariant='double-struck'>1</mn>
-    </xsl:template>
+    <charmap private-hex='F0C1'>
+    <mn mathvariant='double-struck'>1</mn></charmap>
 
     <!-- BLACKBOARD-BOLD DIGIT TWO -->
-    <xsl:template match="char[mt_code_value='0xF0C2' and variation='mathmode']">
-        <mn mathvariant='double-struck'>2</mn>
-    </xsl:template>
+    <charmap private-hex='F0C2'>
+    <mn mathvariant='double-struck'>2</mn></charmap>
 
     <!-- BLACKBOARD-BOLD DIGIT THREE -->
-    <xsl:template match="char[mt_code_value='0xF0C3' and variation='mathmode']">
-        <mn mathvariant='double-struck'>3</mn>
-    </xsl:template>
+    <charmap private-hex='F0C3'>
+    <mn mathvariant='double-struck'>3</mn></charmap>
 
     <!-- BLACKBOARD-BOLD DIGIT FOUR -->
-    <xsl:template match="char[mt_code_value='0xF0C4' and variation='mathmode']">
-        <mn mathvariant='double-struck'>4</mn>
-    </xsl:template>
+    <charmap private-hex='F0C4'>
+    <mn mathvariant='double-struck'>4</mn></charmap>
 
     <!-- BLACKBOARD-BOLD DIGIT FIVE -->
-    <xsl:template match="char[mt_code_value='0xF0C5' and variation='mathmode']">
-        <mn mathvariant='double-struck'>5</mn>
-    </xsl:template>
+    <charmap private-hex='F0C5'>
+    <mn mathvariant='double-struck'>5</mn></charmap>
 
     <!-- BLACKBOARD-BOLD DIGIT SIX -->
-    <xsl:template match="char[mt_code_value='0xF0C6' and variation='mathmode']">
-        <mn mathvariant='double-struck'>6</mn>
-    </xsl:template>
+    <charmap private-hex='F0C6'>
+    <mn mathvariant='double-struck'>6</mn></charmap>
 
     <!-- BLACKBOARD-BOLD DIGIT SEVEN -->
-    <xsl:template match="char[mt_code_value='0xF0C7' and variation='mathmode']">
-        <mn mathvariant='double-struck'>7</mn>
-    </xsl:template>
+    <charmap private-hex='F0C7'>
+    <mn mathvariant='double-struck'>7</mn></charmap>
 
     <!-- BLACKBOARD-BOLD DIGIT EIGHT -->
-    <xsl:template match="char[mt_code_value='0xF0C8' and variation='mathmode']">
-        <mn mathvariant='double-struck'>8</mn>
-    </xsl:template>
+    <charmap private-hex='F0C8'>
+    <mn mathvariant='double-struck'>8</mn></charmap>
 
     <!-- BLACKBOARD-BOLD DIGIT NINE -->
-    <xsl:template match="char[mt_code_value='0xF0C9' and variation='mathmode']">
-        <mn mathvariant='double-struck'>9</mn>
-    </xsl:template>
+    <charmap private-hex='F0C9'>
+    <mn mathvariant='double-struck'>9</mn></charmap>
 
 
     <!-- MATHEMATICAL SCRIPT CAPITAL A -->
-    <xsl:template match="char[mt_code_value='0xF100' and variation='mathmode']">
-        <mi mathvariant='script'>A</mi>
-    </xsl:template>
+    <charmap private-hex='F100'><mi mathvariant='script'>A</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL B -->
-    <xsl:template match="char[mt_code_value='0x212C' and variation='mathmode']">
-        <mi mathvariant='script'>B</mi>
-    </xsl:template>
+    <charmap private-hex='212C'><mi mathvariant='script'>B</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL B -->
-    <xsl:template match="char[mt_code_value='0xF101' and variation='mathmode']">
-        <mi mathvariant='script'>B</mi>
-    </xsl:template>
+    <charmap private-hex='F101'><mi mathvariant='script'>B</mi></charmap>
 
     <!-- UNSUPPORTED -->
-    <xsl:template match="char[mt_code_value='0xF101' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='F101'>Unsupported character</charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL C -->
-    <xsl:template match="char[mt_code_value='0xF102' and variation='mathmode']">
-        <mi mathvariant='script'>C</mi>
-    </xsl:template>
+    <charmap private-hex='F102'><mi mathvariant='script'>C</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL D -->
-    <xsl:template match="char[mt_code_value='0xF103' and variation='mathmode']">
-        <mi mathvariant='script'>D</mi>
-    </xsl:template>
+    <charmap private-hex='F103'><mi mathvariant='script'>D</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL E -->
-    <xsl:template match="char[mt_code_value='0x2130' and variation='mathmode']">
-        <mi mathvariant='script'>E</mi>
-    </xsl:template>
+    <charmap private-hex='2130'><mi mathvariant='script'>E</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL E -->
-    <xsl:template match="char[mt_code_value='0xF104' and variation='mathmode']">
-        <mi mathvariant='script'>E</mi>
-    </xsl:template>
+    <charmap private-hex='F104'><mi mathvariant='script'>E</mi></charmap>
 
     <!-- UNSUPPORTED -->
-    <xsl:template match="char[mt_code_value='0xF104' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='F104'>Unsupported character</charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL F -->
-    <xsl:template match="char[mt_code_value='0x2131' and variation='mathmode']">
-        <mi mathvariant='script'>F</mi>
-    </xsl:template>
+    <charmap private-hex='2131'><mi mathvariant='script'>F</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL F -->
-    <xsl:template match="char[mt_code_value='0xF105' and variation='mathmode']">
-        <mi mathvariant='script'>F</mi>
-    </xsl:template>
+    <charmap private-hex='F105'><mi mathvariant='script'>F</mi></charmap>
 
     <!-- UNSUPPORTED -->
-    <xsl:template match="char[mt_code_value='0xF105' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='F105'>Unsupported character</charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL G -->
-    <xsl:template match="char[mt_code_value='0xF106' and variation='mathmode']">
-        <mi mathvariant='script'>G</mi>
-    </xsl:template>
+    <charmap private-hex='F106'><mi mathvariant='script'>G</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL H -->
-    <xsl:template match="char[mt_code_value='0x210B' and variation='mathmode']">
-        <mi mathvariant='script'>H</mi>
-    </xsl:template>
+    <charmap private-hex='210B'><mi mathvariant='script'>H</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL H -->
-    <xsl:template match="char[mt_code_value='0xF107' and variation='mathmode']">
-        <mi mathvariant='script'>H</mi>
-    </xsl:template>
+    <charmap private-hex='F107'><mi mathvariant='script'>H</mi></charmap>
 
     <!-- UNSUPPORTED -->
-    <xsl:template match="char[mt_code_value='0xF107' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='F107'>Unsupported character</charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL I -->
-    <xsl:template match="char[mt_code_value='0x2110' and variation='mathmode']">
-        <mi mathvariant='script'>I</mi>
-    </xsl:template>
+    <charmap private-hex='2110'><mi mathvariant='script'>I</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL I -->
-    <xsl:template match="char[mt_code_value='0xF108' and variation='mathmode']">
-        <mi mathvariant='script'>I</mi>
-    </xsl:template>
+    <charmap private-hex='F108'><mi mathvariant='script'>I</mi></charmap>
 
     <!-- UNSUPPORTED -->
-    <xsl:template match="char[mt_code_value='0xF108' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='F108'>Unsupported character</charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL J -->
-    <xsl:template match="char[mt_code_value='0xF109' and variation='mathmode']">
-        <mi mathvariant='script'>J</mi>
-    </xsl:template>
+    <charmap private-hex='F109'><mi mathvariant='script'>J</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL K -->
-    <xsl:template match="char[mt_code_value='0xF10A' and variation='mathmode']">
-        <mi mathvariant='script'>K</mi>
-    </xsl:template>
+    <charmap private-hex='F10A'><mi mathvariant='script'>K</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL L -->
-    <xsl:template match="char[mt_code_value='0x2112' and variation='mathmode']">
-        <mi mathvariant='script'>L</mi>
-    </xsl:template>
+    <charmap private-hex='2112'><mi mathvariant='script'>L</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL L -->
-    <xsl:template match="char[mt_code_value='0xF10B' and variation='mathmode']">
-        <mi mathvariant='script'>L</mi>
-    </xsl:template>
+    <charmap private-hex='F10B'><mi mathvariant='script'>L</mi></charmap>
 
     <!-- UNSUPPORTED -->
-    <xsl:template match="char[mt_code_value='0xF10B' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='F10B'>Unsupported character</charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL M -->
-    <xsl:template match="char[mt_code_value='0x2133' and variation='mathmode']">
-        <mi mathvariant='script'>M</mi>
-    </xsl:template>
+    <charmap private-hex='2133'><mi mathvariant='script'>M</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL M -->
-    <xsl:template match="char[mt_code_value='0xF10C' and variation='mathmode']">
-        <mi mathvariant='script'>M</mi>
-    </xsl:template>
+    <charmap private-hex='F10C'><mi mathvariant='script'>M</mi></charmap>
 
     <!-- UNSUPPORTED -->
-    <xsl:template match="char[mt_code_value='0xF10C' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='F10C'>Unsupported character</charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL N -->
-    <xsl:template match="char[mt_code_value='0xF10D' and variation='mathmode']">
-        <mi mathvariant='script'>N</mi>
-    </xsl:template>
+    <charmap private-hex='F10D'><mi mathvariant='script'>N</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL O -->
-    <xsl:template match="char[mt_code_value='0xF10E' and variation='mathmode']">
-        <mi mathvariant='script'>O</mi>
-    </xsl:template>
+    <charmap private-hex='F10E'><mi mathvariant='script'>O</mi></charmap>
 
     <!-- Weierstrass Elliptic Function -->
-    <xsl:template match="char[mt_code_value='0x2118' and variation='mathmode']">
-        <mi><xsl:text disable-output-escaping="yes">&amp;#x2118;</xsl:text></mi>
-    </xsl:template>
+    <charmap private-hex='2118'>&#x2118;</charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL P -->
-    <xsl:template match="char[mt_code_value='0x2118' and variation='mathmode']">
-        <mi><xsl:text disable-output-escaping="yes">&amp;#x1D4AB</xsl:text>;</mi>
-    </xsl:template>
+    <charmap private-hex='2118'>&#x1D4AB;</charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL P -->
-    <xsl:template match="char[mt_code_value='0xF10F' and variation='mathmode']">
-        <mi mathvariant='script'>P</mi>
-    </xsl:template>
+    <charmap private-hex='F10F'><mi mathvariant='script'>P</mi></charmap>
 
     <!-- UNSUPPORTED -->
-    <xsl:template match="char[mt_code_value='0xF10F' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='F10F'>Unsupported character</charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL Q -->
-    <xsl:template match="char[mt_code_value='0xF110' and variation='mathmode']">
-        <mi mathvariant='script'>Q</mi>
-    </xsl:template>
+    <charmap private-hex='F110'><mi mathvariant='script'>Q</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL R -->
-    <xsl:template match="char[mt_code_value='0x211B' and variation='mathmode']">
-        <mi mathvariant='script'>R</mi>
-    </xsl:template>
+    <charmap private-hex='211B'><mi mathvariant='script'>R</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL R -->
-    <xsl:template match="char[mt_code_value='0xF111' and variation='mathmode']">
-        <mi mathvariant='script'>R</mi>
-    </xsl:template>
+    <charmap private-hex='F111'><mi mathvariant='script'>R</mi></charmap>
 
     <!-- UNSUPPORTED -->
-    <xsl:template match="char[mt_code_value='0xF111' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='F111'>Unsupported character</charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL S -->
-    <xsl:template match="char[mt_code_value='0xF112' and variation='mathmode']">
-        <mi mathvariant='script'>S</mi>
-    </xsl:template>
+    <charmap private-hex='F112'><mi mathvariant='script'>S</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL T -->
-    <xsl:template match="char[mt_code_value='0xF113' and variation='mathmode']">
-        <mi mathvariant='script'>T</mi>
-    </xsl:template>
+    <charmap private-hex='F113'><mi mathvariant='script'>T</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL U -->
-    <xsl:template match="char[mt_code_value='0xF114' and variation='mathmode']">
-        <mi mathvariant='script'>U</mi>
-    </xsl:template>
+    <charmap private-hex='F114'><mi mathvariant='script'>U</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL V -->
-    <xsl:template match="char[mt_code_value='0xF115' and variation='mathmode']">
-        <mi mathvariant='script'>V</mi>
-    </xsl:template>
+    <charmap private-hex='F115'><mi mathvariant='script'>V</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL W -->
-    <xsl:template match="char[mt_code_value='0xF116' and variation='mathmode']">
-        <mi mathvariant='script'>W</mi>
-    </xsl:template>
+    <charmap private-hex='F116'><mi mathvariant='script'>W</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL X -->
-    <xsl:template match="char[mt_code_value='0xF117' and variation='mathmode']">
-        <mi mathvariant='script'>X</mi>
-    </xsl:template>
+    <charmap private-hex='F117'><mi mathvariant='script'>X</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL Y -->
-    <xsl:template match="char[mt_code_value='0xF118' and variation='mathmode']">
-        <mi mathvariant='script'>Y</mi>
-    </xsl:template>
+    <charmap private-hex='F118'><mi mathvariant='script'>Y</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT CAPITAL Z -->
-    <xsl:template match="char[mt_code_value='0xF119' and variation='mathmode']">
-        <mi mathvariant='script'>Z</mi>
-    </xsl:template>
+    <charmap private-hex='F119'><mi mathvariant='script'>Z</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL A -->
-    <xsl:template match="char[mt_code_value='0xF11A' and variation='mathmode']">
-        <mi mathvariant='script'>a</mi>
-    </xsl:template>
+    <charmap private-hex='F11A'><mi mathvariant='script'>a</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL B -->
-    <xsl:template match="char[mt_code_value='0xF11B' and variation='mathmode']">
-        <mi mathvariant='script'>b</mi>
-    </xsl:template>
+    <charmap private-hex='F11B'><mi mathvariant='script'>b</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL C -->
-    <xsl:template match="char[mt_code_value='0xF11C' and variation='mathmode']">
-        <mi mathvariant='script'>c</mi>
-    </xsl:template>
+    <charmap private-hex='F11C'><mi mathvariant='script'>c</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL D -->
-    <xsl:template match="char[mt_code_value='0xF11D' and variation='mathmode']">
-        <mi mathvariant='script'>d</mi>
-    </xsl:template>
+    <charmap private-hex='F11D'><mi mathvariant='script'>d</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL E -->
-    <xsl:template match="char[mt_code_value='0xF11E' and variation='mathmode']">
-        <mi mathvariant='script'>e</mi>
-    </xsl:template>
+    <charmap private-hex='F11E'><mi mathvariant='script'>e</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL E -->
-    <xsl:template match="char[mt_code_value='0x212F' and variation='mathmode']">
-        <mi mathvariant='script'>e</mi>
-    </xsl:template>
+    <charmap private-hex='212F'><mi mathvariant='script'>e</mi></charmap>
 
     <!-- UNSUPPORTED -->
-    <xsl:template match="char[mt_code_value='0xF11E' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='F11E'>Unsupported character</charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL F -->
-    <xsl:template match="char[mt_code_value='0xF11F' and variation='mathmode']">
-        <mi mathvariant='script'>f</mi>
-    </xsl:template>
+    <charmap private-hex='F11F'><mi mathvariant='script'>f</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL G -->
-    <xsl:template match="char[mt_code_value='0x210A' and variation='mathmode']">
-        <mi mathvariant='script'>g</mi>
-    </xsl:template>
+    <charmap private-hex='210A'><mi mathvariant='script'>g</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL G -->
-    <xsl:template match="char[mt_code_value='0xF120' and variation='mathmode']">
-        <mi mathvariant='script'>g</mi>
-    </xsl:template>
+    <charmap private-hex='F120'><mi mathvariant='script'>g</mi></charmap>
 
     <!-- UNSUPPORTED -->
-    <xsl:template match="char[mt_code_value='0xF120' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='F120'>Unsupported character</charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL H -->
-    <xsl:template match="char[mt_code_value='0xF121' and variation='mathmode']">
-        <mi mathvariant='script'>h</mi>
-    </xsl:template>
+    <charmap private-hex='F121'><mi mathvariant='script'>h</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL I -->
-    <xsl:template match="char[mt_code_value='0xF122' and variation='mathmode']">
-        <mi mathvariant='script'>i</mi>
-    </xsl:template>
+    <charmap private-hex='F122'><mi mathvariant='script'>i</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL J -->
-    <xsl:template match="char[mt_code_value='0xF123' and variation='mathmode']">
-        <mi mathvariant='script'>j</mi>
-    </xsl:template>
+    <charmap private-hex='F123'><mi mathvariant='script'>j</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL K -->
-    <xsl:template match="char[mt_code_value='0xF124' and variation='mathmode']">
-        <mi mathvariant='script'>k</mi>
-    </xsl:template>
+    <charmap private-hex='F124'><mi mathvariant='script'>k</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL L -->
-    <xsl:template match="char[mt_code_value='0x2113' and variation='mathmode']">
-        <mi mathvariant='script'>l</mi>
-    </xsl:template>
+    <charmap private-hex='2113'><mi mathvariant='script'>l</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL L -->
-    <xsl:template match="char[mt_code_value='0xF125' and variation='mathmode']">
-        <mi mathvariant='script'>l</mi>
-    </xsl:template>
+    <charmap private-hex='F125'><mi mathvariant='script'>l</mi></charmap>
 
     <!-- UNSUPPORTED -->
-    <xsl:template match="char[mt_code_value='0xF125' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='F125'>Unsupported character</charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL M -->
-    <xsl:template match="char[mt_code_value='0xF126' and variation='mathmode']">
-        <mi mathvariant='script'>m</mi>
-    </xsl:template>
+    <charmap private-hex='F126'><mi mathvariant='script'>m</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL N -->
-    <xsl:template match="char[mt_code_value='0xF127' and variation='mathmode']">
-        <mi mathvariant='script'>n</mi>
-    </xsl:template>
+    <charmap private-hex='F127'><mi mathvariant='script'>n</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL O -->
-    <xsl:template match="char[mt_code_value='0x2134' and variation='mathmode']">
-        <mi mathvariant='script'>o</mi>
-    </xsl:template>
+    <charmap private-hex='2134'><mi mathvariant='script'>o</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL O -->
-    <xsl:template match="char[mt_code_value='0xF128' and variation='mathmode']">
-        <mi mathvariant='script'>o</mi>
-    </xsl:template>
+    <charmap private-hex='F128'><mi mathvariant='script'>o</mi></charmap>
 
     <!-- UNSUPPORTED -->
-    <xsl:template match="char[mt_code_value='0xF128' and variation='mathmode']">
-        <xsl:text>Unsupported character</xsl:text>
-    </xsl:template>
+    <charmap private-hex='F128'>Unsupported character</charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL P -->
-    <xsl:template match="char[mt_code_value='0xF129' and variation='mathmode']">
-        <mi mathvariant='script'>p</mi>
-    </xsl:template>
+    <charmap private-hex='F129'><mi mathvariant='script'>p</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL Q -->
-    <xsl:template match="char[mt_code_value='0xF12A' and variation='mathmode']">
-        <mi mathvariant='script'>q</mi>
-    </xsl:template>
+    <charmap private-hex='F12A'><mi mathvariant='script'>q</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL R -->
-    <xsl:template match="char[mt_code_value='0xF12B' and variation='mathmode']">
-        <mi mathvariant='script'>r</mi>
-    </xsl:template>
+    <charmap private-hex='F12B'><mi mathvariant='script'>r</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL S -->
-    <xsl:template match="char[mt_code_value='0xF12C' and variation='mathmode']">
-        <mi mathvariant='script'>s</mi>
-    </xsl:template>
+    <charmap private-hex='F12C'><mi mathvariant='script'>s</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL T -->
-    <xsl:template match="char[mt_code_value='0xF12D' and variation='mathmode']">
-        <mi mathvariant='script'>t</mi>
-    </xsl:template>
+    <charmap private-hex='F12D'><mi mathvariant='script'>t</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL U -->
-    <xsl:template match="char[mt_code_value='0xF12E' and variation='mathmode']">
-        <mi mathvariant='script'>u</mi>
-    </xsl:template>
+    <charmap private-hex='F12E'><mi mathvariant='script'>u</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL V -->
-    <xsl:template match="char[mt_code_value='0xF12F' and variation='mathmode']">
-        <mi mathvariant='script'>v</mi>
-    </xsl:template>
+    <charmap private-hex='F12F'><mi mathvariant='script'>v</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL W -->
-    <xsl:template match="char[mt_code_value='0xF130' and variation='mathmode']">
-        <mi mathvariant='script'>w</mi>
-    </xsl:template>
+    <charmap private-hex='F130'><mi mathvariant='script'>w</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL X -->
-    <xsl:template match="char[mt_code_value='0xF131' and variation='mathmode']">
-        <mi mathvariant='script'>x</mi>
-    </xsl:template>
+    <charmap private-hex='F131'><mi mathvariant='script'>x</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL Y -->
-    <xsl:template match="char[mt_code_value='0xF132' and variation='mathmode']">
-        <mi mathvariant='script'>y</mi>
-    </xsl:template>
+    <charmap private-hex='F132'><mi mathvariant='script'>y</mi></charmap>
 
     <!-- MATHEMATICAL SCRIPT SMALL Z -->
-    <xsl:template match="char[mt_code_value='0xF133' and variation='mathmode']">
-        <mi mathvariant='script'>z</mi>
-    </xsl:template>
+    <charmap private-hex='F133'><mi mathvariant='script'>z</mi></charmap>
 
     <!-- ZERO WIDTH NO-BREAK SPACE -->
-    <xsl:template match="char[mt_code_value='0xFEFF' and variation='mathmode']">
-        <mtext><xsl:text disable-output-escaping="yes">&amp;#xFEFF;</xsl:text></mtext>
-    </xsl:template>
+    <charmap private-hex='FEFF'>&#xFEFF;</charmap>
 
-    <xsl:template match="char[mt_code_value='0x2212' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2212;</xsl:text></mo>
-    </xsl:template>
+    <charmap private-hex='2212'>&#x2212;</charmap>
 
     <!-- DifferentialD -->
-    <xsl:template match="char[mt_code_value='0xED10' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2146;</xsl:text></mo>
-    </xsl:template>
+    <charmap private-hex='ED10'>&#x2146;</charmap>
 
     <!-- DifferentialD -->
-    <xsl:template match="char[mt_code_value='0xED10' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2146;</xsl:text>
-    </xsl:template>
+    <charmap private-hex='ED10'>&#x2146;</charmap>
 
     <!-- ExponentialE -->
-    <xsl:template match="char[mt_code_value='0xED11' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2147;</xsl:text></mo>
-    </xsl:template>
+    <charmap private-hex='ED11'>&#x2147;</charmap>
 
     <!-- ExponentialE -->
-    <xsl:template match="char[mt_code_value='0xED11' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2147;</xsl:text>
-    </xsl:template>
+    <charmap private-hex='ED11'>&#x2147;</charmap>
 
     <!-- ImaginaryI -->
-    <xsl:template match="char[mt_code_value='0xED12' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2148;</xsl:text></mo>
-    </xsl:template>
+    <charmap private-hex='ED12'>&#x2148;</charmap>
 
     <!-- ImaginaryI -->
-    <xsl:template match="char[mt_code_value='0xED12' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2148;</xsl:text>
-    </xsl:template>
+    <charmap private-hex='ED12'>&#x2148;</charmap>
 
     <!-- ImaginaryJ -->
-    <xsl:template match="char[mt_code_value='0xED13' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2149;</xsl:text></mo>
-    </xsl:template>
+    <charmap private-hex='ED13'>&#x2149;</charmap>
 
     <!-- ImaginaryJ -->
-    <xsl:template match="char[mt_code_value='0xED13' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2149;</xsl:text>
-    </xsl:template>
-
-x    <!-- CapitalDifferentialD -->
-    <xsl:template match="char[mt_code_value='0xED16' and variation='mathmode']">
-        <mo><xsl:text disable-output-escaping="yes">&amp;#x2145;</xsl:text></mo>
-    </xsl:template>
+    <charmap private-hex='ED13'>&#x2149;</charmap>
 
     <!-- CapitalDifferentialD -->
-    <xsl:template match="char[mt_code_value='0xED16' and variation='textmode']">
-        <xsl:text disable-output-escaping="yes">&amp;#x2145;</xsl:text>
-    </xsl:template>
+    <charmap private-hex='ED16'>&#x2145;</charmap>
+
+    <!-- CapitalDifferentialD -->
+    <charmap private-hex='ED16'>&#x2145;</charmap>
+  </xsl:param>
+
 
 </xsl:stylesheet>
