@@ -39,7 +39,5 @@
       </m:t>
     </m:r>
   </xsl:template>
-  
-  <xsl:include href="params.xsl" />
-  
+    
 </xsl:stylesheet>

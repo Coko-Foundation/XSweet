@@ -27,6 +27,7 @@
     </m:oMath>
   </xsl:template>
 
-  <xsl:include href="lib/char.xsl" />
+  <xsl:include href="omml/char.xsl" />
+  <xsl:include href="params/private-chars.xsl" />
   
 </xsl:stylesheet>
