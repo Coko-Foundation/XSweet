@@ -1,0 +1,6 @@
+# XSLT scripts for converting MTEF MathType Equations XML format to OMML (Microsoft XML format for Math Equations)
+
+Steps for running script (Linux):
+
+1. `gem install mathtype`
+2. `./mt2xml.rb test/120.bin|java -jar saxonica/saxon.jar -xsl:mtef2omml.xsl -s:-`
