@@ -8,7 +8,7 @@
 	<xsl:apply-templates select="$map-private-to-unicode/charmap/@unicode-hex"/>	
       </xsl:when>
       <xsl:otherwise>
-	<xsl:text disable-output-escaping="yes">&amp;#x</xsl:text>
+	<xsl:text disable-output-escaping="yes">&amp;#</xsl:text>
 	<xsl:value-of select="substring($mt_code_value, 2)"/>
 	<xsl:text>;</xsl:text>
       </xsl:otherwise>
