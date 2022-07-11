@@ -37,5 +37,32 @@
     <xsl:text>}</xsl:text>
   </xsl:template>
 
+  <xsl:template match="tmpl[selector='tmBRACK']" priority="10">
+    <xsl:choose>
+      <xsl:when test="variation[.='tvFENCE_L']">
+	<xsl:text>\left</xsl:text>
+	<xsl:if test="char[1][.='{']">
+	  <xsl:text>\</xsl:text>
+	</xsl:if>
+	<xsl:apply-templates select="char[1]" />
+      </xsl:when>
+      <xsl:otherwise>
+	<xsl:text>\left.</xsl:text>
+      </xsl:otherwise>
+    </xsl:choose>
+    <xsl:apply-templates select="slot[descendant::char]" />
+    <xsl:choose>
+      <xsl:when test="variation[.='tvFENCE_R']">
+	<xsl:text>\right</xsl:text>
+	<xsl:if test="char[2][.='}']">
+	  <xsl:text>\</xsl:text>
+	</xsl:if>
+	<xsl:apply-templates select="char[2]" />
+      </xsl:when>
+      <xsl:otherwise>
+	<xsl:text>\right.</xsl:text>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:template>
   
 </xsl:stylesheet>
