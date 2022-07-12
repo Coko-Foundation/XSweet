@@ -8,7 +8,7 @@
 	<xsl:apply-templates select="$map-private-to-unicode/charmap/@unicode-hex"/>	
       </xsl:when>
       <xsl:otherwise>
-	<xsl:value-of select="codepoints-to-string(f:hex-to-dec(substring($mt_code_value, 2)))"/>
+	<xsl:value-of select="codepoints-to-string(f:hex-to-dec($mt_code_value))"/>
       </xsl:otherwise>
     </xsl:choose>      
   </xsl:template>
@@ -16,7 +16,7 @@
   <!-- Default char translation for mathmode -->
   <xsl:template match="char">
     <xsl:call-template name="charhex">
-      <xsl:with-param name="mt_code_value" select="mt_code_value/text()" />
+      <xsl:with-param name="mt_code_value" select="substring(mt_code_value/text(),3)" />
     </xsl:call-template>
   </xsl:template>
 

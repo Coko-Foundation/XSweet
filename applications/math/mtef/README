@@ -5,3 +5,9 @@ Steps for running script (Linux):
 1. `gem install mathtype`
 2. `./mt2xml.rb test/280.bin|java -jar saxonica/saxon.jar -xsl:mtef2omml.xsl -s:-`
 2. `./mt2xml.rb test/280.bin|java -jar saxonica/saxon.jar -xsl:mtef2tex.xsl -s:-`
+
+To convert all files in `word/media` folder containing MathType OLEs use the shell script:
+
+```
+./mt2tex.sh word/media
+```
