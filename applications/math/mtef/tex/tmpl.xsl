@@ -64,5 +64,25 @@
       </xsl:otherwise>
     </xsl:choose>
   </xsl:template>
-  
+
+  <xsl:template match="matrix" priority="10">
+    <xsl:param name="cols" select="cols" />
+    <xsl:param name="rows" select="rows" />
+    <xsl:text>&#10;\begin{matrix}&#10;</xsl:text>
+    <xsl:for-each select="pile|slot">
+      <xsl:apply-templates select="*" />
+      <xsl:if test="not(position() = (($rows)*($cols)))">
+	<xsl:choose>
+	  <xsl:when test="(position() mod ($cols)) = 0">
+	    <xsl:text disable-output-escaping="true"> \\ &#10; </xsl:text>
+	  </xsl:when>
+	  <xsl:otherwise>
+	    <xsl:text disable-output-escaping="true"> &amp; </xsl:text>
+	  </xsl:otherwise>
+	</xsl:choose>
+      </xsl:if>
+    </xsl:for-each>
+    <xsl:text>&#10;\end{matrix}&#10;</xsl:text>
+  </xsl:template>
+
 </xsl:stylesheet>
