@@ -37,11 +37,11 @@
     <xsl:text>}</xsl:text>
   </xsl:template>
 
-  <xsl:template match="tmpl[selector='tmBRACK']" priority="10">
+  <xsl:template match="tmpl[matches(selector,'tm(PAREN|BRACK|BRACE|BAR|ANGLE)')]" priority="10">
     <xsl:choose>
-      <xsl:when test="variation[.='tvFENCE_L']">
+      <xsl:when test="variation='tvFENCE_L'">
 	<xsl:text>\left</xsl:text>
-	<xsl:if test="char[1][.='{']">
+	<xsl:if test="char[1]/mt_code_value='0x007B'">
 	  <xsl:text>\</xsl:text>
 	</xsl:if>
 	<xsl:apply-templates select="char[1]" />
@@ -52,12 +52,19 @@
     </xsl:choose>
     <xsl:apply-templates select="slot[descendant::char]" />
     <xsl:choose>
-      <xsl:when test="variation[.='tvFENCE_R']">
+      <xsl:when test="variation='tvFENCE_L' and variation='tvFENCE_R'">
 	<xsl:text>\right</xsl:text>
-	<xsl:if test="char[2][.='}']">
+	<xsl:if test="char[2]/mt_code_value='0x007D'">
 	  <xsl:text>\</xsl:text>
 	</xsl:if>
 	<xsl:apply-templates select="char[2]" />
+      </xsl:when>
+      <xsl:when test="not(variation='tvFENCE_L') and variation='tvFENCE_R'">
+	<xsl:text>\right</xsl:text>
+	<xsl:if test="char[1]/mt_code_value='0x007D'">
+	  <xsl:text>\</xsl:text>
+	</xsl:if>
+	<xsl:apply-templates select="char[1]" />
       </xsl:when>
       <xsl:otherwise>
 	<xsl:text>\right.</xsl:text>
