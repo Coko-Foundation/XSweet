@@ -29,7 +29,8 @@
       }
       img {
          background-color: lightgrey;
-         border: thin solid black;	   
+         border: thin solid black;
+	 max-width: 70%;
       }
       [data-alto-name=footer] {
           display: none;
