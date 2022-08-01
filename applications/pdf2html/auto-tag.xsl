@@ -13,7 +13,7 @@
     <xsl:param name="fmaxfs" select="max(//span[(@font-size*1.0) &lt; ($tmaxfs*1.0)]/@font-size)" />
     <xsl:param name="ename">
       <xsl:choose>
-	<xsl:when test="matches(.,'^\s*(Abstract|Summary|Introduction|Materials?|Methods?|Materials and methods|Results?|Discussions?|Conclusions?|Acknowledge?ments?|References?)\s*$">
+	<xsl:when test="matches(.,'^\s*(Abstract|Summary|Introduction|Materials?|Methods?|Materials and methods|Results?|Discussions?|Conclusions?|Acknowledge?ments?|References?)\s*$')">
 	  <xsl:text>h2</xsl:text>
 	</xsl:when>
 	<xsl:when test="matches(.,'^\s*[0-9]+[.]?\s.{3,}')
