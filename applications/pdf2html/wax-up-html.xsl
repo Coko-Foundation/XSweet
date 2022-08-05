@@ -10,6 +10,12 @@
       <xsl:apply-templates select="node()|*" />
     </xsl:copy>
   </xsl:template>
+  <xsl:template match="head">
+    <xsl:copy>
+      <xsl:apply-templates select="node()|*" />
+      <link rel="stylesheet" href="/css/results.css" /> 
+    </xsl:copy>
+  </xsl:template>
   <xsl:template match="body">
     <body>
       <container id="main">
@@ -17,7 +23,15 @@
       </container>
     </body>
   </xsl:template>
-  <xsl:template match="img">
+  <xsl:template match="img[@src and @class]">
     <img class="{@class}" src="{@src}" />
-  </xsl:template>    
+  </xsl:template>
+  <xsl:template match="img[@src and not(@class)]">
+    <img src="{@src}" />
+  </xsl:template>
+  <xsl:template match="div[@data-alto-mode and count(descendant::*) &gt; 4]">
+    <div data-alto-mode="{@data-alto-mode}">
+      <xsl:apply-templates />
+    </div>
+  </xsl:template>
 </xsl:stylesheet>

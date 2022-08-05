@@ -53,6 +53,6 @@
     <xsl:apply-templates />
   </xsl:template>
   <xsl:template match="img">
-    <img class="{@class}" src="{@src}" />
-  </xsl:template>    
+	  <img class="{@class}" src="{@src}" />
+  </xsl:template>
 </xsl:stylesheet>

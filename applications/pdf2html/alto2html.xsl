@@ -38,6 +38,11 @@
       [data-alto-name=header] {
           display: none;
       }
+      [data-alto-mode=math] {
+         background-color: aqua;
+         border: thin solid black;
+	 max-width: 70%;
+      }
       [data-alto-name=Page] {
           <xsl:value-of select="$pagestyle" />
       }
