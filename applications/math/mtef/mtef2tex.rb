@@ -8,6 +8,7 @@ mtef2tex=ARGV[2]
 saxonjarpath = ARGV[1]
 
 outXMLDir=ARGV[0] + "/mtefxml/"
+outTEXDir=ARGV[0]
 
 if not (Dir.exists?(outXMLDir))
     Dir.mkdir(outXMLDir)
