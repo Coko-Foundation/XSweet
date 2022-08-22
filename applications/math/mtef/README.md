@@ -14,6 +14,6 @@ To convert all files in `word/media` folder containing MathType OLEs use the she
 
 or you can also use the ruby script:
 ```
-mtef2tex.rb path-to-DOCXML/word/media SAXON-JAR-PATH OUT-DIR
+./mtef2tex.rb path-to-DOCXML/word/media SAXON-JAR-PATH OUT-DIR
 ```
 to do the same.
