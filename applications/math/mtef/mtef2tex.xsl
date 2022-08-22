@@ -29,6 +29,6 @@
 
   <xsl:include href="tex/char.xsl" />
   <xsl:include href="tex/tmpl.xsl" />
-  <xsl:include href="params/tex-charmaps.xsl" />
+  <xsl:include href="params/private-chars.xsl" />
   
 </xsl:stylesheet>
