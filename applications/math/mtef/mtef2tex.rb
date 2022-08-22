@@ -19,7 +19,7 @@ end
 
 #This will slow down the xsweet conversion pipeline depending on the number of wmf files.
 
-#Here each wmf files in media folder is converted to mtef xml and saved in new `mathxml` folder
+#Here each wmf files in media folder is converted to mtef xml and saved in new `mtefxml` folder
 Dir.foreach(ARGV[0]) do |filename|
     if filename.end_with?(".wmf")
         binaryFile = "#{ARGV[0]}/#{filename}"         
