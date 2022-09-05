@@ -2,8 +2,10 @@
 		xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
 		xmlns:xs="http://www.w3.org/2001/XMLSchema"
 		xmlns:xsw="http://coko.foundation/xsweet"
+		xmlns:fn="http://www.w3.org/2005/xpath-functions"
 		exclude-result-prefixes="#all">
   <xsl:output method="xhtml" />
+  <xsl:param name="sciencebeam-head-annotations" select="json-doc('file:///tmp/sciencebeam-data/response.json')" />
   <xsl:template match="div[@data-alto-name='TextBlock'
                        and string-length(.) &lt; 100]" priority="100">
     <xsl:param name="lfz" select="descendant::span[@font-style or @family-style][1]" />
