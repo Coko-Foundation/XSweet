@@ -5,7 +5,7 @@
 		xmlns:fn="http://www.w3.org/2005/xpath-functions"
 		exclude-result-prefixes="#all">
   <xsl:output method="xml"/>
-  <xsl:param name="scb-annotation-data" select="fn:json-to-xml(fn:unparsed-text('response.json'))"  as="document-node()"/>
+  <xsl:param name="scb-annotation-data" select="fn:json-to-xml(fn:unparsed-text('scripts/scb-data/response.json'))"  as="document-node()"/>
   <xsl:template match="/">
     <xsl:copy-of select="$scb-data"/>
   </xsl:template>
