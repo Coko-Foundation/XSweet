@@ -5,7 +5,7 @@
 		xmlns:fn="http://www.w3.org/2005/xpath-functions"
 		exclude-result-prefixes="#all">
   <xsl:output method="xhtml" />
-  <xsl:param name="sciencebeam-head-annotations" select="json-doc('file:///tmp/sciencebeam-data/response.json')" />
+  <xsl:include href="scb-data.xsl" />
   <xsl:template match="div[@data-alto-name='TextBlock'
                        and string-length(.) &lt; 100]" priority="100">
     <xsl:param name="lfz" select="descendant::span[@font-style or @family-style][1]" />
@@ -15,6 +15,9 @@
     <xsl:param name="fmaxfs" select="max(//span[(@font-size*1.0) &lt; ($tmaxfs*1.0)]/@font-size)" />
     <xsl:param name="ename">
       <xsl:choose>
+	<xsl:when test="fn:compare(fn:lower-case($scb-data//document/head/title),fn:lower-case(.)) = 0">
+	  <xsl:text>h1</xsl:text>
+	</xsl:when>
 	<xsl:when test="matches(.,'^\s*([0-9][0-9.]+ +)?(Abstract|Summary|Introduction|Materials?|Methods?|Materials and methods|Results?|Discussions?|Conclusions?|Acknowledge?ments?|References?)\s*$')">
 	  <xsl:text>h2</xsl:text>
 	</xsl:when>

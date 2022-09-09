@@ -6,9 +6,6 @@
 		exclude-result-prefixes="#all">
   <xsl:output method="xml"/>
   <xsl:param name="scb-annotation-data" select="fn:json-to-xml(fn:unparsed-text('scripts/scb-data/response.json'))"  as="document-node()"/>
-  <xsl:template match="/">
-    <xsl:copy-of select="$scb-data"/>
-  </xsl:template>
   <xsl:param name="scb-data">
     <document>
       <head>
@@ -24,6 +21,9 @@
       </head>
     </document>
   </xsl:param>
+  <!--xsl:template match="/">
+    <xsl:copy-of select="$scb-data"/>
+  </xsl:template-->
   <xsl:template match="fn:string" mode="scb">
     <xsl:if test="(position() &gt; 1) and not(matches(.,'^[,;:.0-9]+$'))">
       <xsl:text>&#x20;</xsl:text>
