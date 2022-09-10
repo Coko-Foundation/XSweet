@@ -4,9 +4,9 @@ SAXON="../../XSweet-wax2/XSweet/lib/SaxonHE10-3J/saxon-he-10.3.jar"
 pdf=$1
 ## Install sciencebeam-parser
 ## see: https://gitlab.coko.foundation/sciencebeam/sciencebeam-parser
-mkdir /tmp/sciencebeam-data
-json=/tmp/sciencebeam-data/response.json
-curl --fail --show-error --output "${json}" --form "file=@${pdf}" --silent "http://172.17.0.2:8070/api/models/header?first_page=1&last_page=1&output_format=json"
+#mkdir /tmp/sciencebeam-data
+#json=/tmp/sciencebeam-data/response.json
+#curl --fail --show-error --output "${json}" --form "file=@${pdf}" --silent "http://172.17.0.2:8070/api/models/header?first_page=1&last_page=1&output_format=json"
 xml=$(echo "${pdf}"|grep -oP "[^\/]+$"|sed "s/[.]pdf/.xml/i")
 echo "xml:${xml}"
 html=$(echo "${xml}"|sed "s/[.]xml/.html/i")

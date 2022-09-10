@@ -7,7 +7,7 @@
   <xsl:output method="xhtml" />
   <xsl:include href="scb-data.xsl" />
   <xsl:template match="div[@data-alto-name='TextBlock'
-                       and string-length(.) &lt; 100]" priority="100">
+                       and string-length(.) &lt; 150]" priority="100">
     <xsl:param name="lfz" select="descendant::span[@font-style or @family-style][1]" />
     <xsl:param name="maxfs" select="max(//span[@font-size]/@font-size)" />
     <xsl:param name="smaxfs" select="max(//span[(@font-size*1.0) &lt; ($maxfs*1.0)]/@font-size)" />
@@ -15,14 +15,21 @@
     <xsl:param name="fmaxfs" select="max(//span[(@font-size*1.0) &lt; ($tmaxfs*1.0)]/@font-size)" />
     <xsl:param name="ename">
       <xsl:choose>
-	<xsl:when test="fn:compare(fn:lower-case($scb-data//document/head/title),fn:lower-case(.)) = 0">
+	<xsl:when test="fn:matches(fn:substring(.,0,50),fn:concat('^.{0,20}', fn:substring($scb-data//document/head/title,0,20)))">
 	  <xsl:text>h1</xsl:text>
+	</xsl:when>
+	<xsl:when test="fn:matches(fn:substring(.,0,50),fn:concat('^.{0,20}', fn:substring($scb-data//document/head/authors,0,20)))">
+	  <xsl:text>h2</xsl:text>
+	</xsl:when>
+	<xsl:when test="fn:matches(fn:substring(.,0,50),fn:concat('^.{0,20}', fn:substring($scb-data//document/head/affiliation,0,20)))">
+	  <xsl:text>h2</xsl:text>
 	</xsl:when>
 	<xsl:when test="matches(.,'^\s*([0-9][0-9.]+ +)?(Abstract|Summary|Introduction|Materials?|Methods?|Materials and methods|Results?|Discussions?|Conclusions?|Acknowledge?ments?|References?)\s*$')">
 	  <xsl:text>h2</xsl:text>
 	</xsl:when>
 	<xsl:when test="matches(.,'^\s*[0-9]+[.]?\s.{3,}')
                         and string-length(.) &lt; 100
+			and not(matches(.,'^[0-9 ]+$'))
                         and ($lfz/@font-style='bold' or $lfz/@family-style='bold' or not(matches(.,'[a-z]')))">
 	  <xsl:text>h2</xsl:text>
 	</xsl:when>
@@ -71,6 +78,35 @@
 	</xsl:otherwise>
       </xsl:choose>
     </xsl:param>
+    <xsl:if test="count(preceding::div[@data-alto-name='TextBlock'
+                  and string-length(.) &lt; 100]) = 0">
+      <table>
+	<tr>
+	  <td><h3>Title:</h3></td>
+	  <td>
+	    <h3>
+	      <xsl:value-of select="$scb-data//document/head/title"/>
+	    </h3>
+	  </td>
+	</tr>
+	<tr>
+	  <td><h3>Authors:</h3></td>
+	  <td>
+	    <h3 class="authors">
+	      <xsl:value-of select="$scb-data//document/head/authors"/>
+	    </h3>
+	  </td>
+	</tr>
+	<tr>
+	  <td><h3>Affiliations:</h3></td>
+	  <td>
+	    <h3 class="affiliation">
+	      <xsl:value-of select="$scb-data//document/head/affiliation"/>
+	    </h3>
+	  </td>
+	</tr>
+      </table>
+    </xsl:if>
     <xsl:element name="{$ename}">
       <xsl:if test="not($ename='xxx')">
 	<xsl:attribute name="maxfs" select="$maxfs"/>
