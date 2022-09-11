@@ -23,8 +23,21 @@
       </container>
     </body>
   </xsl:template>
+  <xsl:template match="h1[@class]">
+    <h1 class="{@class}">
+      <xsl:apply-templates />
+    </h1>
+  </xsl:template>
+  <xsl:template match="h3[@class]">
+    <h3 class="{@class}">
+      <xsl:apply-templates />
+    </h3>
+  </xsl:template>
   <xsl:template match="img[@src and @class]">
     <img class="{@class}" src="{@src}" />
+  </xsl:template>
+  <xsl:template match="meta[@charset]">
+    <meta charset="{@charset}" />
   </xsl:template>
   <xsl:template match="img[@src and not(@class)]">
     <img src="{@src}" />

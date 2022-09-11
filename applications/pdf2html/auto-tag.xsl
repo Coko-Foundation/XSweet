@@ -6,23 +6,40 @@
 		exclude-result-prefixes="#all">
   <xsl:output method="xhtml" />
   <xsl:include href="scb-data.xsl" />
-  <xsl:template match="div[@data-alto-name='TextBlock'
+  <xsl:template match="div[(@data-alto-name='TextBlock' or @data-alto-name='tr')
                        and string-length(.) &lt; 150]" priority="100">
     <xsl:param name="lfz" select="descendant::span[@font-style or @family-style][1]" />
     <xsl:param name="maxfs" select="max(//span[@font-size]/@font-size)" />
     <xsl:param name="smaxfs" select="max(//span[(@font-size*1.0) &lt; ($maxfs*1.0)]/@font-size)" />
     <xsl:param name="tmaxfs" select="max(//span[(@font-size*1.0) &lt; ($smaxfs*1.0)]/@font-size)" />
     <xsl:param name="fmaxfs" select="max(//span[(@font-size*1.0) &lt; ($tmaxfs*1.0)]/@font-size)" />
+    <xsl:param name="fcnt" select="count(following-sibling::div)" />
+    <xsl:param name="contentf">
+      <xsl:choose>
+	<xsl:when test="$fcnt &gt; 1">
+	  <xsl:value-of select="substring(replace(concat(.,following-sibling::div[1],following-sibling::div[2]),'[^A-Za-z]+',''),0,100)" />
+	</xsl:when>
+	<xsl:when test="$fcnt = 1">
+	  <xsl:value-of select="substring(replace(concat(.,following-sibling::div[1]),'[^A-Za-z]+',''),0,100)" />
+	</xsl:when>
+	<xsl:otherwise>
+	  <xsl:value-of select="substring(replace(.,'[^A-Za-z]+',''),0,100)" />
+	</xsl:otherwise>
+      </xsl:choose>
+    </xsl:param>
+    <xsl:param name="tl" select="concat('^.{0,20}', substring(replace($scb-data//document/head/title,'[^A-Za-z]+',''),0,50))" />
+    <xsl:param name="au" select="concat('^.{0,20}', substring(replace($scb-data//document/head/authors,'[^A-Za-z]+',''),0,50))" />
+    <xsl:param name="aff" select="concat('^.{0,20}', substring(replace($scb-data//document/head/affiliation,'[^A-Za-z]+',''),0,50))" />
     <xsl:param name="ename">
       <xsl:choose>
-	<xsl:when test="fn:matches(fn:substring(.,0,50),fn:concat('^.{0,20}', fn:substring($scb-data//document/head/title,0,20)))">
-	  <xsl:text>h1</xsl:text>
+	<xsl:when test="matches($contentf,$tl)">
+	  <xsl:text>title</xsl:text>
 	</xsl:when>
-	<xsl:when test="fn:matches(fn:substring(.,0,50),fn:concat('^.{0,20}', fn:substring($scb-data//document/head/authors,0,20)))">
-	  <xsl:text>h2</xsl:text>
+	<xsl:when test="matches($contentf,$au)">
+	  <xsl:text>authors</xsl:text>
 	</xsl:when>
-	<xsl:when test="fn:matches(fn:substring(.,0,50),fn:concat('^.{0,20}', fn:substring($scb-data//document/head/affiliation,0,20)))">
-	  <xsl:text>h2</xsl:text>
+	<xsl:when test="matches($contentf,$aff)">
+	  <xsl:text>affiliation</xsl:text>
 	</xsl:when>
 	<xsl:when test="matches(.,'^\s*([0-9][0-9.]+ +)?(Abstract|Summary|Introduction|Materials?|Methods?|Materials and methods|Results?|Discussions?|Conclusions?|Acknowledge?ments?|References?)\s*$')">
 	  <xsl:text>h2</xsl:text>
@@ -74,13 +91,26 @@
 	  <xsl:text>h4</xsl:text>
 	</xsl:when>
 	<xsl:otherwise>
-	  <xsl:text>div</xsl:text>
+	  <xsl:text>divx</xsl:text>
 	</xsl:otherwise>
+      </xsl:choose>
+    </xsl:param>
+    <xsl:param name="tag-name">
+      <xsl:choose>
+	<xsl:when test="$ename='title'">
+	  <xsl:text>h1</xsl:text>
+	</xsl:when>
+	<xsl:when test="matches($ename,'^(authors|affiliation)$')">
+	  <xsl:text>h3</xsl:text>
+	</xsl:when>
+	<xsl:otherwise>
+	  <xsl:value-of select="$ename"/>
+	</xsl:otherwise>	
       </xsl:choose>
     </xsl:param>
     <xsl:if test="count(preceding::div[@data-alto-name='TextBlock'
                   and string-length(.) &lt; 100]) = 0">
-      <table>
+      <table class="scb-data">
 	<tr>
 	  <td><h3>Title:</h3></td>
 	  <td>
@@ -107,7 +137,7 @@
 	</tr>
       </table>
     </xsl:if>
-    <xsl:element name="{$ename}">
+    <xsl:element name="{$tag-name}">
       <xsl:if test="not($ename='xxx')">
 	<xsl:attribute name="maxfs" select="$maxfs"/>
 	<xsl:attribute name="smaxfs" select="$smaxfs"/>
@@ -119,11 +149,9 @@
 	    <xsl:value-of select="$lfz/@font-size"/>
 	  </xsl:attribute>
 	</xsl:if>
-	<xsl:if test="@class">
-	  <xsl:attribute name="class">
-	    <xsl:value-of select="@class"/>
-	  </xsl:attribute>
-	</xsl:if>
+	<xsl:attribute name="class">
+	  <xsl:value-of select="$ename"/>
+	</xsl:attribute>
 	<xsl:if test="$lfz/@font-family">
 	  <xsl:attribute name="font-family">
 	    <xsl:value-of select="$lfz/@font-family"/>
@@ -154,4 +182,7 @@
       </xsl:otherwise>
     </xsl:choose>
   </xsl:template>
+  <xsl:template match="div[(count(preceding-sibling::*) = 0
+                       or count(following-sibling::*) = 0)
+		       and matches(.,'^([0-9 \s\t]{10,}|[0-9]+)$')]" priority="1000"/>
 </xsl:stylesheet>
