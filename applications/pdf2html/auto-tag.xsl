@@ -91,7 +91,7 @@
 	  <xsl:text>h4</xsl:text>
 	</xsl:when>
 	<xsl:otherwise>
-	  <xsl:text>divx</xsl:text>
+	  <xsl:text>div</xsl:text>
 	</xsl:otherwise>
       </xsl:choose>
     </xsl:param>
