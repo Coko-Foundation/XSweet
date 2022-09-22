@@ -8,15 +8,10 @@
 		exclude-result-prefixes="#all">
   <xsl:output method="xhtml" indent="yes"/>
   <xsl:preserve-space elements="*" />
-  <xsl:template match="node()|@*">
-    <xsl:copy>
-      <xsl:apply-templates select="node()|@*"/>
-    </xsl:copy>
-  </xsl:template>
   <xsl:template match="/">
     <html>
       <head>
-	<meta cahrset="utf-8"/>
+	<meta charset="utf-8"/>
 	<title><xsl:value-of select="//front/article-meta/title-group"/></title>
 	<style>
 	  div.authors { margin-bottom: 0.5em; }
@@ -40,6 +35,11 @@
       <xsl:apply-templates/>
     </div>
   </xsl:template>
+
+  <xsl:template match="contrib-group/contrib/name/given-names">
+    <xsl:text> </xsl:text>
+    <xsl:apply-templates/>
+  </xsl:template> 
   
   <xsl:template match="article-meta/contrib-group/contrib">
     <xsl:if test="position() &gt; 1">
@@ -92,6 +92,15 @@
     </h4>
   </xsl:template>
 
+  <xsl:template match="xref[@ref-type='aff']">
+    <!--<sup><a href="#{@rid}"></a></sup>-->
+    <xsl:apply-templates/>
+  </xsl:template>
+
+  <xsl:template match="xref[@ref-type='bibr']">
+    <a href="#{@rid}"><xsl:apply-templates/></a>
+  </xsl:template>
+
   <xsl:template match="ref-list">
     <h2>References</h2>
     <ol>
@@ -106,14 +115,18 @@
   </xsl:template>
 
   <xsl:template match="ref">
-    <li><p><xsl:apply-templates/></p></li>
+    <li id="{@id}">
+      <p>
+	<xsl:apply-templates/>
+      </p>
+    </li>
   </xsl:template>
 
   <xsl:template match="element-citation">
     <xsl:apply-templates select="person-group"/>
     <xsl:apply-templates select="*[name() != 'person-group']"/>
   </xsl:template>
-    
+  
   <xsl:template match="element-citation/source">
     <xsl:text> </xsl:text>
     <i><xsl:apply-templates/></i>
