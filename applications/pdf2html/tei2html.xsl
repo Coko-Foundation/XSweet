@@ -133,8 +133,7 @@
 	<xsl:value-of select="node()"/><xsl:text></xsl:text>
 	<xsl:value-of select="name/given-names"/><xsl:text>, </xsl:text>
       </xsl:when>
-      <xsl:otherwise>
-      </xsl:otherwise>
+      <xsl:otherwise />
     </xsl:choose>
   </xsl:template> 
   
@@ -147,10 +146,6 @@
     <xsl:text> (</xsl:text>
     <xsl:apply-templates/>
     <xsl:text>) </xsl:text>
-  </xsl:template>
-
-  <xsl:template match="element-citation/volume">
-    <b><xsl:apply-templates/></b>
   </xsl:template>
 
   <xsl:template match="element-citation/volume">
