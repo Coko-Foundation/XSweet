@@ -127,6 +127,17 @@
     <xsl:apply-templates select="*[name() != 'person-group']"/>
   </xsl:template>
   
+  <xsl:template match="element-citation/person-group/name">
+    <xsl:choose>
+      <xsl:when test="surname">
+	<xsl:value-of select="node()"/><xsl:text></xsl:text>
+	<xsl:value-of select="name/given-names"/><xsl:text>, </xsl:text>
+      </xsl:when>
+      <xsl:otherwise>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:template> 
+  
   <xsl:template match="element-citation/source">
     <xsl:text> </xsl:text>
     <i><xsl:apply-templates/></i>
