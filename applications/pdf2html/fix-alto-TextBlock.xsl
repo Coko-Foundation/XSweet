@@ -5,6 +5,7 @@
 		xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
 		xmlns:xs="http://www.w3.org/2001/XMLSchema"
 		xmlns:xsw="http://coko.foundation/xsweet"
+		xmlns:fnc="http://www.xsweet.org/2022/ext"
 		exclude-result-prefixes="#all">
   <xsl:output method="xml" indent="yes"/>
   <xsl:preserve-space elements="*"/>
@@ -51,9 +52,12 @@
     <xsl:copy>
       <xsl:choose>
 	<xsl:when test="($columns) = 1">
-	  <xsl:for-each-group select="*" group-starting-with="*[not(preceding-sibling::*[1]) 
-                                                              or (@HPOS) &lt; (preceding-sibling::*[1]/@HPOS) + (preceding-sibling::*[1]/@WIDTH) - 12]">
-	    <TextBlock HPOS="{current-group()[1]/@HPOS}" WIDTH="{current-group()[1]/@WIDTH}" pHPOS="{(preceding-sibling::*[1]/@HPOS) + (preceding-sibling::*[1]/@WIDTH)}">
+	  <xsl:for-each-group select="*" group-starting-with="*[count(alto:TextLine) &gt; 1 
+							        or not(alto:TextLine[1][fnc:most-frequent(alto:String/@STYLEREFS) = fnc:most-frequent(../preceding-sibling::*[1]/alto:TextLine[1]/alto:String/@STYLEREFS)])
+								or (((@WIDTH) &gt; ((preceding-sibling::*[1]/@WIDTH) + 30))
+							                and not(matches(descendant::alto:String[1]/@CONTENT,'^[a-z]')))
+								    ]">
+	    <TextBlock HPOS="{current-group()[1]/@HPOS}" WIDTH="{current-group()[1]/@WIDTH}" pHPOS="{(preceding-sibling::*[1]/@HPOS) + (preceding-sibling::*[1]/@WIDTH)}" cSTYLEREFS="{current-group()[1]/alto:TextLine[1]/alto:String[1]/@STYLEREFS}" pSTYLEREFS="{current-group()[1]/preceding-sibling::*[1]/alto:TextLine[1]/alto:String[1]/@STYLEREFS}" mFreq="{fnc:most-frequent(current-group()[1]/alto:TextLine[1]/alto:String/@STYLEREFS)}">
 	      <xsl:apply-templates select="current-group()" mode="block"/>
 	    </TextBlock>
 	  </xsl:for-each-group>
@@ -67,4 +71,19 @@
   <xsl:template match="alto:TextBlock" mode="block">
     <xsl:apply-templates mode="block"/>
   </xsl:template>
+  <xsl:function name="fnc:most-frequent">
+    <xsl:param name="tag"/>
+    <xsl:variable name="items">
+      <items>
+	<xsl:for-each select="distinct-values($tag)">
+	  <xsl:variable name="this" select="."/>
+	  <item count="{count($tag[.=$this])}">
+	    <xsl:value-of select="."/>
+	  </item>
+	</xsl:for-each>
+      </items>
+    </xsl:variable>
+    <xsl:variable name="max" select="max($items//alto:item/@count)"/>
+    <xsl:value-of select="$items//alto:item[@count=$max]" />
+  </xsl:function>
 </xsl:stylesheet>

@@ -9,7 +9,8 @@
   <xsl:output method="xhtml" />
   <xsl:include href="scb-data.xsl" />
   <xsl:template match="div[(@data-alto-name='TextBlock' or @data-alto-name='tr')
-                       and string-length(.) &lt; 150]" priority="100">
+                       and string-length(.) &lt; 200]" priority="100">
+    
     <xsl:param name="lfz" select="descendant::span[@font-style or @family-style][1]" />
     <xsl:param name="maxfs" select="max(//span[@font-size]/@font-size)" />
     <xsl:param name="smaxfs" select="max(//span[(@font-size*1.0) &lt; ($maxfs*1.0)]/@font-size)" />
@@ -21,22 +22,13 @@
     <xsl:param name="aff" select="$scb-data//document/head/affiliation" />
     <xsl:param name="ename">
       <xsl:choose>
-	<xsl:when test="$tl/item [matches(fnc:getAlpha(current()), concat('^.{0,20}', fnc:getAlpha(.)))
-			or matches(fnc:getAlpha(concat(current(), current()/following-sibling::*[1])), concat('^.{0,20}', fnc:getAlpha(.)))
-			or matches(fnc:getAlpha(concat(current(), current()/following-sibling::*[1], current()/following-sibling::*[2])), concat('^.{0,20}', fnc:getAlpha(.)))
-			]">
+	<xsl:when test="$tl/item [matches(fnc:getAlpha(current()), concat('^.{0,20}', fnc:getAlpha(.)))]">
 	  <xsl:text>title</xsl:text>
 	</xsl:when>
-	<xsl:when test="$au/item [matches(fnc:getAlpha(current()), concat('^.{0,20}', fnc:getAlpha(.)))
-			or matches(fnc:getAlpha(concat(current(), current()/following-sibling::*[1])), concat('^.{0,20}', fnc:getAlpha(.)))
-			or matches(fnc:getAlpha(concat(current(), current()/following-sibling::*[1], current()/following-sibling::*[2])), concat('^.{0,20}', fnc:getAlpha(.)))
-			]">
+	<xsl:when test="$au/item [matches(fnc:getAlpha(current()), concat('^.{0,20}', fnc:getAlpha(.)))]">
 	  <xsl:text>authors</xsl:text>
 	</xsl:when>
-	<xsl:when test="$aff/item [matches(fnc:getAlpha(current()), concat('^.{0,20}', fnc:getAlpha(.)))
-			or matches(fnc:getAlpha(concat(current(), current()/following-sibling::*[1])), concat('^.{0,20}', fnc:getAlpha(.)))
-			or matches(fnc:getAlpha(concat(current(), current()/following-sibling::*[1], current()/following-sibling::*[2])), concat('^.{0,20}', fnc:getAlpha(.)))
-			]">
+	<xsl:when test="$aff/item [matches(fnc:getAlpha(current()), concat('^.{0,20}', fnc:getAlpha(.)))]">
 	  <xsl:text>affiliation</xsl:text>
 	</xsl:when>
 	<xsl:when test="matches(.,'^\s*([0-9][0-9.]+ +)?(Abstract|Summary|Introduction|Materials?|Methods?|Materials and methods|Results?|Discussions?|Conclusions?|Acknowledge?ments?|References?)\s*$')">
@@ -95,7 +87,7 @@
     </xsl:param>
     <xsl:param name="tag-name">
       <xsl:choose>
-	<xsl:when test="$ename='title'">
+	<xsl:when test="matches($ename,'^(title)$')">
 	  <xsl:text>h1</xsl:text>
 	</xsl:when>
 	<xsl:when test="matches($ename,'^(authors|affiliation)$')">
@@ -106,35 +98,6 @@
 	</xsl:otherwise>	
       </xsl:choose>
     </xsl:param>
-    <xsl:if test="count(preceding::div[@data-alto-name='TextBlock'
-                  and string-length(.) &lt; 100]) = 0">
-      <table class="scb-data">
-	<tr>
-	  <td><h3>Title:</h3></td>
-	  <td>
-	    <h3>
-	      <scb:title><xsl:value-of select="$scb-data//document/head/title"/></scb:title>
-	    </h3>
-	  </td>
-	</tr>
-	<tr>
-	  <td><h3>Authors:</h3></td>
-	  <td>
-	    <h3 class="authors">
-	      <xsl:copy-of select="$scb-data//document/head/authors"/>
-	    </h3>
-	  </td>
-	</tr>
-	<tr>
-	  <td><h3>Affiliations:</h3></td>
-	  <td>
-	    <h3 class="affiliation">
-	      <xsl:copy-of select="$scb-data//document/head/affiliation"/>
-	    </h3>
-	  </td>
-	</tr>
-      </table>
-    </xsl:if>
     <xsl:element name="{$tag-name}">
       <xsl:if test="not($ename='xxx')">
 	<xsl:attribute name="maxfs" select="$maxfs"/>
@@ -179,6 +142,35 @@
 	</xsl:copy>
       </xsl:otherwise>
     </xsl:choose>
+  </xsl:template>
+  <xsl:template match="body">
+    <table class="scb-data">
+      <tr>
+	<td><h3>Title:</h3></td>
+	<td>
+	  <h3>
+	    <scb:title><xsl:value-of select="$scb-data//document/head/title"/></scb:title>
+	  </h3>
+	</td>
+      </tr>
+      <tr>
+	<td><h3>Authors:</h3></td>
+	<td>
+	  <h3 class="authors">
+	    <xsl:copy-of select="$scb-data//document/head/authors"/>
+	  </h3>
+	</td>
+      </tr>
+      <tr>
+	<td><h3>Affiliations:</h3></td>
+	<td>
+	  <h3 class="affiliation">
+	    <xsl:copy-of select="$scb-data//document/head/affiliation"/>
+	  </h3>
+	</td>
+      </tr>
+    </table>
+    <xsl:apply-templates />
   </xsl:template>
   <xsl:template match="div[(count(preceding-sibling::*) = 0
                        or count(following-sibling::*) = 0)
