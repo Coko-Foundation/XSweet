@@ -12,14 +12,6 @@
     </xsl:copy>
   </xsl:template>
   <xsl:template match="span">
-    <xsl:apply-templates />
-    <!--xsl:text>&#x20;</xsl:text-->
-  </xsl:template>
-  <xsl:template match="span[count(*) = 0
-                            and (count(../span) &gt; 1 or boolean(..[self::td]))
-                            and @font-style
-                            and not(@class=ancestor::div[1]/@class)
-			    ]">
     <xsl:choose>
       <xsl:when test="@font-style='bold' or @family-style='bold'">
 	<b><xsl:apply-templates /></b>
@@ -37,7 +29,9 @@
 	<sub><xsl:apply-templates /></sub>
       </xsl:when>
       <xsl:otherwise>
-	<xsl:apply-templates />
+	<xsl:copy>
+	  <xsl:apply-templates />
+	</xsl:copy>
       </xsl:otherwise>
     </xsl:choose>
   </xsl:template>

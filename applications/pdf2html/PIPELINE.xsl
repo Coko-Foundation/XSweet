@@ -9,6 +9,7 @@
   <xsl:preserve-space elements="*"/>
 
   <xsl:variable name="transformation-sequence">
+    <xsw:transform>rm-empty-TextBlock.xsl</xsw:transform>
     <xsw:transform>fix-alto-TextBlock.xsl</xsw:transform>
     <xsw:transform>alto2html.xsl</xsw:transform>
     <xsw:transform>group-table-rows.xsl</xsw:transform>
