@@ -6,7 +6,8 @@
 		xmlns:fnc="http://www.xsweet.org/2022/ext"
 		exclude-result-prefixes="#all">
   <xsl:output method="xhtml" indent="no"/>
-  <xsl:param name="scb-annotation-data" select="fn:json-to-xml(fn:unparsed-text('scripts/scb-data/response.json'))"  as="document-node()"/>
+  <!--xsl:param name="scb-annotation-data" select="fn:json-to-xml(fn:unparsed-text('scripts/scb-data/response.json'))"  as="document-node()"/-->
+  <xsl:param name="scb-annotation-data" select="fn:json-to-xml(fn:unparsed-text('/tmp/sciencebeam-data/response.json'))"  as="document-node()"/>
   <xsl:param name="title">
     <xsl:apply-templates  mode="scb" select="$scb-annotation-data//fn:array[@key='annotations']/fn:array/fn:array[fn:string[position() = 2 and matches(.,'^(B|I)-.title')]]/fn:string[position() = 1]" />
   </xsl:param>

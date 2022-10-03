@@ -143,10 +143,13 @@
 	  <xsl:apply-templates />
 	  <!--Handling line-breaks here-->
 	  <xsl:choose>
-	    <xsl:when test="local-name(preceding-sibling::*[1])='TextLine'
-                            and (preceding-sibling::*[1]/@WIDTH)-(@WIDTH) &gt; 100">
-	      <!--br/-->
+	    <xsl:when test="matches(descendant::alto:String[last()]/@CONTENT,'^doi:')">
+	      <br/>
 	    </xsl:when>
+	    <!--xsl:when test="local-name(preceding-sibling::*[1])='TextLine'
+                            and (preceding-sibling::*[1]/@WIDTH)-(@WIDTH) &gt; 100">
+	      <br/>
+	    </xsl:when-->
 	    <xsl:when test="not(matches(alto:String[position()=last()]/@CONTENT,'(-|­)$'))">
 	      <span data-alto-name="line-break" last="{alto:String[position()=last()]/@CONTENT}"><xsl:text>&#x20;</xsl:text></span>
 	    </xsl:when>
@@ -261,7 +264,6 @@
   </xsl:template>
   <xsl:function name="functx:escape-for-regex" as="xs:string">
     <xsl:param name="arg" as="xs:string?"/>
-
     <xsl:sequence
         select=" 
 		replace($arg,
