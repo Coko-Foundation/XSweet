@@ -52,11 +52,11 @@
     <xsl:copy>
       <xsl:choose>
 	<xsl:when test="($columns) = 1">
-	  <xsl:for-each-group select="*" group-starting-with="*[count(alto:TextLine) &gt; 1 
+	  <xsl:for-each-group select="alto:TextBlock" group-starting-with="*[count(alto:TextLine) &gt; 1 
 							        or not(alto:TextLine[1][fnc:most-frequent(alto:String/@STYLEREFS) = fnc:most-frequent(../preceding-sibling::*[1]/alto:TextLine[1]/alto:String/@STYLEREFS)])
-								or (((@WIDTH) &gt; ((preceding-sibling::*[1]/@WIDTH) + 30))
+								or (((@WIDTH) &gt; ((preceding-sibling::*[1]/@WIDTH) + 50))
 							                and not(matches(descendant::alto:String[1]/@CONTENT,'^[a-z]'))
-							                and not(matches(preceding-sibling::*[1]/descendant::alto:String[last()]/@CONTENT,'^(and|or)$')))
+							                and not(matches(preceding-sibling::*[1]/descendant::alto:String[last()]/@CONTENT,'^(and|or|of|to|from|the|is|was|were)$')))
 								or //alto:Styles/alto:TextStyle[@ID=current()/alto:TextLine[1]/alto:String[1]/@STYLEREFS]/@FONTSTYLE='superscript'
 								    ]">
 	    <TextBlock HPOS="{current-group()[1]/@HPOS}" WIDTH="{current-group()[1]/@WIDTH}" pHPOS="{(preceding-sibling::*[1]/@HPOS) + (preceding-sibling::*[1]/@WIDTH)}" cSTYLEREFS="{current-group()[1]/alto:TextLine[1]/alto:String[1]/@STYLEREFS}" pSTYLEREFS="{current-group()[1]/preceding-sibling::*[1]/alto:TextLine[1]/alto:String[1]/@STYLEREFS}" mFreq="{fnc:most-frequent(current-group()[1]/alto:TextLine[1]/alto:String/@STYLEREFS)}">

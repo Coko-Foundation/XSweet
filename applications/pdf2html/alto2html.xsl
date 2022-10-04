@@ -75,6 +75,7 @@
     <!--TODO: Page-breaks yet to be handled-->
     <div data-alto-name="{local-name(.)}" data-alto-maxwidth="{max(descendant::alto:TextLine/@WIDTH)}" page-width="{@page-width}" text-width="{@text-width}" columns="{@columns}">
       <xsl:apply-templates />
+      <br class='page-break'/>
     </div>
   </xsl:template>
   <xsl:template match="alto:TextBlock">
@@ -235,9 +236,10 @@
       </xsl:if>
     </span>
   </xsl:template>
+  <xsl:template match="alto:PrintSpace/alto:Illustration[count(following-sibling::*) = 0]" />
   <xsl:template match="alto:Illustration">
     <div data-alto-name="{local-name(.)}">
-      [Image placeholder]<br />
+      [Image placeholderx]<br />
       <xsl:if test="//alto:String[100]/@STYLEREF">
 	<xsl:attribute name="class">
 	  <xsl:value-of select="//alto:String[100]/@STYLEREF"/>
