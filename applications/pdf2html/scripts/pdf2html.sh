@@ -15,7 +15,7 @@ mkdir /tmp/alto-out/
 #pdfalto version 0.4
 #curl --fail --show-error --form "file=@${pdf};filename=${pdf}" --silent "http://172.17.0.2:8070/api/pdfalto"
 #pdfalto version 0.5
-pdfalto -noImage -fullFontName -readingOrder -noLineNumbers $pdf /tmp/alto-out/$xml
+pdfalto -noImage -fullFontName -noLineNumbers $pdf /tmp/alto-out/$xml
 java -jar $SAXON -xsl:applications/pdf2html/PIPELINE.xsl -s:/tmp/alto-out/$xml > /tmp/alto-out/$html
 brave-browser /tmp/alto-out/$html
 
