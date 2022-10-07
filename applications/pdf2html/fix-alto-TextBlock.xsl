@@ -14,11 +14,6 @@
       <xsl:apply-templates select="node()|*|@*" />
     </xsl:copy>
   </xsl:template>
-  <xsl:template match="/|node()|*|@*" mode="block">
-    <xsl:copy>
-      <xsl:apply-templates select="node()|*|@*" mode="block"/>
-    </xsl:copy>
-  </xsl:template>
   <xsl:template match="alto:Page">
     <xsl:param name="pgW" select="@WIDTH" />
     <xsl:param name="tW" select="max(//alto:TextBlock/@WIDTH)" />
@@ -60,10 +55,12 @@
 							                and not(matches(descendant::alto:String[1]/@CONTENT,'^[a-z]'))
 							                and not(matches(preceding-sibling::*[1]/descendant::alto:String[last()]/@CONTENT,'^(and|or|of|to|from|the|is|was|were)$')))
 								or //alto:Styles/alto:TextStyle[@ID=current()/alto:TextLine[1]/alto:String[1]/@STYLEREFS]/@FONTSTYLE='superscript'))
-								or matches(alto:TextLine[1]/alto:String[1]/@CONTENT,'^[0-9]+$')
-								    ]">
+								or (count(preceding-sibling::*[1]/alto:TextLine/alto:String) &lt; 8
+								   and (@HPOS) &lt; (preceding-sibling::alto:TextBlock[1]/@HPOS)+10
+								   and matches(alto:TextLine[1]/alto:String[1]/@CONTENT,'^[0-9]+[.]'))
+									   ]">
 	    <TextBlock HPOS="{current-group()[1]/@HPOS}" WIDTH="{current-group()[1]/@WIDTH}" pHPOS="{(preceding-sibling::*[1]/@HPOS) + (preceding-sibling::*[1]/@WIDTH)}" cSTYLEREFS="{current-group()[1]/alto:TextLine[1]/alto:String[1]/@STYLEREFS}" pSTYLEREFS="{current-group()[1]/preceding-sibling::*[1]/alto:TextLine[1]/alto:String[1]/@STYLEREFS}" mFreq="{fnc:most-frequent(current-group()[1]/alto:TextLine[1]/alto:String/@STYLEREFS)}" minHPOS="{min(ancestor::alto:Page//alto:TextBlock/@HPOS)}">
-	      <xsl:apply-templates select="current-group()" mode="block"/>
+	      <xsl:apply-templates select="current-group()" />
 	    </TextBlock>
 	  </xsl:for-each-group>
 	</xsl:when>
@@ -74,10 +71,17 @@
     </xsl:copy>
   </xsl:template>
   
-  <xsl:template match="alto:TextBlock" mode="block">
-    <xsl:apply-templates mode="block"/>
+  <xsl:template match="alto:TextBlockx">
+    <xsl:for-each select="alto:TextLine">
+      <xsl:sort select="@HPOS" data-type="number" order="ascending"/>
+      <xsl:copy>
+	<xsl:apply-templates />
+      </xsl:copy>
+    </xsl:for-each>
   </xsl:template>
-  
+  <xsl:template match="alto:TextBlock">
+    <xsl:apply-templates />
+  </xsl:template>  
   <xsl:function name="fnc:most-frequent">
     <xsl:param name="tag"/>
     <xsl:variable name="items">
