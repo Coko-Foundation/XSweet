@@ -48,11 +48,18 @@
     </div>
   </xsl:template>
   <!--Begining of the instructions that handles page-break--> 
-  <xsl:template match="*[matches(.,'^[a-z]') and preceding-sibling::*[1][local-name(.)='br' and @class='page-break']]" />
-  <xsl:template match="br[@class='page-break' and matches(following-sibling::*[1],'^[a-z]')]" />
-  <xsl:template match="*[following-sibling::*[1][local-name(.)='br' and @class='page-break'] and following-sibling::*[2][matches(.,'^[a-z]')]]" >
-    <xsl:apply-templates />
-    <xsl:apply-templates select="following-sibling::*[2]"/>
+  <xsl:template match="div[following-sibling::*[1][local-name(.)='br' and @class='page-break']
+		         and following-sibling::*[2][matches(.,'^[a-z]')]
+			 ]" >
+    <div>
+      <xsl:apply-templates />
+      <xsl:apply-templates select="following-sibling::*[2]/*"/>
+    </div>
   </xsl:template>
+  <xsl:template match="br[@class='page-break' and matches(following-sibling::*[1],'^[a-z]')]" />
+  <xsl:template match="div[matches(.,'^[a-z]')
+		       and preceding-sibling::*[1][local-name(.)='br' and @class='page-break']
+		       and preceding-sibling::*[2]
+		       ]" />
   <!--End of the instructions that handles page-break--> 
 </xsl:stylesheet>
