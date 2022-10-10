@@ -20,7 +20,7 @@
 		       and count(alto:TextLine/alto:String) = 1 
 		       and matches(alto:TextLine/alto:String/@CONTENT,'^[0-9]+$')]" />
   
-  <xsl:template match="alto:TextBlock[count(//alto:TextBlock[string-join(current()/alto:TextLine/alto:String/@CONTENT)=string-join(alto:TextLine/alto:String/@CONTENT)])=count(//alto:Page)]" />
+  <xsl:template match="alto:TextBlockx[count(//alto:TextBlock[string-join(current()/alto:TextLine/alto:String/@CONTENT)=string-join(alto:TextLine/alto:String/@CONTENT)])=count(//alto:Page)]" />
   <xsl:template match="alto:TextBlock">
     <xsl:apply-templates/>
   </xsl:template>

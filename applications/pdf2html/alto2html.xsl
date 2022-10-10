@@ -46,6 +46,9 @@
       [data-alto-name=Page] {
           <xsl:value-of select="$pagestyle" />
       }
+      div::after {
+         content: "\00B6"
+      }
       <xsl:apply-templates />
     </style>
   </xsl:template>
