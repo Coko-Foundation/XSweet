@@ -50,13 +50,15 @@
 	<xsl:when test="($columns) = 1">
 	  <xsl:for-each-group select="alto:TextLine" group-starting-with="*[((preceding-sibling::*[1]/@data-alto-above-space) &gt; 0
 									       and (@data-alto-above-space) &gt; (preceding-sibling::*[1]/@data-alto-above-space)+3)
-									     or ((@data-alto-above-space) &gt; fnc:avg(../alto:TextLine/@data-alto-above-space[(.) &gt; 0])+3)
-									     or ((count(preceding-sibling::*[1]/alto:String) &lt; 6)
-									         and (count(preceding-sibling::*[2]/alto:String) &gt; 7))
+									     or ((@data-alto-above-space) &gt; fnc:avg(../alto:TextLine/@data-alto-above-space[(.) &gt; 0])+0.1)
 									     or (//alto:TextStyle[@ID=fnc:most-frequent(preceding-sibling::*[1]/alto:String/@STYLEREFS)]/@FONTSTYLE='bold')
 									     or (//alto:TextStyle[@ID=fnc:most-frequent(alto:String/@STYLEREFS)]/@FONTSTYLE='bold')
+									     or (((@HPOS) &lt; (preceding-sibling::*[1]/@HPOS)
+									           or (@HPOS) &lt; (following-sibling::*[1]/@HPOS))
+									          and (@HPOS) &lt; min(following-sibling::*[position() &lt; 4]/@HPOS)+1)
+										  and (@WIDTH) &gt; (preceding-sibling::*[1]/@WIDTH)-1
 									     ]">
-	    <TextBlock HPOS="{current-group()[1]/@HPOS}" WIDTH="{current-group()[1]/@WIDTH}" pHPOS="{(preceding-sibling::*[1]/@HPOS) + (preceding-sibling::*[1]/@WIDTH)}" cSTYLEREFS="{current-group()[1]/alto:TextLine[1]/alto:String[1]/@STYLEREFS}" pSTYLEREFS="{current-group()[1]/preceding-sibling::*[1]/alto:TextLine[1]/alto:String[1]/@STYLEREFS}" mFreq="{fnc:most-frequent(current-group()[1]/preceding-sibling::*[1]/alto:String/@STYLEREFS)}" minHPOS="{min(ancestor::alto:Page//alto:TextBlock/@HPOS)}" mAboveSpace="{min(../alto:TextLine/@data-alto-above-space[(.) &gt; 0])}" mAvg="{fnc:avg(current-group()[1]/../descendant::alto:TextLine/@data-alto-above-space)}">
+	    <TextBlock HPOS="{current-group()[1]/@HPOS}" WIDTH="{current-group()[1]/@WIDTH}" pHPOS="{(preceding-sibling::*[1]/@HPOS) + (preceding-sibling::*[1]/@WIDTH)}" cSTYLEREFS="{current-group()[1]/alto:TextLine[1]/alto:String[1]/@STYLEREFS}" pSTYLEREFS="{current-group()[1]/preceding-sibling::*[1]/alto:TextLine[1]/alto:String[1]/@STYLEREFS}" mFreq="{fnc:most-frequent(current-group()[1]/preceding-sibling::*[1]/alto:String/@STYLEREFS)}" minHPOS="{min(ancestor::alto:Page//alto:TextBlock/@HPOS)}" mAboveSpace="{min(../alto:TextLine/@data-alto-above-space[(.) &gt; 0])}" mAvg="{fnc:avg(current-group()[1]/../descendant::alto:TextLine/@data-alto-above-space)}" mHPOS="{min(current-group()[1]/following-sibling::*[position() &lt; 4]/@HPOS)}">
 	      <xsl:apply-templates select="current-group()"/>
 	    </TextBlock>
 	  </xsl:for-each-group>
