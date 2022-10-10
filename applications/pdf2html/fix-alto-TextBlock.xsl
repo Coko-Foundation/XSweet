@@ -16,10 +16,10 @@
   </xsl:template>
   <xsl:template match="alto:Page">
     <xsl:param name="pgW" select="@WIDTH" />
-    <xsl:param name="tW" select="max(//alto:TextBlock/@WIDTH)" />
+    <xsl:param name="tW" select="max(descendant::alto:TextLine/@WIDTH)" />
     <xsl:param name="htW" select="(($tW)*0.5)" />
-    <xsl:param name="cTB" select="count(descendant::alto:TextBlock)" />
-    <xsl:param name="chTB" select="count(descendant::alto:TextBlock[((@WIDTH) &lt; ($htW)) and ((@WIDTH) &gt; (($htW)*0.3))])" />
+    <xsl:param name="cTB" select="count(descendant::alto:TextLine)" />
+    <xsl:param name="chTB" select="count(descendant::alto:TextLine[((@WIDTH) &lt; ($htW)) and ((@WIDTH) &gt; (($htW)*0.3))])" />
     <xsl:param name="cols">
       <xsl:choose>
 	<xsl:when test="($chTB*2) &gt; ($cTB)">
@@ -45,20 +45,22 @@
   <xsl:template match="alto:PrintSpace">
     <xsl:param name="columns" />
     <xsl:copy>
-      <xsl:attribute name="mAvg" select="fnc:avg(alto:TextLine/@data-alto-above-space[(.) &gt; 0])" />
+      <!--xsl:attribute name="mAvg" select="fnc:avg(alto:TextLine/@data-alto-above-space[(.) &gt; 0])" /-->
       <xsl:choose>
 	<xsl:when test="($columns) = 1">
 	  <xsl:for-each-group select="alto:TextLine" group-starting-with="*[((preceding-sibling::*[1]/@data-alto-above-space) &gt; 0
 									       and (@data-alto-above-space) &gt; (preceding-sibling::*[1]/@data-alto-above-space)+3)
 									     or ((@data-alto-above-space) &gt; fnc:avg(../alto:TextLine/@data-alto-above-space[(.) &gt; 0])+0.1)
-									     or (//alto:TextStyle[@ID=fnc:most-frequent(preceding-sibling::*[1]/alto:String/@STYLEREFS)]/@FONTSTYLE='bold')
-									     or (//alto:TextStyle[@ID=fnc:most-frequent(alto:String/@STYLEREFS)]/@FONTSTYLE='bold')
+									     or (//alto:TextStyle[@ID=fnc:most-frequent(current()/preceding-sibling::*[1]/alto:String/@STYLEREFS)]/@FONTSTYLE='boldx')
+									     or (//alto:TextStyle[@ID=fnc:most-frequent(current()/alto:String/@STYLEREFS)]/@FONTSTYLE='boldx')
+									     or (//alto:TextStyle[@ID=current()/alto:String[1]/@STYLEREFS]/@FONTSTYLE='superscript')
 									     or (((@HPOS) &lt; (preceding-sibling::*[1]/@HPOS)
 									           or (@HPOS) &lt; (following-sibling::*[1]/@HPOS))
 									          and (@HPOS) &lt; min(following-sibling::*[position() &lt; 4]/@HPOS)+1)
 										  and (@WIDTH) &gt; (preceding-sibling::*[1]/@WIDTH)-1
+
 									     ]">
-	    <TextBlock HPOS="{current-group()[1]/@HPOS}" WIDTH="{current-group()[1]/@WIDTH}" pHPOS="{(preceding-sibling::*[1]/@HPOS) + (preceding-sibling::*[1]/@WIDTH)}" cSTYLEREFS="{current-group()[1]/alto:TextLine[1]/alto:String[1]/@STYLEREFS}" pSTYLEREFS="{current-group()[1]/preceding-sibling::*[1]/alto:TextLine[1]/alto:String[1]/@STYLEREFS}" mFreq="{fnc:most-frequent(current-group()[1]/preceding-sibling::*[1]/alto:String/@STYLEREFS)}" minHPOS="{min(ancestor::alto:Page//alto:TextBlock/@HPOS)}" mAboveSpace="{min(../alto:TextLine/@data-alto-above-space[(.) &gt; 0])}" mAvg="{fnc:avg(current-group()[1]/../descendant::alto:TextLine/@data-alto-above-space)}" mHPOS="{min(current-group()[1]/following-sibling::*[position() &lt; 4]/@HPOS)}">
+	    <TextBlock HPOS="{current-group()[1]/@HPOS}" WIDTH="{current-group()[1]/@WIDTH}">
 	      <xsl:apply-templates select="current-group()"/>
 	    </TextBlock>
 	  </xsl:for-each-group>
@@ -80,6 +82,9 @@
   <xsl:function name="fnc:avg">
     <xsl:param name="el"/>
     <xsl:choose>
+      <xsl:when test="not($el)">
+	<xsl:text>0</xsl:text>
+      </xsl:when>
       <xsl:when test="count($el) &gt; 0">
 	<xsl:value-of select="sum($el) div count($el)"/>
       </xsl:when>
@@ -91,17 +96,24 @@
   
   <xsl:function name="fnc:most-frequent">
     <xsl:param name="tag"/>
-    <xsl:variable name="items">
-      <items>
-	<xsl:for-each select="distinct-values($tag)">
-	  <xsl:variable name="this" select="."/>
-	  <item count="{count($tag[.=$this])}">
-	    <xsl:value-of select="."/>
-	  </item>
-	</xsl:for-each>
-      </items>
-    </xsl:variable>
-    <xsl:variable name="max" select="max($items//alto:item/@count)"/>
-    <xsl:value-of select="$items//alto:item[@count=$max]" />
+    <xsl:choose>
+      <xsl:when test="$tag">
+	<xsl:variable name="items">
+	  <items>
+	    <xsl:for-each select="distinct-values($tag)">
+	      <xsl:variable name="this" select="."/>
+	      <item count="{count($tag[.=$this])}">
+		<xsl:value-of select="."/>
+	      </item>
+	    </xsl:for-each>
+	  </items>
+	</xsl:variable>
+	<xsl:variable name="max" select="max($items//alto:item/@count)"/>
+	<xsl:value-of select="$items//alto:item[@count=$max]" />
+      </xsl:when>
+      <xsl:otherwise>
+	<xsl:text>???</xsl:text>
+      </xsl:otherwise>
+    </xsl:choose>
   </xsl:function>
 </xsl:stylesheet>

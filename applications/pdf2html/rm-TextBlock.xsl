@@ -19,11 +19,8 @@
       <xsl:copy-of select="@*" />
       <xsl:attribute name="data-alto-above-space">
 	<xsl:choose>
-	  <xsl:when test="preceding-sibling::*[1]">
+	  <xsl:when test="preceding-sibling::alto:TextLine[1]">
 	    <xsl:value-of select="(@VPOS) - ((preceding-sibling::*[1]/@VPOS)+(preceding-sibling::*[1]/@HEIGHT))" />
-	  </xsl:when>
-	  <xsl:when test="../preceding-sibling::*[1]">
-	    <xsl:value-of select="(@VPOS) - ((../preceding-sibling::*[1]/@VPOS)+(../preceding-sibling::*[1]/@HEIGHT))" />	  
 	  </xsl:when>
 	  <xsl:otherwise>
 	    <xsl:text>0</xsl:text>
@@ -33,5 +30,7 @@
       <xsl:apply-templates />
     </xsl:copy>
   </xsl:template>
+
+  <xsl:template match="alto:header-footer" />
 
 </xsl:stylesheet>

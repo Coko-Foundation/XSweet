@@ -20,9 +20,16 @@
 		       and count(alto:TextLine/alto:String) = 1 
 		       and matches(alto:TextLine/alto:String/@CONTENT,'^[0-9]+$')]" />
   
-  <xsl:template match="alto:TextBlockx[count(//alto:TextBlock[string-join(current()/alto:TextLine/alto:String/@CONTENT)=string-join(alto:TextLine/alto:String/@CONTENT)])=count(//alto:Page)]" />
   <xsl:template match="alto:TextBlock">
-    <xsl:apply-templates/>
+    <xsl:param name="cText" select="string-join(alto:TextLine/alto:String/@CONTENT,' ')"/>
+    <xsl:choose>
+      <xsl:when test="count(//alto:Page[count(alto:PrintSpace/alto:TextBlock[$cText=string-join(alto:TextLine/alto:String/@CONTENT,' ')]) &gt; 0]) &gt; 3">
+	<header-footer><xsl:value-of select="$cText"/></header-footer>
+      </xsl:when>
+      <xsl:otherwise>
+	<xsl:apply-templates/>
+      </xsl:otherwise>
+    </xsl:choose>
   </xsl:template>
   <xsl:template match="alto:TextLine[position() = 1
 		       and count(alto:String) = 1
@@ -36,5 +43,5 @@
       <xsl:apply-templates />
     </xsl:copy>
   </xsl:template>
-
+  
 </xsl:stylesheet>
