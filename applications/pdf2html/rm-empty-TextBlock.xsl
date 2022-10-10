@@ -21,8 +21,20 @@
 		       and matches(alto:TextLine/alto:String/@CONTENT,'^[0-9]+$')]" />
   
   <xsl:template match="alto:TextBlock[count(//alto:TextBlock[string-join(current()/alto:TextLine/alto:String/@CONTENT)=string-join(alto:TextLine/alto:String/@CONTENT)])=count(//alto:Page)]" />
+  <xsl:template match="alto:TextBlock">
+    <xsl:apply-templates/>
+  </xsl:template>
   <xsl:template match="alto:TextLine[position() = 1
 		       and count(alto:String) = 1
 		       and matches(alto:String[1]/@CONTENT, '^[0-9]+$')
-		       ]"/>
+		       ]">
+    <xsl:copy>
+      <xsl:copy-of select="@*" />
+      <xsl:attribute name="data-rm-class">
+	<xsl:text>line-number</xsl:text>
+      </xsl:attribute>
+      <xsl:apply-templates />
+    </xsl:copy>
+  </xsl:template>
+
 </xsl:stylesheet>

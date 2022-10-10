@@ -99,7 +99,7 @@
                                        and max(//alto:TextLine/@WIDTH) &gt; sum(alto:TextLine/@WIDTH)-10
 				       ]" priority="10">
     <xsl:param name="pHPOS" select="(preceding-sibling::*[1]/@HPOS) + (preceding-sibling::*[1]/@WIDTH)"/>
-    <table><tr class="{descendant::alto:String[position()=last() and not(matches(@CONTENT,'^([0-9]+[.])?[0-9]+$'))]/@STYLEREFS}">
+    <tr class="{descendant::alto:String[position()=last() and not(matches(@CONTENT,'^([0-9]+[.])?[0-9]+$'))]/@STYLEREFS}">
       <xsl:if test="preceding-sibling::*[1]/@HPOS">
 	<xsl:attribute name="pHPOS" select="$pHPOS" />
       </xsl:if>
@@ -112,7 +112,7 @@
       <xsl:apply-templates>
 	<xsl:with-param name="alto-info" select="'table'" />
       </xsl:apply-templates>
-    </tr></table>
+    </tr>
   </xsl:template>
   <!--preprocessing for math structures-->
   <xsl:template match="alto:TextBlock[ count(alto:TextLine) = 1
@@ -160,6 +160,7 @@
 	  </xsl:apply-templates>
 	</td>
       </xsl:when>
+      <xsl:when test="@data-rm-class='line-number'"/>
       <xsl:otherwise>
 	<span data-alto-name="{local-name(.)}">
 	  <xsl:apply-templates />
