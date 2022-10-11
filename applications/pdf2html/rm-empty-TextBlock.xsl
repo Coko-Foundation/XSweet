@@ -14,7 +14,7 @@
     </xsl:copy>
   </xsl:template>
   
-  <xsl:template match="alto:TextBlock[not(alto:TextLine)]" />
+  <xsl:template match="alto:TextBlock[not(*)]" />
   
   <xsl:template match="alto:TextBlock[count(alto:TextLine) = 1
 		       and count(alto:TextLine/alto:String) = 1 
@@ -25,6 +25,12 @@
     <xsl:choose>
       <xsl:when test="count(//alto:Page[count(alto:PrintSpace/alto:TextBlock[$cText=string-join(alto:TextLine/alto:String/@CONTENT,' ')]) &gt; 0]) &gt; 3">
 	<header-footer><xsl:value-of select="$cText"/></header-footer>
+      </xsl:when>
+      <xsl:when test="count(alto:TextLine) &gt; 1 and count(alto:TextLine) &lt; 6">
+	<xsl:copy>
+	  <xsl:copy-of select="@*"/>
+	  <xsl:apply-templates/>
+	</xsl:copy>
       </xsl:when>
       <xsl:otherwise>
 	<xsl:apply-templates/>

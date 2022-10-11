@@ -45,23 +45,34 @@
   <xsl:template match="alto:PrintSpace">
     <xsl:param name="columns" />
     <xsl:copy>
-      <!--xsl:attribute name="mAvg" select="fnc:avg(alto:TextLine/@data-alto-above-space[(.) &gt; 0])" /-->
+      <xsl:attribute name="mAvg" select="fnc:avg(alto:TextLine/@data-alto-above-space[(.) &gt; 0])" />
       <xsl:choose>
 	<xsl:when test="($columns) = 1">
-	  <xsl:for-each-group select="alto:TextLine" group-starting-with="*[((preceding-sibling::*[1]/@data-alto-above-space) &gt; 0
-									       and (@data-alto-above-space) &gt; (preceding-sibling::*[1]/@data-alto-above-space)+3)
-									     or ((@data-alto-above-space) &gt; fnc:avg(../alto:TextLine/@data-alto-above-space[(.) &gt; 0])+0.1)
-									     or (//alto:TextStyle[@ID=fnc:most-frequent(current()/preceding-sibling::*[1]/alto:String/@STYLEREFS)]/@FONTSTYLE='boldx')
-									     or (//alto:TextStyle[@ID=fnc:most-frequent(current()/alto:String/@STYLEREFS)]/@FONTSTYLE='boldx')
-									     or (//alto:TextStyle[@ID=current()/alto:String[1]/@STYLEREFS]/@FONTSTYLE='superscript')
-									     or (((@HPOS) &lt; (preceding-sibling::*[1]/@HPOS)
-									           or (@HPOS) &lt; (following-sibling::*[1]/@HPOS))
-									          and (@HPOS) &lt; min(following-sibling::*[position() &lt; 4]/@HPOS)+1)
-										  and (@WIDTH) &gt; (preceding-sibling::*[1]/@WIDTH)-1
+	  <xsl:for-each-group select="*" group-starting-with="*[self::alto:TextBlock
+							      or
+							      ((preceding-sibling::*[1]/@data-alto-above-space) &gt; 0)
+							      and ((@data-alto-above-space) &gt; (preceding-sibling::*[1]/@data-alto-above-space)+3)
+	  						      or ((@data-alto-above-space) &gt; fnc:avg(../alto:TextLine/@data-alto-above-space[(.) &gt; 0])+0.1)
+							      or ((@HPOS) &lt; (preceding-sibling::*[1]/@HPOS)-5
+							      and (@HPOS) &lt; (following-sibling::*[1]/@HPOS)-5)
+							      or ((@HPOS) &gt; (preceding-sibling::*[1]/@HPOS)+5
+							      and (@HPOS) &gt; (following-sibling::*[1]/@HPOS)+5
+							      and (@HPOS) &gt; (following-sibling::*[2]/@HPOS)+5
+							      and (@WIDTH) &gt; (preceding-sibling::*[1]/@WIDTH)-1)
+							      ]">
+	    <!-- or (((@HPOS) &lt; (preceding-sibling::*[1]/@HPOS)-1
+		     or (@HPOS) &lt; (following-sibling::*[1]/@HPOS)-1)
+		     and (@HPOS) &lt; min(following-sibling::*[position() &lt; 4]/@HPOS))-->
 
-									     ]">
 	    <TextBlock HPOS="{current-group()[1]/@HPOS}" WIDTH="{current-group()[1]/@WIDTH}">
-	      <xsl:apply-templates select="current-group()"/>
+	      <xsl:choose>
+		<xsl:when test="local-name(current-group()[1])='TextBlock'">
+		  <xsl:apply-templates select="current-group()[1]/*"/>
+		</xsl:when>
+		<xsl:otherwise>
+		  <xsl:apply-templates select="current-group()"/>
+		</xsl:otherwise>
+	      </xsl:choose>
 	    </TextBlock>
 	  </xsl:for-each-group>
 	</xsl:when>
