@@ -52,6 +52,11 @@
 							      or
 							      ((preceding-sibling::alto:TextLine[1]/@data-alto-above-space) &gt; 0
 							        and (@data-alto-above-space) &gt; (preceding-sibling::alto:TextLine[1]/@data-alto-above-space)+3)
+							      or ((matches(alto:String[1]/@CONTENT,'^(\[)?[0-9]')
+							           and not((@HPOS) &gt; (preceding-sibling::alto:TextLine[1]/@HPOS)))
+							         and (matches(preceding-sibling::alto:TextLine[1]/alto:String[1]/@CONTENT,'^(\[)?[0-9]') or (@HPOS) &lt; (preceding-sibling::alto:TextLine[1]/@HPOS))
+								 and (matches(following-sibling::alto:TextLine[1]/alto:String[1]/@CONTENT,'^(\[)?[0-9]') or (@HPOS) &lt; (following-sibling::alto:TextLine[1]/@HPOS)))
+							      or //alto:TextStyle[@ID=alto:String[1]/@STYLEREFS]/@FONTSTYLE='superscript'
 							      or not(fnc:most-frequent(alto:String/@STYLEREFS) = fnc:most-frequent(preceding-sibling::alto:TextLine[1]/alto:String/@STYLEREFS))
 	  						      or ((@data-alto-above-space) &gt; fnc:avg(../alto:TextLine/@data-alto-above-space[(.) &gt; 0])+0.1)
 							      or ((@HPOS) &lt; (preceding-sibling::alto:TextLine[1]/@HPOS)-5
