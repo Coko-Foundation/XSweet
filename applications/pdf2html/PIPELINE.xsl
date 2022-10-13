@@ -9,6 +9,7 @@
   <xsl:preserve-space elements="*"/>
 
   <xsl:variable name="transformation-sequence">
+    <xsw:transform>vpos-TextBlock.xsl</xsw:transform>
     <xsw:transform>rm-empty-TextBlock.xsl</xsw:transform>
     <xsw:transform>rm-TextBlock.xsl</xsw:transform>
     <xsw:transform>fix-alto-TextBlock.xsl</xsw:transform>
