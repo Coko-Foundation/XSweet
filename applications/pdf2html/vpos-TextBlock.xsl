@@ -16,12 +16,15 @@
   
   
   <xsl:template match="alto:PrintSpace">
-    <xsl:for-each-group select="alto:TextBlock" group-starting-with="*[not(number(@VPOS) = number(preceding-sibling::alto:TextBlock[1]/@VPOS))]">
-      <xsl:copy>
-	<xsl:copy-of select="@*"/> 
-	<xsl:apply-templates select="current-group()/*"/>
-      </xsl:copy>
-    </xsl:for-each-group>
+    <xsl:copy>
+      <xsl:copy-of select="@*"/>
+      <xsl:for-each-group select="alto:TextBlock" group-starting-with="*[number(@VPOS) &gt; number(preceding-sibling::alto:TextBlock[1]/@VPOS)]">
+	<xsl:copy>
+	  <xsl:copy-of select="@*"/> 
+	  <xsl:apply-templates select="current-group()/*"/>
+	</xsl:copy>
+      </xsl:for-each-group>
+    </xsl:copy>
   </xsl:template>
   
 </xsl:stylesheet>

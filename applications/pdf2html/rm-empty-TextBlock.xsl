@@ -35,8 +35,9 @@
 	  </TextBlock>
 	</xsl:for-each-group>
       </xsl:when>
-      <!--need to look at if HPOS of TextLine(s) is fnc:montonic or not--> 
-      <xsl:when test="count(alto:TextLine) &lt; 6">
+      <!--need to look at if HPOS of TextLine(s) is fnc:monotone or not--> 
+      <xsl:when test="count(alto:TextLine) = 1
+		      or count(alto:TextLine[not(number(@HPOS) = number(following-sibling::alto:TextLine[1]/@HPOS))]) = 0">
 	<xsl:copy>
 	  <xsl:copy-of select="@*"/>
 	  <xsl:apply-templates/>
@@ -60,17 +61,5 @@
     </xsl:copy>
   </xsl:template>
 
-  <xsl:function name="fnc:monotone">
-    <xsl:param name="tag"/>
-    <xsl:variable name="flag">
-      <xsl:for-each select="$tag">
-	<xsl:variable name="p" select="position()" />
-	<xsl:if test="not(number(.) =$tag[$p+1])">
-	  <xsl:text>true</xsl:text>
-	</xsl:if>
-      </xsl:for-each>
-    </xsl:variable>
-    <xsl:value-of select="matches($flag,'')" />
-  </xsl:function>
 
 </xsl:stylesheet>
