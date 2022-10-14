@@ -46,29 +46,35 @@
     <xsl:param name="columns" />
     <xsl:copy>
       <!--xsl:attribute name="mAvg" select="fnc:avg(alto:TextLine/@data-alto-above-space[(.) &gt; 0])" /-->
+      <xsl:message><xsl:value-of select="$columns"/></xsl:message>
       <xsl:choose>
 	<xsl:when test="($columns) = 1">
 	  <xsl:for-each-group select="*" group-starting-with="*[self::alto:TextBlock
 							      or
-							      ((preceding-sibling::alto:TextLine[1]/@data-alto-above-space) &gt; 0
-							        and (@data-alto-above-space) &gt; (preceding-sibling::alto:TextLine[1]/@data-alto-above-space)+3)
+							      (number(preceding-sibling::alto:TextLine[1]/@data-alto-above-space) &gt; 0
+							        and number(@data-alto-above-space) &gt; number(preceding-sibling::alto:TextLine[1]/@data-alto-above-space)+3)
 							      or ((matches(alto:String[1]/@CONTENT,'^(\[)?[0-9]')
-							           and not((@HPOS) &gt; (preceding-sibling::alto:TextLine[1]/@HPOS)))
+							           and not(number(@HPOS) &gt; number(preceding-sibling::alto:TextLine[1]/@HPOS)))
 							         and (matches(preceding-sibling::alto:TextLine[1]/alto:String[1]/@CONTENT,'^(\[)?[0-9]') or (@HPOS) &lt; (preceding-sibling::alto:TextLine[1]/@HPOS))
 								 and (matches(following-sibling::alto:TextLine[1]/alto:String[1]/@CONTENT,'^(\[)?[0-9]') or (@HPOS) &lt; (following-sibling::alto:TextLine[1]/@HPOS)))
 							      or //alto:TextStyle[@ID=alto:String[1]/@STYLEREFS]/@FONTSTYLE='superscript'
 							      or not(fnc:most-frequent(alto:String/@STYLEREFS) = fnc:most-frequent(preceding-sibling::alto:TextLine[1]/alto:String/@STYLEREFS))
-	  						      or ((@data-alto-above-space) &gt; fnc:avg(../alto:TextLine/@data-alto-above-space[(.) &gt; 0])+0.1)
-							      or ((@HPOS) &lt; (preceding-sibling::alto:TextLine[1]/@HPOS)-5
-							          and (@HPOS) &lt; (following-sibling::alto:TextLine[1]/@HPOS)-5)
-							      or ((@HPOS) &gt; (preceding-sibling::alto:TextLine[1]/@HPOS)+5
-							          and (@HPOS) &gt; (following-sibling::alto:TextLine[1]/@HPOS)+5
-							          and (@HPOS) &gt; (following-sibling::alto:TextLine[2]/@HPOS)+5)
+	  						      or (number(@data-alto-above-space) &gt; fnc:avg(../alto:TextLine/@data-alto-above-space[(.) &gt; 0])+0.1)
+							      or (number(@HPOS) &lt; number(preceding-sibling::alto:TextLine[1]/@HPOS)-5
+							          and number(@HPOS) &lt; number(following-sibling::alto:TextLine[1]/@HPOS)-5)
+							      or (number(@HPOS) &gt; number(preceding-sibling::alto:TextLine[1]/@HPOS)+5
+							          and number(@HPOS) &gt; number(following-sibling::alto:TextLine[1]/@HPOS)+5
+							          and number(@HPOS) &gt; number(following-sibling::alto:TextLine[2]/@HPOS)+5)
 							      ]">
 	    <!-- and (@WIDTH) &gt; (preceding-sibling::alto:TextLine[1]/@WIDTH)-1
 		 or (((@HPOS) &lt; (preceding-sibling::*[1]/@HPOS)-1
 		     or (@HPOS) &lt; (following-sibling::*[1]/@HPOS)-1)
 		     and (@HPOS) &lt; min(following-sibling::*[position() &lt; 4]/@HPOS))-->
+		    <xsl:if test="(number(@HPOS) &gt; number(preceding-sibling::alto:TextLine[1]/@HPOS)+5
+	    and number(@HPOS) &gt; number(following-sibling::alto:TextLine[1]/@HPOS)+5
+	    and number(@HPOS) &gt; number(following-sibling::alto:TextLine[2]/@HPOS)+5)">
+		      <xsl:message><xsl:value-of select="descendant::alto:String[1]/@CONTENT"/></xsl:message>
+		    </xsl:if>
 	    <TextBlock HPOS="{current-group()[1]/@HPOS}" WIDTH="{current-group()[1]/@WIDTH}">
 	      <xsl:choose>
 		<xsl:when test="local-name(current-group()[1])='TextBlock'">

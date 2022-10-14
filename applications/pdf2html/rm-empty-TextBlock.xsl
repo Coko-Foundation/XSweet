@@ -22,22 +22,20 @@
 		       and matches(alto:TextLine/alto:String/@CONTENT,'^[0-9]+$')]" />
   
   <xsl:template match="alto:TextBlock">
-    <xsl:param name="cText" select="string-join(alto:TextLine/alto:String/@CONTENT,' ')"/>
+    <xsl:param name="cText1" select="string-join(alto:TextLine[1]/alto:String/@CONTENT,' ')"/>
+    <xsl:param name="cText2" select="string-join(alto:TextLine[2]/alto:String/@CONTENT,' ')"/>
     <xsl:choose>
-      <xsl:when test="count(//alto:Page[count(alto:PrintSpace/alto:TextBlock[$cText=string-join(alto:TextLine/alto:String/@CONTENT,' ')]) &gt; 0]) &gt; 3">
-	<header-footer><xsl:value-of select="$cText"/></header-footer>
+      <xsl:when test="count(//alto:Page[count(alto:PrintSpace/alto:TextBlock[$cText1=string-join(alto:TextLine[1]/alto:String/@CONTENT,' ')]) &gt; 0]) &gt; 3">
+	<header-footer><xsl:value-of select="$cText1"/></header-footer>
       </xsl:when>
-      <xsl:when test="number(alto:TextLine[1]/@HPOS) &lt; number(alto:TextLine[2]/@HPOS)
-		      and number(alto:TextLine[2]/@HPOS) &lt; number(alto:TextLine[3]/@HPOS)">
-	<xsl:for-each-group select="*" group-starting-with="*[number(@HPOS) &lt; number(preceding-sibling::alto:TextLine[1]/@HPOS)]">
-	  <TextBlock HPOS="{current()/@HPOS}" WIDTH="{current()/@WIDTH}">
-	    <xsl:apply-templates select="current-group()"/>
-	  </TextBlock>
-	</xsl:for-each-group>
+      <xsl:when test="alto:TextLine[2] and
+		      count(//alto:Page[count(alto:PrintSpace/alto:TextBlock[$cText2=string-join(alto:TextLine[2]/alto:String/@CONTENT,' ')]) &gt; 0]) &gt; 3">
+	<header-footer><xsl:value-of select="$cText2"/></header-footer>
       </xsl:when>
-      <!--need to look at if HPOS of TextLine(s) is fnc:monotone or not--> 
-      <xsl:when test="count(alto:TextLine) = 1
-		      or count(alto:TextLine[not(number(@HPOS) = number(following-sibling::alto:TextLine[1]/@HPOS))]) = 0">
+      <xsl:when test="(number(alto:TextLine[1]/@HPOS) &lt;= number(alto:TextLine[2]/@HPOS)
+		      and number(alto:TextLine[2]/@HPOS) &lt; number(alto:TextLine[3]/@HPOS))
+		      or count(alto:TextLine) &lt; 4
+		      or position() = 1">
 	<xsl:copy>
 	  <xsl:copy-of select="@*"/>
 	  <xsl:apply-templates/>
