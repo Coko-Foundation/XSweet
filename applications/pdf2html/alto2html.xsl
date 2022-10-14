@@ -85,11 +85,18 @@
   <xsl:template match="alto:TextBlock">
     <xsl:param name="pHPOS" select="(preceding-sibling::*[1]/@HPOS) + (preceding-sibling::*[1]/@WIDTH)"/>
     <xsl:choose>
-      <xsl:when test="(count(alto:TextLine) &gt; 2
-		        and (number(alto:TextLine[1]/@HPOS) &lt; number(alto:TextLine[2]/@HPOS))
-		        and (number(alto:TextLine[2]/@HPOS) &lt; number(alto:TextLine[3]/@HPOS)))
+      <xsl:when test="(count(alto:TextLine) &gt; 2	
+	                and (number(alto:TextLine[1]/alto:String[last()]/@HPOS) &lt; number(alto:TextLine[2]/@HPOS))
+		        and (number(alto:TextLine[2]/alto:String[last()]/@HPOS) &lt; number(alto:TextLine[3]/@HPOS)))
 		      or (count(alto:TextLine) = 2
-		          and (number(alto:TextLine[1]/@HPOS) &lt; number(alto:TextLine[2]/@HPOS)))
+		          and (number(alto:TextLine[1]/alto:String[last()]/@HPOS) &lt; number(alto:TextLine[2]/@HPOS)))
+		      or (count(alto:TextLine) &gt; 2
+	                and (number(alto:TextLine[1]/@HPOS) &lt;= number(alto:TextLine[2]/@HPOS))
+		        and (number(alto:TextLine[2]/alto:String[last()]/@HPOS) &lt; number(alto:TextLine[3]/@HPOS)))
+		      or (count(alto:TextLine) &gt; 3
+	                and (number(alto:TextLine[1]/@HPOS) = number(alto:TextLine[2]/@HPOS))
+	                and (number(alto:TextLine[2]/@HPOS) &lt;= number(alto:TextLine[3]/@HPOS))
+		        and (number(alto:TextLine[3]/alto:String[last()]/@HPOS) &lt; number(alto:TextLine[4]/@HPOS)))
 		      ">
 	<tr class="{descendant::alto:String[position()=last() and not(matches(@CONTENT,'^([0-9]+[.])?[0-9]+$'))]/@STYLEREFS}">
 	  <xsl:if test="preceding-sibling::*[1]/@HPOS">
