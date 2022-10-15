@@ -49,7 +49,11 @@
       <xsl:choose>
 	<xsl:when test="($columns) = 1">
 	  <!--bug in 141.pdf, Table 2: "0.325" going into next TextBlock containing "Gensim Word2Vec"--> 
-	  <xsl:for-each-group select="*" group-starting-with="*[self::alto:TextBlock
+	  <xsl:for-each-group select="*" group-starting-with="*[(self::alto:TextBlock
+							        and not(fnc:most-frequent(alto:TextLine/alto:String/@STYLEREFS) = fnc:most-frequent(preceding-sibling::alto:TextBlock[1]/alto:TextLine/alto:String/@STYLEREFS)))
+				      or count(alto:TextLine) = 2
+				      or count(alto:TextLine[number(@data-alto-above-space) &lt; 0]) &gt; 0
+				      or (self::alto:TextLine and preceding-sibling::*[1][self::alto:TextBlock])
 				      or (number(@data-alto-above-space) &gt; 0 and 
 							   (
 							     (number(preceding-sibling::alto:TextLine[1]/@data-alto-above-space) &gt; 0
@@ -74,7 +78,19 @@
 	    <TextBlock HPOS="{current-group()[1]/@HPOS}" WIDTH="{current-group()[1]/@WIDTH}">
 	      <xsl:choose>
 		<xsl:when test="local-name(current-group()[1])='TextBlock'">
-		  <xsl:apply-templates select="current-group()[1]/*"/>
+		  <xsl:for-each select="current-group()">
+		    <xsl:choose>
+		      <xsl:when test="local-name(.)='TextBlock'">
+			<xsl:apply-templates />
+		      </xsl:when>
+		      <xsl:otherwise>
+			<xsl:copy>
+			  <xsl:copy-of select="@*"/>
+			  <xsl:apply-templates/>
+			</xsl:copy>
+		      </xsl:otherwise>
+		    </xsl:choose>
+		  </xsl:for-each>
 		</xsl:when>
 		<xsl:otherwise>
 		  <xsl:apply-templates select="current-group()"/>

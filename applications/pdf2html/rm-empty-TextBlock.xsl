@@ -20,44 +20,5 @@
   <xsl:template match="alto:TextBlock[count(alto:TextLine) = 1
 		       and count(alto:TextLine/alto:String) = 1 
 		       and matches(alto:TextLine/alto:String/@CONTENT,'^[0-9]+$')]" />
-  
-  <xsl:template match="alto:TextBlock">
-    <xsl:param name="cText1" select="string-join(alto:TextLine[1]/alto:String/@CONTENT,' ')"/>
-    <xsl:param name="cText2" select="string-join(alto:TextLine[2]/alto:String/@CONTENT,' ')"/>
-    <xsl:choose>
-      <xsl:when test="count(//alto:Page[count(alto:PrintSpace/alto:TextBlock[$cText1=string-join(alto:TextLine[1]/alto:String/@CONTENT,' ')]) &gt; 0]) &gt; 3">
-	<header-footer><xsl:value-of select="$cText1"/></header-footer>
-      </xsl:when>
-      <xsl:when test="alto:TextLine[2] and
-		      count(//alto:Page[count(alto:PrintSpace/alto:TextBlock[$cText2=string-join(alto:TextLine[2]/alto:String/@CONTENT,' ')]) &gt; 0]) &gt; 3">
-	<header-footer><xsl:value-of select="$cText2"/></header-footer>
-      </xsl:when>
-      <xsl:when test="(number(alto:TextLine[1]/@HPOS) &lt;= number(alto:TextLine[2]/@HPOS)
-		      and number(alto:TextLine[2]/@HPOS) &lt; number(alto:TextLine[3]/@HPOS))
-		      or count(alto:TextLine) &lt; 4
-		      or position() = 1">
-	<xsl:copy>
-	  <xsl:copy-of select="@*"/>
-	  <xsl:apply-templates/>
-	</xsl:copy>
-      </xsl:when>
-      <xsl:otherwise>
-	<xsl:apply-templates/>
-      </xsl:otherwise>
-    </xsl:choose>
-  </xsl:template>
-  <xsl:template match="alto:TextLine[position() = 1
-		       and count(alto:String) = 1
-		       and matches(alto:String[1]/@CONTENT, '^[0-9]+$')
-		       ]">
-    <xsl:copy>
-      <xsl:copy-of select="@*" />
-      <xsl:attribute name="data-rm-class">
-	<xsl:text>line-number</xsl:text>
-      </xsl:attribute>
-      <xsl:apply-templates />
-    </xsl:copy>
-  </xsl:template>
-
 
 </xsl:stylesheet>
