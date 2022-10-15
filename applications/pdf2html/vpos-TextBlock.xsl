@@ -18,7 +18,7 @@
   <xsl:template match="alto:PrintSpace">
     <xsl:copy>
       <xsl:copy-of select="@*"/>
-      <xsl:for-each-group select="alto:TextBlock" group-starting-with="*[number(@VPOS) &gt; number(preceding-sibling::alto:TextBlock[1]/@VPOS)]">
+      <xsl:for-each-group select="alto:TextBlock" group-starting-with="*[number(@VPOS) &gt; number(preceding-sibling::alto:TextBlock[1]/@VPOS)+2]">
 	<xsl:copy>
 	  <xsl:copy-of select="@*"/> 
 	  <xsl:apply-templates select="current-group()/*"/>
