@@ -27,17 +27,24 @@
 		      and count(alto:TextLine/alto:String[matches(@CONTENT,'https://doi.org')]) = 0">
 	<header-footer><xsl:value-of select="$cText1"/></header-footer>
       </xsl:when>
-      <xsl:when test="string-length($cText2) &gt; 20
+      <xsl:when test="string-length($cText2) &gt; 10
 		      and alto:TextLine[2] and
 		      count(//alto:Page[count(alto:PrintSpace/alto:TextBlock[$cText2=string-join(alto:TextLine[2]/alto:String/@CONTENT,' ')]) &gt; 0]) &gt; 3">
 	<header-footer><xsl:value-of select="$cText2"/></header-footer>
+      </xsl:when>
+      <xsl:when test="count(alto:TextLine) &gt; 0
+		      and matches(alto:TextLine[1]/alto:String[1]/@CONTENT,'^[a-z]{2}')">
+ 	<xsl:apply-templates/>
       </xsl:when>
       <xsl:when test="(number(alto:TextLine[1]/@HPOS) &lt;= number(alto:TextLine[2]/@HPOS)
 		         and number(alto:TextLine[2]/@HPOS) &lt; number(alto:TextLine[3]/@HPOS))
 		      or (number(alto:TextLine[1]/@HPOS) &lt;= number(alto:TextLine[2]/@HPOS)
 		            and number(alto:TextLine[2]/@HPOS) &lt;= number(alto:TextLine[3]/@HPOS)
 			    and number(alto:TextLine[3]/@HPOS) &lt; number(alto:TextLine[4]/@HPOS))
-		      or (count(alto:TextLine) &gt; 1 and count(alto:TextLine) &lt; 4)">
+		      or (count(alto:TextLine) &gt; 1 and count(alto:TextLine) &lt; 4)
+		      or (count(alto:TextLine) = 1 and count(alto:TextLine[1]/alto:String) &lt; 6
+		          and count(preceding-sibling::*[1]/alto:TextLine[1]/alto:String) &lt; 6)
+		      ">
 	<xsl:copy>
 	  <xsl:copy-of select="@*"/>
 	  <xsl:apply-templates/>
@@ -45,7 +52,7 @@
       </xsl:when>
       <xsl:otherwise>
 	<xsl:apply-templates/>
-      </xsl:otherwise>
+       </xsl:otherwise>
     </xsl:choose>
   </xsl:template>
   <xsl:template match="alto:TextLine[position() = 1

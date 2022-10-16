@@ -49,9 +49,13 @@
       <xsl:choose>
 	<xsl:when test="($columns) &gt; 0">
 	  <xsl:for-each-group select="*" group-starting-with="*[(local-name(.) = 'TextBlock'
-							      and not(fnc:most-frequent(alto:TextLine/alto:String/@STYLEREFS) = fnc:most-frequent(preceding-sibling::alto:TextBlock[1]/alto:TextLine/alto:String/@STYLEREFS)))
+							           and not(fnc:most-frequent(alto:TextLine/alto:String/@STYLEREFS) = fnc:most-frequent(preceding-sibling::alto:TextBlock[1]/alto:TextLine/alto:String/@STYLEREFS)))
+                                                              or (local-name(.) = 'TextBlock'
+							          and (count(alto:TextLine) = 1 and count(alto:TextLine[1]/alto:String) &lt; 6)
+								  and count(preceding-sibling::*[1]/alto:TextLine[1]/alto:String) &lt; 6)
 							      or (local-name(.) = 'TextLine'
 							           and local-name(preceding-sibling::*[1])='TextBlock')
+						              or not(fnc:most-frequent(alto:String/@STYLEREFS) = fnc:most-frequent(preceding-sibling::alto:TextLine[1]/alto:String/@STYLEREFS))
 							      or count(alto:TextLine) = 2
 							      or count(alto:TextLine[number(@data-alto-above-space) &lt; 0]) &gt; 0
 							      or (number(@data-alto-above-space) &gt; 0 and 
@@ -64,6 +68,8 @@
 							      and (matches(following-sibling::alto:TextLine[1]/alto:String[1]/@CONTENT,'^(\[)?[0-9]') or (@HPOS) &lt; (following-sibling::alto:TextLine[1]/@HPOS)))
 							      or //alto:TextStyle[@ID=alto:String[1]/@STYLEREFS]/@FONTSTYLE='superscript'
 							      or not(fnc:most-frequent(alto:String/@STYLEREFS) = fnc:most-frequent(preceding-sibling::alto:TextLine[1]/alto:String/@STYLEREFS))
+							      or not(fnc:most-frequent(alto:String/@STYLEREFS) = fnc:most-frequent(preceding-sibling::alto:TextLine[1]/alto:String/@STYLEREFS))
+
 	  						      or (number(@data-alto-above-space) &gt; fnc:avg(../alto:TextLine/@data-alto-above-space[(.) &gt; 0])+0.1)
 							      or (number(@HPOS) &lt; number(preceding-sibling::alto:TextLine[1]/@HPOS)-5
 							      and number(@HPOS) &lt; number(following-sibling::alto:TextLine[1]/@HPOS)-5)

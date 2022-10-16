@@ -21,7 +21,7 @@
       <xsl:for-each-group select="*" group-adjacent="boolean(self::tr)">
 	<xsl:choose>
 	  <xsl:when test="local-name(current-group()[1])='tr'
-			  and count(current-group()[self::tr]) &gt; 2
+			  and count(current-group()) &gt; 2
 			  and not(matches(current-group()[1],'[=]'))"> 
 	    <table data-alto-name="{local-name(current-group()[1])}">
 	      <xsl:if test="current-group()[1]/@class">

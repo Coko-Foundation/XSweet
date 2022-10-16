@@ -86,7 +86,11 @@
   <xsl:template match="alto:TextBlock">
     <xsl:param name="pHPOS" select="number(preceding-sibling::*[self::alto:TextBlock or self::alto:TextLine][1]/@HPOS) + number(preceding-sibling::*[self::alto:TextBlock or self::alto:TextLine][1]/@WIDTH)"/>
     <xsl:choose>
-      <xsl:when test="(count(alto:TextLine) &gt; 2	
+      <xsl:when test="(count(alto:TextLine/alto:String) &lt; 12
+		      and 
+                      ((count(alto:TextLine) &gt; 1 and count(alto:TextLine) &lt; 8
+		         and count(alto:TextLine[number(@data-alto-above-space) &lt; 0]) &gt; 0)
+		      or (count(alto:TextLine) &gt; 2
 	                and (number(alto:TextLine[1]/alto:String[last()]/@HPOS) &lt; number(alto:TextLine[2]/@HPOS))
 		        and (number(alto:TextLine[2]/alto:String[last()]/@HPOS) &lt; number(alto:TextLine[3]/@HPOS)))
 		      or (count(alto:TextLine) = 2
@@ -100,7 +104,7 @@
 		        and (number(alto:TextLine[3]/alto:String[last()]/@HPOS) &lt; number(alto:TextLine[4]/@HPOS)))
 		      or (count(alto:TextLine) = 1
 		          and count(alto:TextLine[1]/alto:String[matches(@CONTENT,'^[0-9]?[.]?[0-9]+')]) &gt; 2)
-		      ">
+		      ))">
 	<tr class="{descendant::alto:String[position()=last() and not(matches(@CONTENT,'^([0-9]+[.])?[0-9]+$'))]/@STYLEREFS}">
 	  <xsl:if test="preceding-sibling::*[1]/@HPOS">
 	    <xsl:attribute name="pHPOS" select="$pHPOS" />
@@ -153,6 +157,7 @@
       <xsl:apply-templates />
     </div-->
   </xsl:template>
+
   <xsl:template match="alto:TextLine">
     <xsl:param name="alto-info" />
     <xsl:param name="pHPOS" select="(preceding-sibling::*[1]/@HPOS) + (preceding-sibling::*[1]/@WIDTH)"/>
@@ -184,8 +189,8 @@
 	  <xsl:apply-templates />
 	  <!--Handling line-breaks here-->
 	  <xsl:choose>
-	    <xsl:when test="matches(descendant::alto:String[last()]/@CONTENT,'^doi:')">
-	      <br/>
+	    <xsl:when test="matches(descendant::alto:String[last()]/@CONTENT,'^doi:.{5,}$')">
+	      <!--br/-->
 	    </xsl:when>
 	    <!--xsl:when test="local-name(preceding-sibling::*[1])='TextLine'
                             and (preceding-sibling::*[1]/@WIDTH)-(@WIDTH) &gt; 100">
@@ -198,6 +203,12 @@
 	</span>
       </xsl:otherwise>
     </xsl:choose>
+    <xsl:if test="local-name(following-sibling::*[1])='TextLine'
+		  and count(following-sibling::*[1]/*) = 1
+		  and local-name(following-sibling::*[1]/*[1])='String'">
+      <xsl:text>&#xA0;</xsl:text>
+    </xsl:if>
+
   </xsl:template>
 
   <xsl:template match="alto:String">
@@ -272,7 +283,7 @@
       <xsl:text>&#x20;</xsl:text>
       <xsl:if test="$alto-info='table'
                     and @WIDTH &gt; 5">
-	<xsl:text>|&#x20;</xsl:text>
+	<xsl:text>&#x20;</xsl:text>
       </xsl:if>
     </span>
   </xsl:template>
