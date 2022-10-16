@@ -85,8 +85,29 @@
   
   <xsl:template match="alto:TextBlock">
     <xsl:param name="pHPOS" select="number(preceding-sibling::*[self::alto:TextBlock or self::alto:TextLine][1]/@HPOS) + number(preceding-sibling::*[self::alto:TextBlock or self::alto:TextLine][1]/@WIDTH)"/>
+    <xsl:param name="words" select="'^(the|is|of|for|was|from|to|and|that|where|as|can|could|may|also|be)$'" />
+    <xsl:param name="operators" select="'[=+∈]'" />
     <xsl:choose>
-      <xsl:when test="(count(alto:TextLine/alto:String) &lt; 12
+      <xsl:when test="count(alto:TextLine/alto:String[matches(@CONTENT,$words)]) &lt; 1
+		      and (count(alto:TextLine/alto:String[matches(@CONTENT,$operators)]) &gt; 0
+		           or count(alto:TextLine/alto:String[matches(@CONTENT,'^[^-,.*∗]$')]) &gt; 3)
+		      ">
+	<div data-alto-mode="math">
+	  <xsl:if test="preceding-sibling::*[1]/@HPOS">
+	    <xsl:attribute name="pHPOS" select="$pHPOS" />
+	  </xsl:if>
+	  <xsl:if test="@HPOS">
+	    <xsl:attribute name="HPOS" select="@HPOS" />
+	  </xsl:if>
+	  <xsl:if test="@WIDTH">
+	    <xsl:attribute name="WIDTH" select="@WIDTH" />
+	  </xsl:if>
+	  <xsl:apply-templates>
+	    <xsl:with-param name="alto-info" select="'table'" />
+	  </xsl:apply-templates>
+	</div>
+      </xsl:when>
+      <xsl:when test="(count(alto:TextLine[count(alto:String) &gt; 7]) &lt; 1
 		      and 
                       ((count(alto:TextLine) &gt; 1 and count(alto:TextLine) &lt; 8
 		         and count(alto:TextLine[number(@data-alto-above-space) &lt; 0]) &gt; 0)
@@ -119,24 +140,6 @@
 	    <xsl:with-param name="alto-info" select="'table'" />
 	  </xsl:apply-templates>
 	</tr>
-      </xsl:when>
-      <xsl:when test="((count(alto:TextLine) = 1)
-		      and (alto:TextLine[1]/alto:String/@CONTENT = '=')
-		      and (count(alto:TextLine[1]/alto:String[matches(@CONTENT,'^(.)$')]) &gt; 2))">
-	<div data-alto-mode="math">
-	  <xsl:if test="preceding-sibling::*[1]/@HPOS">
-	    <xsl:attribute name="pHPOS" select="$pHPOS" />
-	  </xsl:if>
-	  <xsl:if test="@HPOS">
-	    <xsl:attribute name="HPOS" select="@HPOS" />
-	  </xsl:if>
-	  <xsl:if test="@WIDTH">
-	    <xsl:attribute name="WIDTH" select="@WIDTH" />
-	  </xsl:if>
-	  <xsl:apply-templates>
-	    <xsl:with-param name="alto-info" select="'table'" />
-	  </xsl:apply-templates>
-	</div>
       </xsl:when>
       <xsl:otherwise>
 	<div data-alto-name="{local-name(.)}" class="{descendant::alto:String[position()=last()]/@STYLEREFS}" att1="{alto:TextLine[1]/@HPOS}"  att2="{alto:TextLine[2]/@HPOS}"  att3="{alto:TextLine[3]/@HPOS}" cnt="{count(alto:TextLine)}" flag1="{(count(alto:TextLine) &gt; 2)}" flag2="{(number(alto:TextLine[1]/@HPOS) &lt; number(alto:TextLine[2]/@HPOS))}" flag3="{(number(alto:TextLine[2]/@HPOS) &lt; number(alto:TextLine[3]/@HPOS))}" flag="{(count(alto:TextLine) &gt; 2)

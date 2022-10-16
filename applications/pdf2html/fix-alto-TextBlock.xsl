@@ -44,10 +44,12 @@
 
   <xsl:template match="alto:PrintSpace">
     <xsl:param name="columns" />
+        <xsl:param name="lastwords" select="'^(the|is|of|for|was|from|to|and|that|where|as|can|could|may|also|be|.*[-])$'" />
     <xsl:copy>
       <!--xsl:attribute name="mAvg" select="fnc:avg(alto:TextLine/@data-alto-above-space[(.) &gt; 0])" /-->
       <xsl:choose>
 	<xsl:when test="($columns) &gt; 0">
+	  <!--sciencebeam-example-data/examples-of/acknowledgements/471433v1.pdfoutdented references need to be handled clearly-->
 	  <xsl:for-each-group select="*" group-starting-with="*[(local-name(.) = 'TextBlock'
 							           and not(fnc:most-frequent(alto:TextLine/alto:String/@STYLEREFS) = fnc:most-frequent(preceding-sibling::alto:TextBlock[1]/alto:TextLine/alto:String/@STYLEREFS)))
                                                               or (local-name(.) = 'TextBlock'
@@ -56,9 +58,9 @@
 							      or (local-name(.) = 'TextLine'
 							           and local-name(preceding-sibling::*[1])='TextBlock')
 						              or not(fnc:most-frequent(alto:String/@STYLEREFS) = fnc:most-frequent(preceding-sibling::alto:TextLine[1]/alto:String/@STYLEREFS))
-							      or count(alto:TextLine) = 2
+							      or (count(alto:TextLine) &gt; 1 and count(alto:TextLine) &lt; 4)
 							      or count(alto:TextLine[number(@data-alto-above-space) &lt; 0]) &gt; 0
-							      or (number(@data-alto-above-space) &gt; 0 and 
+							      or (number(@data-alto-above-space) &gt; 0 and (not(matches(preceding-sibling::*[1]/alto:String[last()]/@CONTENT,$lastwords)) or boolean(preceding-sibling::*[1]/*[last()][self::alto:SP])) and
 							      (
 							      (number(preceding-sibling::alto:TextLine[1]/@data-alto-above-space) &gt; 0
 							      and number(@data-alto-above-space) &gt; number(preceding-sibling::alto:TextLine[1]/@data-alto-above-space)+3)

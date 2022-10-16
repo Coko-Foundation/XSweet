@@ -24,7 +24,8 @@
       </xsl:when>
       <xsl:when test="string-length($cText1) &gt; 10
 		      and count(following-sibling::alto:TextBlock) = 0
-		      and count(alto:TextLine/alto:String[matches(@CONTENT,'https://doi.org')]) = 0">
+		      and count(alto:TextLine) &lt; 5
+		      and count(alto:TextLine/alto:String[last()][matches(@CONTENT,'https://doi.org')]) = 1">
 	<header-footer><xsl:value-of select="$cText1"/></header-footer>
       </xsl:when>
       <xsl:when test="string-length($cText2) &gt; 10
