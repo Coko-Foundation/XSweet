@@ -47,30 +47,30 @@
     <xsl:copy>
       <!--xsl:attribute name="mAvg" select="fnc:avg(alto:TextLine/@data-alto-above-space[(.) &gt; 0])" /-->
       <xsl:choose>
-	<xsl:when test="($columns) = 1">
-	  <!--bug in 141.pdf, Table 2: "0.325" going into next TextBlock containing "Gensim Word2Vec"--> 
-	  <xsl:for-each-group select="*" group-starting-with="*[(self::alto:TextBlock
-							        and not(fnc:most-frequent(alto:TextLine/alto:String/@STYLEREFS) = fnc:most-frequent(preceding-sibling::alto:TextBlock[1]/alto:TextLine/alto:String/@STYLEREFS)))
-				      or count(alto:TextLine) = 2
-				      or count(alto:TextLine[number(@data-alto-above-space) &lt; 0]) &gt; 0
-				      or (self::alto:TextLine and preceding-sibling::*[1][self::alto:TextBlock])
-				      or (number(@data-alto-above-space) &gt; 0 and 
-							   (
-							     (number(preceding-sibling::alto:TextLine[1]/@data-alto-above-space) &gt; 0
-							          and number(@data-alto-above-space) &gt; number(preceding-sibling::alto:TextLine[1]/@data-alto-above-space)+3)
+	<xsl:when test="($columns) &gt; 0">
+	  <xsl:for-each-group select="*" group-starting-with="*[(local-name(.) = 'TextBlock'
+							      and not(fnc:most-frequent(alto:TextLine/alto:String/@STYLEREFS) = fnc:most-frequent(preceding-sibling::alto:TextBlock[1]/alto:TextLine/alto:String/@STYLEREFS)))
+							      or (local-name(.) = 'TextLine'
+							           and local-name(preceding-sibling::*[1])='TextBlock')
+							      or count(alto:TextLine) = 2
+							      or count(alto:TextLine[number(@data-alto-above-space) &lt; 0]) &gt; 0
+							      or (number(@data-alto-above-space) &gt; 0 and 
+							      (
+							      (number(preceding-sibling::alto:TextLine[1]/@data-alto-above-space) &gt; 0
+							      and number(@data-alto-above-space) &gt; number(preceding-sibling::alto:TextLine[1]/@data-alto-above-space)+3)
 							      or ((matches(alto:String[1]/@CONTENT,'^(\[)?[0-9]')
-							          and not(number(@HPOS) &gt; number(preceding-sibling::alto:TextLine[1]/@HPOS)))
-							          and (matches(preceding-sibling::alto:TextLine[1]/alto:String[1]/@CONTENT,'^(\[)?[0-9]') or (@HPOS) &lt; (preceding-sibling::alto:TextLine[1]/@HPOS))
-							          and (matches(following-sibling::alto:TextLine[1]/alto:String[1]/@CONTENT,'^(\[)?[0-9]') or (@HPOS) &lt; (following-sibling::alto:TextLine[1]/@HPOS)))
+							      and not(number(@HPOS) &gt; number(preceding-sibling::alto:TextLine[1]/@HPOS)))
+							      and (matches(preceding-sibling::alto:TextLine[1]/alto:String[1]/@CONTENT,'^(\[)?[0-9]') or (@HPOS) &lt; (preceding-sibling::alto:TextLine[1]/@HPOS))
+							      and (matches(following-sibling::alto:TextLine[1]/alto:String[1]/@CONTENT,'^(\[)?[0-9]') or (@HPOS) &lt; (following-sibling::alto:TextLine[1]/@HPOS)))
 							      or //alto:TextStyle[@ID=alto:String[1]/@STYLEREFS]/@FONTSTYLE='superscript'
 							      or not(fnc:most-frequent(alto:String/@STYLEREFS) = fnc:most-frequent(preceding-sibling::alto:TextLine[1]/alto:String/@STYLEREFS))
 	  						      or (number(@data-alto-above-space) &gt; fnc:avg(../alto:TextLine/@data-alto-above-space[(.) &gt; 0])+0.1)
 							      or (number(@HPOS) &lt; number(preceding-sibling::alto:TextLine[1]/@HPOS)-5
-							          and number(@HPOS) &lt; number(following-sibling::alto:TextLine[1]/@HPOS)-5)
+							      and number(@HPOS) &lt; number(following-sibling::alto:TextLine[1]/@HPOS)-5)
 							      or (number(@HPOS) &gt; number(preceding-sibling::alto:TextLine[1]/@HPOS)+5
-							          and number(@HPOS) &gt; number(following-sibling::alto:TextLine[1]/@HPOS)+5
-							          and number(@HPOS) &gt; number(following-sibling::alto:TextLine[2]/@HPOS)+5)
-								  ))]">
+							      and number(@HPOS) &gt; number(following-sibling::alto:TextLine[1]/@HPOS)+5
+							      and number(@HPOS) &gt; number(following-sibling::alto:TextLine[2]/@HPOS)+5)
+							      ))]">
 	    <!-- and (@WIDTH) &gt; (preceding-sibling::alto:TextLine[1]/@WIDTH)-1
 		 or (((@HPOS) &lt; (preceding-sibling::*[1]/@HPOS)-1
 		 or (@HPOS) &lt; (following-sibling::*[1]/@HPOS)-1)

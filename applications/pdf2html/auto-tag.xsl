@@ -144,7 +144,7 @@
     </xsl:choose>
   </xsl:template>
   <xsl:template match="body">
-    <table class="scb-data">
+    <table class="scb-data animate__animated animate__slower animate__fadeOutRight">
       <tr>
 	<td><h3>Title:</h3></td>
 	<td>

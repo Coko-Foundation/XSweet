@@ -18,10 +18,17 @@
     <xsl:param name="cText1" select="string-join(alto:TextLine[1]/alto:String/@CONTENT,' ')"/>
     <xsl:param name="cText2" select="string-join(alto:TextLine[2]/alto:String/@CONTENT,' ')"/>
     <xsl:choose>
-      <xsl:when test="count(//alto:Page[count(alto:PrintSpace/alto:TextBlock[$cText1=string-join(alto:TextLine[1]/alto:String/@CONTENT,' ')]) &gt; 0]) &gt; 3">
+      <xsl:when test="string-length($cText1) &gt; 10
+		      and count(//alto:Page[count(alto:PrintSpace/alto:TextBlock[$cText1=string-join(alto:TextLine[1]/alto:String/@CONTENT,' ')]) &gt; 0]) &gt; 3">
 	<header-footer><xsl:value-of select="$cText1"/></header-footer>
       </xsl:when>
-      <xsl:when test="alto:TextLine[2] and
+      <xsl:when test="string-length($cText1) &gt; 10
+		      and count(following-sibling::alto:TextBlock) = 0
+		      and count(alto:TextLine/alto:String[matches(@CONTENT,'https://doi.org')]) = 0">
+	<header-footer><xsl:value-of select="$cText1"/></header-footer>
+      </xsl:when>
+      <xsl:when test="string-length($cText2) &gt; 20
+		      and alto:TextLine[2] and
 		      count(//alto:Page[count(alto:PrintSpace/alto:TextBlock[$cText2=string-join(alto:TextLine[2]/alto:String/@CONTENT,' ')]) &gt; 0]) &gt; 3">
 	<header-footer><xsl:value-of select="$cText2"/></header-footer>
       </xsl:when>

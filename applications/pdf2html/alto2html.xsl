@@ -16,6 +16,7 @@
       <head>
 	<meta charset="UTF-8" />
 	<xsl:apply-templates select="//alto:Styles"/>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"  />
       </head>
       <body>
 	<xsl:apply-templates select="//alto:Page"/>

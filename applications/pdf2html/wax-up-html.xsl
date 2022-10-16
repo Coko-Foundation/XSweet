@@ -62,4 +62,11 @@
 		       and preceding-sibling::*[2]
 		       ]" />
   <!--End of the instructions that handles page-break--> 
+  <xsl:template match="meta|link|table[@class]">
+    <xsl:copy>
+      <xsl:copy-of select="@*"/>
+      <xsl:apply-templates />
+    </xsl:copy>
+  </xsl:template>
+
 </xsl:stylesheet>
