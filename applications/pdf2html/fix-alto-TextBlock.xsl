@@ -63,7 +63,7 @@
 							      or (number(@data-alto-above-space) &gt; 0 and (not(matches(preceding-sibling::*[1]/alto:String[last()]/@CONTENT,$lastwords) or boolean(preceding-sibling::*[1]/*[last()][self::alto:SP]))) and
 							      (
 							      (number(preceding-sibling::alto:TextLine[1]/@data-alto-above-space) &gt; 0
-							      and number(@data-alto-above-space) &gt; number(preceding-sibling::alto:TextLine[1]/@data-alto-above-space)+3000000000000)
+							      and number(@data-alto-above-space) &gt; number(preceding-sibling::alto:TextLine[1]/@data-alto-above-space)+3)
 							      or (matches(alto:String[1]/@CONTENT,'^(\[)?[0-9]')
 							           and matches(preceding-sibling::alto:TextLine[1]/alto:String[1]/@CONTENT,'^(\[)?[0-9]')
 							           and matches(following-sibling::alto:TextLine[1]/alto:String[1]/@CONTENT,'^(\[)?[0-9]'))
