@@ -19,8 +19,8 @@
       <xsl:copy-of select="@*" />
       <xsl:attribute name="data-alto-above-space">
 	<xsl:choose>
-	  <xsl:when test="preceding-sibling::alto:TextLine[1]">
-	    <xsl:value-of select="(@VPOS) - ((preceding-sibling::alto:TextLine[1]/@VPOS)+(preceding-sibling::alto:TextLine[1]/@HEIGHT))" />
+	  <xsl:when test="local-name(preceding-sibling::*[1])='TextLine'">
+	    <xsl:value-of select="number(@VPOS) - (number(preceding-sibling::*[1]/@VPOS)+number(preceding-sibling::*[1]/@HEIGHT))" />
 	  </xsl:when>
 	  <xsl:otherwise>
 	    <xsl:text>0</xsl:text>

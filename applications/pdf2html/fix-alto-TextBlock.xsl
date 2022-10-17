@@ -49,7 +49,7 @@
       <!--xsl:attribute name="mAvg" select="fnc:avg(alto:TextLine/@data-alto-above-space[(.) &gt; 0])" /-->
       <xsl:choose>
 	<xsl:when test="($columns) &gt; 0">
-	  <!--sciencebeam-example-data/examples-of/acknowledgements/471433v1.pdf with outdented references need to be handled-->
+	  <!--three numbers in list to be checked for descending order-->
 	  <xsl:for-each-group select="*" group-starting-with="*[(local-name(.) = 'TextBlock'
 							           and not(fnc:most-frequent(alto:TextLine/alto:String/@STYLEREFS) = fnc:most-frequent(preceding-sibling::alto:TextBlock[1]/alto:TextLine/alto:String/@STYLEREFS)))
                                                               or (local-name(.) = 'TextBlock'
@@ -57,18 +57,17 @@
 								  and count(preceding-sibling::*[1]/alto:TextLine[1]/alto:String) &lt; 6)
 							      or (local-name(.) = 'TextLine'
 							           and local-name(preceding-sibling::*[1])='TextBlock')
-						              or not(fnc:most-frequent(alto:String/@STYLEREFS) = fnc:most-frequent(preceding-sibling::alto:TextLine[1]/alto:String/@STYLEREFS))
 							      or (count(alto:TextLine) &gt; 1 and count(alto:TextLine) &lt; 4)
 							      or count(alto:TextLine[number(@data-alto-above-space) &lt; 0]) &gt; 0
 							      or (number(@data-alto-above-space) &gt; 0 and (not(matches(preceding-sibling::*[1]/alto:String[last()]/@CONTENT,$lastwords) or boolean(preceding-sibling::*[1]/*[last()][self::alto:SP]))) and
 							      (
 							      (number(preceding-sibling::alto:TextLine[1]/@data-alto-above-space) &gt; 0
 							      and number(@data-alto-above-space) &gt; number(preceding-sibling::alto:TextLine[1]/@data-alto-above-space)+3)
-							      or (matches(alto:String[1]/@CONTENT,'^(\[)?[0-9]')
-							           and matches(preceding-sibling::alto:TextLine[1]/alto:String[1]/@CONTENT,'^(\[)?[0-9]')
-							           and matches(following-sibling::alto:TextLine[1]/alto:String[1]/@CONTENT,'^(\[)?[0-9]'))
+							      or (matches(alto:String[1]/@CONTENT,'^(\[)?[0-9][.]?(\[)$')
+							           and matches(preceding-sibling::alto:TextLine[1]/alto:String[1]/@CONTENT,'^(\[)?[0-9][.]?(\[)$')
+							           and matches(following-sibling::alto:TextLine[1]/alto:String[1]/@CONTENT,'^(\[)?[0-9][.]?(\[)$'))
 							      or //alto:TextStyle[@ID=current()/alto:String[1]/@STYLEREFS]/@FONTSTYLE='superscript'
-							      or not(fnc:most-frequent(alto:String/@STYLEREFS) = fnc:most-frequent(preceding-sibling::alto:TextLine[1]/alto:String/@STYLEREFS))
+							      or not(fnc:most-frequent(alto:String/@STYLEREFS) = fnc:most-frequent(preceding-sibling::alto:TextLine[1]/alto:String/@STYLEREFS)) and not(matches(//alto:TextStyle[@ID=fnc:most-frequent(current()/alto:String[1]/@STYLEREFS)][1]/@FONTSTYLE,'^(bold|italic)'))
 	  						      or (number(@data-alto-above-space) &gt; fnc:avg(../alto:TextLine/@data-alto-above-space[(.) &gt; 0])+0.1)
 							      or (number(@HPOS) &lt; number(preceding-sibling::alto:TextLine[1]/@HPOS)-5
 							      and number(@HPOS) &lt; number(following-sibling::alto:TextLine[1]/@HPOS)-5)
@@ -148,7 +147,7 @@
 	  </items>
 	</xsl:variable>
 	<xsl:variable name="max" select="max($items//alto:item/@count)"/>
-	<xsl:value-of select="$items//alto:item[@count=$max]" />
+	<xsl:value-of select="$items//alto:item[@count=$max][1]" />
       </xsl:when>
       <xsl:otherwise>
 	<xsl:text>???</xsl:text>
