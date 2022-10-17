@@ -90,7 +90,7 @@
     <xsl:choose>
       <xsl:when test="count(alto:TextLine/alto:String[matches(@CONTENT,$words)]) &lt; 1
 		      and (count(alto:TextLine/alto:String[matches(@CONTENT,$operators)]) &gt; 0
-		           or count(alto:TextLine/alto:String[matches(@CONTENT,'^[^-,.*∗]$')]) &gt; 3)
+		           or count(alto:TextLine/alto:String[matches(@CONTENT,'^[^0-9,.*∗-]$')]) &gt; 3)
 		      ">
 	<div data-alto-mode="math">
 	  <xsl:if test="preceding-sibling::*[1]/@HPOS">

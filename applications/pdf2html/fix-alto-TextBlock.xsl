@@ -49,7 +49,7 @@
       <!--xsl:attribute name="mAvg" select="fnc:avg(alto:TextLine/@data-alto-above-space[(.) &gt; 0])" /-->
       <xsl:choose>
 	<xsl:when test="($columns) &gt; 0">
-	  <!--sciencebeam-example-data/examples-of/acknowledgements/471433v1.pdfoutdented references need to be handled clearly-->
+	  <!--sciencebeam-example-data/examples-of/acknowledgements/471433v1.pdf with outdented references need to be handled-->
 	  <xsl:for-each-group select="*" group-starting-with="*[(local-name(.) = 'TextBlock'
 							           and not(fnc:most-frequent(alto:TextLine/alto:String/@STYLEREFS) = fnc:most-frequent(preceding-sibling::alto:TextBlock[1]/alto:TextLine/alto:String/@STYLEREFS)))
                                                               or (local-name(.) = 'TextBlock'
@@ -60,18 +60,15 @@
 						              or not(fnc:most-frequent(alto:String/@STYLEREFS) = fnc:most-frequent(preceding-sibling::alto:TextLine[1]/alto:String/@STYLEREFS))
 							      or (count(alto:TextLine) &gt; 1 and count(alto:TextLine) &lt; 4)
 							      or count(alto:TextLine[number(@data-alto-above-space) &lt; 0]) &gt; 0
-							      or (number(@data-alto-above-space) &gt; 0 and (not(matches(preceding-sibling::*[1]/alto:String[last()]/@CONTENT,$lastwords)) or boolean(preceding-sibling::*[1]/*[last()][self::alto:SP])) and
+							      or (number(@data-alto-above-space) &gt; 0 and (not(matches(preceding-sibling::*[1]/alto:String[last()]/@CONTENT,$lastwords) or boolean(preceding-sibling::*[1]/*[last()][self::alto:SP]))) and
 							      (
 							      (number(preceding-sibling::alto:TextLine[1]/@data-alto-above-space) &gt; 0
-							      and number(@data-alto-above-space) &gt; number(preceding-sibling::alto:TextLine[1]/@data-alto-above-space)+3)
-							      or ((matches(alto:String[1]/@CONTENT,'^(\[)?[0-9]')
-							      and not(number(@HPOS) &gt; number(preceding-sibling::alto:TextLine[1]/@HPOS)))
-							      and (matches(preceding-sibling::alto:TextLine[1]/alto:String[1]/@CONTENT,'^(\[)?[0-9]') or (@HPOS) &lt; (preceding-sibling::alto:TextLine[1]/@HPOS))
-							      and (matches(following-sibling::alto:TextLine[1]/alto:String[1]/@CONTENT,'^(\[)?[0-9]') or (@HPOS) &lt; (following-sibling::alto:TextLine[1]/@HPOS)))
-							      or //alto:TextStyle[@ID=alto:String[1]/@STYLEREFS]/@FONTSTYLE='superscript'
+							      and number(@data-alto-above-space) &gt; number(preceding-sibling::alto:TextLine[1]/@data-alto-above-space)+3000000000000)
+							      or (matches(alto:String[1]/@CONTENT,'^(\[)?[0-9]')
+							           and matches(preceding-sibling::alto:TextLine[1]/alto:String[1]/@CONTENT,'^(\[)?[0-9]')
+							           and matches(following-sibling::alto:TextLine[1]/alto:String[1]/@CONTENT,'^(\[)?[0-9]'))
+							      or //alto:TextStyle[@ID=current()/alto:String[1]/@STYLEREFS]/@FONTSTYLE='superscript'
 							      or not(fnc:most-frequent(alto:String/@STYLEREFS) = fnc:most-frequent(preceding-sibling::alto:TextLine[1]/alto:String/@STYLEREFS))
-							      or not(fnc:most-frequent(alto:String/@STYLEREFS) = fnc:most-frequent(preceding-sibling::alto:TextLine[1]/alto:String/@STYLEREFS))
-
 	  						      or (number(@data-alto-above-space) &gt; fnc:avg(../alto:TextLine/@data-alto-above-space[(.) &gt; 0])+0.1)
 							      or (number(@HPOS) &lt; number(preceding-sibling::alto:TextLine[1]/@HPOS)-5
 							      and number(@HPOS) &lt; number(following-sibling::alto:TextLine[1]/@HPOS)-5)
