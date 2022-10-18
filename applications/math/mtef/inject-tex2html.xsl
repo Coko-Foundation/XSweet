@@ -19,11 +19,21 @@
     </xsl:copy>
   </xsl:template>
 
-  <!-- Remove img and Inject the converted text files into html-->
-  <xsl:template match="img[ends-with(@src,'.wmf')]">
-    <math-display>
-      <xsl:variable name="textpath" select="unparsed-text(replace(./@src,'.wmf','.xml'))" />
-      <xsl:value-of select="replace($textpath,'\$\$','\\\\')" />
-    </math-display>
+    <!-- Remove img and Inject the converted text files into html-->
+  <xsl:template match="img[ends-with(@src,'.wmf')]">    
+    <xsl:choose>
+      <xsl:when test="count(parent::node()/child::node()) &gt; 1">
+      <math-inline>
+        <xsl:variable name="textpath" select="unparsed-text(replace(./@src,'.wmf','.xml'))" />
+        <xsl:value-of select="replace($textpath,'\$\$','\\\\')" />
+      </math-inline>
+      </xsl:when>
+      <xsl:otherwise>
+        <math-display>
+          <xsl:variable name="textpath" select="unparsed-text(replace(./@src,'.wmf','.xml'))" />
+          <xsl:value-of select="replace($textpath,'\$\$','\\\\')" />
+        </math-display>
+      </xsl:otherwise>
+    </xsl:choose>    
   </xsl:template>
 </xsl:stylesheet>
