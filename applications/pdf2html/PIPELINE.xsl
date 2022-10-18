@@ -10,7 +10,7 @@
 
   <xsl:variable name="transformation-sequence">
     <xsw:transform>rm-empty-TextBlock.xsl</xsw:transform>
-    <xsw:transform>sort-vpos-TextBlock.xsl</xsw:transform>
+    <!--xsw:transform>sort-vpos-TextBlock.xsl</xsw:transform-->
     <xsw:transform>vpos-TextBlock.xsl</xsw:transform>
     <xsw:transform>rm-TextBlock.xsl</xsw:transform>
     <xsw:transform>above-space-TextLine.xsl</xsw:transform>
