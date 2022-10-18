@@ -34,13 +34,13 @@
     </h3>
   </xsl:template>
   <xsl:template match="img[@src and @class]">
-    <img class="{@class}" src="{@src}" />
+    <img class="{@class}" src="{@src}" width="{@width}" height="{@height}"/>
   </xsl:template>
   <xsl:template match="meta[@charset]">
     <meta charset="{@charset}" />
   </xsl:template>
   <xsl:template match="img[@src and not(@class)]">
-    <img src="{@src}" />
+    <img src="{@src}" width="{@width}" height="{@height}"/>
   </xsl:template>
   <xsl:template match="div[@data-alto-mode and count(descendant::*) &gt; 4]">
     <div data-alto-mode="{@data-alto-mode}">

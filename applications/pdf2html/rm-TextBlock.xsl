@@ -5,6 +5,7 @@
 		xmlns:xsl="http://www.w3.org/1999/XSL/Transform"
 		xmlns:xs="http://www.w3.org/2001/XMLSchema"
 		xmlns:xsw="http://coko.foundation/xsweet"
+		xmlns:fnc="http://www.xsweet.org/2022/ext"
 		exclude-result-prefixes="#all">
   <xsl:output method="xml" indent="yes"/>
   <xsl:preserve-space elements="*"/>
@@ -47,6 +48,8 @@
 		          and count(preceding-sibling::*[1]/alto:TextLine[1]/alto:String) &lt; 6)
 		      or (count(alto:TextLine) = 1 and count(alto:TextLine[1]/alto:String) = 1
 		          and matches(alto:TextLine[1]/alto:String[1]/@CONTENT,'^(http|[a-z]+[.][a-z]+/)'))
+		      or (count(alto:TextLine) = 1
+		           and //alto:TextStyle[@ID=fnc:most-frequent(current()/alto:TextLine[1]/alto:String/@STYLEREFS)]/@FONTSTYLE='bold')
 		      ">
 	<xsl:copy>
 	  <xsl:copy-of select="@*"/>
@@ -88,5 +91,28 @@
       <xsl:apply-templates />
     </xsl:copy>
   </xsl:template>
+
+    <xsl:function name="fnc:most-frequent">
+    <xsl:param name="tag"/>
+    <xsl:choose>
+      <xsl:when test="$tag">
+	<xsl:variable name="items">
+	  <items>
+	    <xsl:for-each select="distinct-values($tag)">
+	      <xsl:variable name="this" select="."/>
+	      <item count="{count($tag[.=$this])}">
+		<xsl:value-of select="."/>
+	      </item>
+	    </xsl:for-each>
+	  </items>
+	</xsl:variable>
+	<xsl:variable name="max" select="max($items//alto:item/@count)"/>
+	<xsl:value-of select="$items//alto:item[@count=$max][1]" />
+      </xsl:when>
+      <xsl:otherwise>
+	<xsl:text>???</xsl:text>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:function>
 
 </xsl:stylesheet>

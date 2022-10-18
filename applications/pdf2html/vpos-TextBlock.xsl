@@ -24,6 +24,7 @@
 	  <xsl:apply-templates select="current-group()/*"/>
 	</xsl:copy>
       </xsl:for-each-group>
+      <xsl:apply-templates select="alto:Illustration" />
     </xsl:copy>
   </xsl:template>
   

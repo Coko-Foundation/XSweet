@@ -14,7 +14,7 @@
     </xsl:copy>
   </xsl:template>
   
-  <xsl:template match="alto:TextLine">
+  <!--xsl:template match="alto:TextLine">
     <xsl:copy>
       <xsl:copy-of select="@*" />
       <xsl:attribute name="data-alto-above-space">
@@ -29,6 +29,6 @@
       </xsl:attribute>
       <xsl:apply-templates />
     </xsl:copy>
-  </xsl:template>
+  </xsl:template-->
 
 </xsl:stylesheet>

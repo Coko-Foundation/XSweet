@@ -305,10 +305,9 @@
       </xsl:if>
     </span>
   </xsl:template>
-  <xsl:template match="alto:PrintSpace/alto:Illustration[count(following-sibling::*) = 0]" />
-  <xsl:template match="alto:Illustration">
+  <xsl:template match="alto:PrintSpace/alto:Illustration[@TYPE='svg']" />
+  <xsl:template match="alto:Illustration[@TYPE='image']">
     <div data-alto-name="{local-name(.)}">
-      [Image placeholderx]<br />
       <xsl:if test="//alto:String[100]/@STYLEREF">
 	<xsl:attribute name="class">
 	  <xsl:value-of select="//alto:String[100]/@STYLEREF"/>
@@ -322,12 +321,12 @@
 	</xsl:if>      
 	<xsl:if test="@WIDTH">
 	  <xsl:attribute name="width">
-	    <xsl:value-of select="'100'"/>
+	    <xsl:value-of select="@WIDTH"/>
 	  </xsl:attribute>
 	</xsl:if>      
 	<xsl:if test="@HEIGHT">
 	  <xsl:attribute name="height">
-	    <xsl:value-of select="'100'"/>
+	    <xsl:value-of select="@HEIGHT"/>
 	  </xsl:attribute>
 	</xsl:if>      
       </img>

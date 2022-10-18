@@ -7,7 +7,7 @@
 		xmlns:xsw="http://coko.foundation/xsweet"
 		xmlns:fnc="http://www.xsweet.org/2022/ext"
 		exclude-result-prefixes="#all">
-  <xsl:output method="xml" indent="yes"/>
+  <xsl:output method="xml" indent="yes" />
   <xsl:preserve-space elements="*"/>
   <xsl:template match="/|node()|*|@*">
     <xsl:copy>

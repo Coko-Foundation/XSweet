@@ -59,7 +59,7 @@
 							           and local-name(preceding-sibling::*[1])='TextBlock')
 							      or (count(alto:TextLine) &gt; 1 and count(alto:TextLine) &lt; 4)
 							      or count(alto:TextLine[number(@data-alto-above-space) &lt; 0]) &gt; 0
-							      or (number(@data-alto-above-space) &gt; 0
+							      or (number(@data-alto-above-space) &gt; -0.0001
 							           and not(matches(alto:String[1]/@CONTENT,'^[a-z][a-z]'))
 								   and not(matches(preceding-sibling::*[1]/alto:String[last()]/@CONTENT,$lastwords))                                                                   and not(preceding-sibling::*[1]/*[last()][self::alto:SP]) and
 							      (
