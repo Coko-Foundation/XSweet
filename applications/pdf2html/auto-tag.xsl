@@ -8,7 +8,7 @@
 		exclude-result-prefixes="#all">
   <xsl:output method="xhtml" />
   <xsl:include href="scb-data.xsl" />
-  <xsl:template match="div[(@data-alto-name='TextBlock' or @data-alto-name='tr')
+  <xsl:template match="div[(@data-alto-name='TextBlock' or @data-alto-name='tr' or @data-alto-name='math')
                        and string-length(.) &lt; 200]" priority="100">
     
     <xsl:param name="lfz" select="descendant::span[@font-style or @family-style][1]" />
@@ -22,13 +22,13 @@
     <xsl:param name="aff" select="$scb-data//document/head/affiliation" />
     <xsl:param name="ename">
       <xsl:choose>
-	<xsl:when test="$tl/item [matches(fnc:getAlpha(current()), concat('^.{0,20}', fnc:getAlpha(.)))]">
+	<xsl:when test="$tl/item [fnc:getAlpha(replace(current(),'^[Tt]itle: ?',''))=fnc:getAlpha(.)]">
 	  <xsl:text>title</xsl:text>
 	</xsl:when>
-	<xsl:when test="$au/item [matches(fnc:getAlpha(current()), concat('^.{0,20}', fnc:getAlpha(.)))]">
+	<xsl:when test="$au/item [fnc:getAlpha(current())=fnc:getAlpha(.)]">
 	  <xsl:text>authors</xsl:text>
 	</xsl:when>
-	<xsl:when test="$aff/item [matches(fnc:getAlpha(current()), concat('^.{0,20}', fnc:getAlpha(.)))]">
+	<xsl:when test="$aff/item [fnc:getAlpha(current())=fnc:getAlpha(.)]">
 	  <xsl:text>affiliation</xsl:text>
 	</xsl:when>
 	<xsl:when test="matches(.,'^\s*([0-9][0-9.]+ +)?(Abstract|Summary|Introduction|Materials?|Methods?|Materials and methods|Results?|Discussions?|Conclusions?|Acknowledge?ments?|References?)\s*$')">

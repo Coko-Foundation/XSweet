@@ -45,6 +45,8 @@
 		      or (count(alto:TextLine) &gt; 1 and count(alto:TextLine) &lt; 4)
 		      or (count(alto:TextLine) = 1 and count(alto:TextLine[1]/alto:String) &lt; 6
 		          and count(preceding-sibling::*[1]/alto:TextLine[1]/alto:String) &lt; 6)
+		      or (count(alto:TextLine) = 1 and count(alto:TextLine[1]/alto:String) = 1
+		          and matches(alto:TextLine[1]/alto:String[1]/@CONTENT,'^(http|[a-z]+[.][a-z]+/)'))
 		      ">
 	<xsl:copy>
 	  <xsl:copy-of select="@*"/>

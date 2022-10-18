@@ -73,6 +73,9 @@
     <xsl:if test="@FONTSTYLE='subscript'">
       <xsl:value-of select="$substyle"/>
     </xsl:if>
+    <xsl:if test="matches(@FONTCOLOR,'^[f]+$')">
+      color: white;
+    </xsl:if>
     }
   </xsl:template>
   <xsl:template match="alto:Page">
@@ -89,7 +92,10 @@
     <xsl:param name="operators" select="'[=+∈]'" />
     <xsl:choose>
       <xsl:when test="count(alto:TextLine/alto:String[matches(@CONTENT,$words)]) &lt; 1
-		      and (count(alto:TextLine/alto:String[matches(@CONTENT,$operators)]) &gt; 0
+		      and (count(alto:TextLine/alto:String[
+		                                           count(preceding-sibling::alto:String[matches(@CONTENT,'http')]) &lt; 1 
+		                                           and not(matches(@CONTENT,'http'))
+							   and matches(@CONTENT,$operators)]) &gt; 0
 		           or count(alto:TextLine/alto:String[matches(@CONTENT,'^[^0-9,.*∗-]$')]) &gt; 3)
 		      ">
 	<div data-alto-mode="math">
@@ -184,6 +190,9 @@
 	  <xsl:apply-templates>
 	    <xsl:with-param name="alto-info" select="'table'" />
 	  </xsl:apply-templates>
+	  <xsl:if test="not(matches(alto:String[last()]/@CONTENT,'(-|­)$'))">
+	    <span data-alto-name="line-break" last="{alto:String[last()]/@CONTENT}"><xsl:text>&#x20;</xsl:text></span>
+	  </xsl:if>
 	</td>
       </xsl:when>
       <xsl:when test="@data-rm-class='line-number'"/>
@@ -192,30 +201,35 @@
 	  <xsl:apply-templates />
 	  <!--Handling line-breaks here-->
 	  <xsl:choose>
-	    <xsl:when test="matches(descendant::alto:String[last()]/@CONTENT,'^doi:.{5,}$')">
+	    <xsl:when test="matches(alto:String[last()]/@CONTENT,'^doi:.{5,}$')">
 	      <!--br/-->
 	    </xsl:when>
 	    <!--xsl:when test="local-name(preceding-sibling::*[1])='TextLine'
                             and (preceding-sibling::*[1]/@WIDTH)-(@WIDTH) &gt; 100">
 	      <br/>
 	    </xsl:when-->
-	    <xsl:when test="not(matches(alto:String[position()=last()]/@CONTENT,'(-|­)$'))">
-	      <span data-alto-name="line-break" last="{alto:String[position()=last()]/@CONTENT}"><xsl:text>&#x20;</xsl:text></span>
+	    <xsl:when test="not(matches(alto:String[last()]/@CONTENT,'(-|­)$'))">
+	      <span data-alto-name="line-break" last="{alto:String[last()]/@CONTENT}"><xsl:text>&#x20;</xsl:text></span>
 	    </xsl:when>
+	    <xsl:otherwise/>
 	  </xsl:choose>
 	</span>
       </xsl:otherwise>
     </xsl:choose>
-    <xsl:if test="local-name(following-sibling::*[1])='TextLine'
-		  and count(following-sibling::*[1]/*) = 1
-		  and local-name(following-sibling::*[1]/*[1])='String'">
-      <xsl:text>&#xA0;</xsl:text>
-    </xsl:if>
 
   </xsl:template>
 
   <xsl:template match="alto:String">
-    <xsl:param name="content" select="@CONTENT" />
+    <xsl:param name="content">
+      <xsl:choose>
+	<xsl:when test="local-name(following-sibling::*[1])='String'">
+	  <xsl:value-of select="concat(@CONTENT,' ')" />
+	</xsl:when>
+	<xsl:otherwise>
+	  <xsl:value-of select="@CONTENT" />
+	</xsl:otherwise>
+      </xsl:choose>
+    </xsl:param>
     <xsl:param name="styleId" select="@STYLEREFS" />
     <xsl:param name="styletag" select="//alto:TextStyle[@ID=$styleId]" />
     <xsl:param name="family" select="$styletag/@FONTFAMILY" />
@@ -266,7 +280,8 @@
       <xsl:choose>
 	<xsl:when test="position()=last()
 			and matches($content,'(-|­)$')
-			and not(//alto:String[not(position()=last()) and matches(@CONTENT,functx:escape-for-regex($content))])">
+			and not(//alto:String[count(following-sibling::alto:String) &gt; 0
+			                      and matches(@CONTENT,functx:escape-for-regex(replace($content,'­','-')))])">
 	  <xsl:value-of select="replace($content,'(-|­)$','')"/>
 	</xsl:when>
 	<xsl:otherwise>

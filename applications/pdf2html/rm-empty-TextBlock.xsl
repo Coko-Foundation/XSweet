@@ -20,5 +20,10 @@
   <xsl:template match="alto:TextBlock[count(alto:TextLine) = 1
 		       and count(alto:TextLine/alto:String) = 1 
 		       and matches(alto:TextLine/alto:String/@CONTENT,'^[0-9]+$')]" />
+  <xsl:template match="alto:TextBlock[count(alto:TextLine) = 1
+		       and count(alto:TextLine/alto:String) = 3
+		       and matches(alto:TextLine/alto:String[1]/@CONTENT,'^[0-9]+$')
+		       and matches(alto:TextLine/alto:String[2]/@CONTENT,'^of$')
+		       and matches(alto:TextLine/alto:String[3]/@CONTENT,'^[0-9]+$')]" />
 
 </xsl:stylesheet>

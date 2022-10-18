@@ -44,7 +44,7 @@
 
   <xsl:template match="alto:PrintSpace">
     <xsl:param name="columns" />
-        <xsl:param name="lastwords" select="'^(the|is|of|for|was|from|to|and|that|where|as|can|could|may|also|be|.*[-])$'" />
+        <xsl:param name="lastwords" select="'^(the|is|in|of|for|was|from|to|and|that|where|as|can|could|may|also|be|.*[-,;]|In[:]?|.*:)$'" />
     <xsl:copy>
       <!--xsl:attribute name="mAvg" select="fnc:avg(alto:TextLine/@data-alto-above-space[(.) &gt; 0])" /-->
       <xsl:choose>
@@ -59,7 +59,9 @@
 							           and local-name(preceding-sibling::*[1])='TextBlock')
 							      or (count(alto:TextLine) &gt; 1 and count(alto:TextLine) &lt; 4)
 							      or count(alto:TextLine[number(@data-alto-above-space) &lt; 0]) &gt; 0
-							      or (number(@data-alto-above-space) &gt; 0 and (not(matches(preceding-sibling::*[1]/alto:String[last()]/@CONTENT,$lastwords) or boolean(preceding-sibling::*[1]/*[last()][self::alto:SP]))) and
+							      or (number(@data-alto-above-space) &gt; 0
+							           and not(matches(alto:String[1]/@CONTENT,'^[a-z][a-z]'))
+								   and not(matches(preceding-sibling::*[1]/alto:String[last()]/@CONTENT,$lastwords))                                                                   and not(preceding-sibling::*[1]/*[last()][self::alto:SP]) and
 							      (
 							      (number(preceding-sibling::alto:TextLine[1]/@data-alto-above-space) &gt; 0
 							      and number(@data-alto-above-space) &gt; number(preceding-sibling::alto:TextLine[1]/@data-alto-above-space)+3)
