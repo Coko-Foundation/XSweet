@@ -8927,404 +8927,76 @@
         "O"
       ],
       [
-        "Polymerization",
+        "No",
         "B-<title>"
       ],
       [
-        "Kinetics",
+        "Data",
         "I-<title>"
       ],
       [
-        "Stability",
+        "Received",
         "I-<title>"
       ],
       [
-        ",",
+        "from",
         "I-<title>"
       ],
       [
-        "Volumetric",
+        "Science",
         "I-<title>"
       ],
       [
-        "Changes",
+        "Beam",
         "I-<title>"
       ],
       [
-        ",",
-        "I-<title>"
-      ],
-      [
-        "Apatite",
-        "I-<title>"
-      ],
-      [
-        "Precipitation",
-        "I-<title>"
-      ],
-      [
-        ",",
-        "I-<title>"
-      ],
-      [
-        "Strontium",
-        "I-<title>"
-      ],
-      [
-        "Release",
-        "I-<title>"
-      ],
-      [
-        "and",
-        "I-<title>"
-      ],
-      [
-        "Fatigue",
-        "I-<title>"
-      ],
-      [
-        "of",
-        "I-<title>"
-      ],
-      [
-        "Novel",
-        "I-<title>"
-      ],
-      [
-        "Bone",
-        "I-<title>"
-      ],
-      [
-        "Composites",
-        "I-<title>"
-      ],
-      [
-        "for",
-        "I-<title>"
-      ],
-      [
-        "Vertebroplasty",
-        "I-<title>"
-      ],
-      [
-        "Piyaphong",
+        "No",
         "B-<author>"
       ],
       [
-        "Panpisut",
+        "Authors",
         "I-<author>"
       ],
       [
-        "1",
+        "Received",
         "I-<author>"
       ],
       [
-        ",",
+        "from",
         "I-<author>"
       ],
       [
-        "2",
+        "Science",
         "I-<author>"
       ],
       [
-        ",",
+        "Beam",
         "I-<author>"
       ],
       [
-        "Kirsty",
-        "I-<author>"
-      ],
-      [
-        "Main",
-        "I-<author>"
-      ],
-      [
-        "1",
-        "I-<author>"
-      ],
-      [
-        ",",
-        "I-<author>"
-      ],
-      [
-        "Muhammad",
-        "I-<author>"
-      ],
-      [
-        "Adnan",
-        "I-<author>"
-      ],
-      [
-        "Khan",
-        "I-<author>"
-      ],
-      [
-        "1",
-        "I-<author>"
-      ],
-      [
-        ",",
-        "I-<author>"
-      ],
-      [
-        "Mayda",
-        "I-<author>"
-      ],
-      [
-        "Arshad",
-        "I-<author>"
-      ],
-      [
-        "1",
-        "I-<author>"
-      ],
-      [
-        ",",
-        "I-<author>"
-      ],
-      [
-        "Wendy",
-        "I-<author>"
-      ],
-      [
-        "Xia",
-        "I-<author>"
-      ],
-      [
-        "1",
-        "I-<author>"
-      ],
-      [
-        ",",
-        "I-<author>"
-      ],
-      [
-        "Haralampos",
-        "I-<author>"
-      ],
-      [
-        "Petridis",
-        "I-<author>"
-      ],
-      [
-        "3",
-        "I-<author>"
-      ],
-      [
-        ",",
-        "I-<author>"
-      ],
-      [
-        "Anne",
-        "I-<author>"
-      ],
-      [
-        "Margaret",
-        "I-<author>"
-      ],
-      [
-        "Young",
-        "I-<author>"
-      ],
-      [
-        "1",
-        "I-<author>"
-      ],
-      [
-        "*",
-        "I-<author>"
-      ],
-      [
-        "1",
+        "No",
         "B-<affiliation>"
       ],
       [
-        "Department",
+        "Affiliation",
         "I-<affiliation>"
       ],
       [
-        "of",
+        "Received",
         "I-<affiliation>"
       ],
       [
-        "Biomaterials",
+        "from",
         "I-<affiliation>"
       ],
       [
-        "and",
+        "Science",
         "I-<affiliation>"
       ],
       [
-        "Tissue",
+        "Beam",
         "I-<affiliation>"
-      ],
-      [
-        "Engineering",
-        "I-<affiliation>"
-      ],
-      [
-        ",",
-        "I-<affiliation>"
-      ],
-      [
-        "UCL",
-        "I-<affiliation>"
-      ],
-      [
-        "Eastman",
-        "I-<affiliation>"
-      ],
-      [
-        "Dental",
-        "I-<affiliation>"
-      ],
-      [
-        "Institute",
-        "I-<affiliation>"
-      ],
-      [
-        ",",
-        "I-<affiliation>"
-      ],
-      [
-        "London",
-        "I-<affiliation>"
-      ],
-      [
-        ",",
-        "I-<affiliation>"
-      ],
-      [
-        "United",
-        "I-<affiliation>"
-      ],
-      [
-        "Kingdom",
-        "I-<affiliation>"
-      ],
-      [
-        "2",
-        "B-<affiliation>"
-      ],
-      [
-        "Faculty",
-        "I-<affiliation>"
-      ],
-      [
-        "of",
-        "I-<affiliation>"
-      ],
-      [
-        "Dentistry",
-        "I-<affiliation>"
-      ],
-      [
-        ",",
-        "I-<affiliation>"
-      ],
-      [
-        "Thammasat",
-        "I-<affiliation>"
-      ],
-      [
-        "University",
-        "I-<affiliation>"
-      ],
-      [
-        ",",
-        "I-<affiliation>"
-      ],
-      [
-        "Pathumthani",
-        "I-<affiliation>"
-      ],
-      [
-        ",",
-        "I-<affiliation>"
-      ],
-      [
-        "Thailand",
-        "I-<affiliation>"
-      ],
-      [
-        "3",
-        "B-<affiliation>"
-      ],
-      [
-        "Department",
-        "I-<affiliation>"
-      ],
-      [
-        "of",
-        "I-<affiliation>"
-      ],
-      [
-        "Restorative",
-        "I-<affiliation>"
-      ],
-      [
-        "Dentistry",
-        "I-<affiliation>"
-      ],
-      [
-        ",",
-        "I-<affiliation>"
-      ],
-      [
-        "Unit",
-        "I-<affiliation>"
-      ],
-      [
-        "of",
-        "I-<affiliation>"
-      ],
-      [
-        "Prosthodontics",
-        "I-<affiliation>"
-      ],
-      [
-        ",",
-        "I-<affiliation>"
-      ],
-      [
-        "UCL",
-        "I-<affiliation>"
-      ],
-      [
-        "Eastman",
-        "I-<affiliation>"
-      ],
-      [
-        "Dental",
-        "I-<affiliation>"
-      ],
-      [
-        "Institute",
-        "I-<affiliation>"
-      ],
-      [
-        ",",
-        "I-<affiliation>"
-      ],
-      [
-        "London",
-        "I-<affiliation>"
-      ],
-      [
-        ",",
-        "I-<affiliation>"
-      ],
-      [
-        "United",
-        "I-<affiliation>"
-      ],
-      [
-        "Kingdom",
-        "I-<affiliation>"
-      ],
-      [
-        "*",
-        "O"
       ],
       [
         "Corresponding",
