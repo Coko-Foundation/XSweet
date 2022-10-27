@@ -5,6 +5,7 @@ pdf=$1
 ## docker pull elifesciences/sciencebeam-parser
 ## docker run --rm  -p 8070:8070 elifesciences/sciencebeam-parser
 mkdir /tmp/sciencebeam-data
+cp applications/pdf2html/scripts/scb-data/response.json /tmp/sciencebeam-data/ 
 json=/tmp/sciencebeam-data/response.json
 curl --fail --show-error --output "${json}" --form "file=@${pdf}" --silent "http://172.17.0.2:8070/api/models/header?first_page=1&last_page=1&output_format=json"
 xml=$(echo "${pdf}"|grep -oP "[^\/]+$"|sed "s/[.]pdf/.xml/i")
