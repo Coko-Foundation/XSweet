@@ -34,6 +34,9 @@
 		      count(//alto:Page[count(alto:PrintSpace/alto:TextBlock[$cText2=string-join(alto:TextLine[2]/alto:String/@CONTENT,' ')]) &gt; 0]) &gt; 3">
 	<header-footer><xsl:value-of select="$cText2"/></header-footer>
       </xsl:when>
+      <xsl:when test="count(alto:TextLine) &gt; 9">
+ 	<xsl:apply-templates/>
+      </xsl:when>
       <xsl:when test="count(alto:TextLine) &gt; 0
 		      and matches(alto:TextLine[1]/alto:String[1]/@CONTENT,'^[a-z]{2}')">
  	<xsl:apply-templates/>

@@ -113,6 +113,7 @@
 	  </xsl:apply-templates>
 	</div>
       </xsl:when>
+      <!--complicated beast of a code follows that need to be tamed or converted or let it grow wild into machine-learning-->
       <xsl:when test="(count(alto:TextLine[count(alto:String) &gt; 7]) &lt; 1
 		      and 
                       ((count(alto:TextLine) &gt; 1 and count(alto:TextLine) &lt; 8
