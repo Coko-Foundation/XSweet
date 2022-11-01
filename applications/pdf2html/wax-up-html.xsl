@@ -62,7 +62,7 @@
 		       and preceding-sibling::*[2]
 		       ]" />
   <!--End of the instructions that handles page-break--> 
-  <xsl:template match="meta|link|table[@class]">
+  <xsl:template match="a|meta|link|table[@class]">
     <xsl:copy>
       <xsl:copy-of select="@*"/>
       <xsl:apply-templates />
@@ -70,19 +70,6 @@
   </xsl:template>
   <xsl:template match="span">
     <xsl:apply-templates />
-  </xsl:template>
-  <xsl:template match="span[matches(.,'^\[[0-9]+\]')]">
-    <xsl:variable name="bib" select="replace(.,'^\[([0-9]+)\].*$','$1')" />
-    <a href="#bib{$bib}">
-      <xsl:apply-templates />
-    </a>
-  </xsl:template>
-  <xsl:template match="span[ancestor::div[1]/preceding-sibling::*[matches(.,'^References')]
-		            and matches(.,'^[0-9]+[.]?$')]">
-    <xsl:variable name="bib" select="replace(.,'^([0-9]+)[.]?$','$1')" />
-    <a name="bib{$bib}">
-      <xsl:apply-templates />
-    </a>
   </xsl:template>
 
 </xsl:stylesheet>

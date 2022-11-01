@@ -18,6 +18,7 @@
     <xsw:transform>alto2html.xsl</xsw:transform>
     <xsw:transform>group-table-rows.xsl</xsw:transform>
     <xsw:transform>format.xsl</xsw:transform>
+    <xsw:transform>xlinks.xsl</xsw:transform>
     <xsw:transform>wax-up-html.xsl</xsw:transform>
   </xsl:variable>
 
