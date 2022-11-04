@@ -61,20 +61,24 @@
 							      or (count(alto:TextLine) &gt; 1 and count(alto:TextLine) &lt; 4)
 							      or count(alto:TextLine[number(@data-alto-above-space) &lt; 0]) &gt; 0
 							      or (local-name(.) = 'TextLine' and local-name(preceding-sibling::*[1]) = 'TextLine'
-							           and (number(preceding-sibling::*[1]/@WIDTH)+number(preceding-sibling::*[1]/@HPOS) &lt; 100))
+							           and (number(preceding-sibling::*[1]/@WIDTH)+number(preceding-sibling::*[1]/@HPOS) &lt; 100)
+								   and not(number(@HPOS) &gt; number(preceding-sibling::*[1]/@HPOS)+number(preceding-sibling::*[1]/@WIDTH)))
 							      or (number(@data-alto-above-space) &gt; -0.0001
 							           and local-name(.) = 'TextLine'
 							           and not(matches(alto:String[1]/@CONTENT,'^[a-z][a-z]'))
-								   and not(matches(preceding-sibling::*[1]/alto:String[last()]/@CONTENT,$lastwords))                                                                   and not(preceding-sibling::*[1]/*[last()][self::alto:SP]) and
-							      (
+								   and not(matches(preceding-sibling::*[1]/alto:String[last()]/@CONTENT,$lastwords))                                                                   and not(preceding-sibling::*[1]/*[last()][self::alto:SP])
+								   and not(number(@HPOS) &gt; number(preceding-sibling::*[1]/@HPOS)+number(preceding-sibling::*[1]/@WIDTH))
+								   and (
 							      (number(preceding-sibling::alto:TextLine[1]/@data-alto-above-space) &gt; 0
 							      and number(@data-alto-above-space) &gt; number(preceding-sibling::alto:TextLine[1]/@data-alto-above-space)+3)
 							      or (matches(alto:String[1]/@CONTENT,'^(\[)?[0-9][.]?(\])?$')
 							           and matches(preceding-sibling::alto:TextLine[1]/alto:String[1]/@CONTENT,'^(\[)?[0-9][.]?(\])?$')
 							           and matches(following-sibling::alto:TextLine[1]/alto:String[1]/@CONTENT,'^(\[)?[0-9][.]?(\])?$'))
 							      or //alto:TextStyle[@ID=current()/alto:String[1]/@STYLEREFS]/@FONTSTYLE='superscript'
-							      or not(fnc:most-frequent(alto:String/@STYLEREFS) = fnc:most-frequent(preceding-sibling::alto:TextLine[1]/alto:String/@STYLEREFS)) and not(matches(//alto:TextStyle[@ID=fnc:most-frequent(current()/alto:String[1]/@STYLEREFS)][1]/@FONTSTYLE,'^(bold|italic)'))
-	  						      or (number(@data-alto-above-space) &gt; fnc:avg(../alto:TextLine/@data-alto-above-space[(.) &gt; 0])+0.1)
+							      or not(fnc:most-frequent(alto:String/@STYLEREFS) = fnc:most-frequent(preceding-sibling::alto:TextLine[1]/alto:String/@STYLEREFS))
+							         and not(matches(//alto:TextStyle[@ID=fnc:most-frequent(current()/alto:String[1]/@STYLEREFS)][1]/@FONTSTYLE,'^(bold|italic)'))
+	  						      or (count(../alto:TextLine/@data-alto-above-space[number(.) &gt; 0]) &gt; 2
+							          and number(@data-alto-above-space) &gt; fnc:avg(../alto:TextLine/@data-alto-above-space[number(.) &gt; 0])+5)
 							      or (number(@HPOS) &lt; number(preceding-sibling::alto:TextLine[1]/@HPOS)-5
 							           and number(@HPOS) &lt; number(following-sibling::alto:TextLine[1]/@HPOS)-5)
 							      or (number(@HPOS) &gt; number(preceding-sibling::alto:TextLine[1]/@HPOS)+5
