@@ -114,7 +114,7 @@
 	</div>
       </xsl:when>
       <!--complicated beast of a code follows that need to be tamed or converted or let it grow wild into machine-learning-->
-      <xsl:when test="(count(alto:TextLine[count(alto:String) &gt; 7]) &lt; 1
+      <xsl:when test="(count(alto:TextLine[count(alto:String[not(matches(@CONTENT,'^([0-9]*[.])?[0-9]+$'))]) &gt; 7]) &lt; 1
 		      and 
                       ((count(alto:TextLine) &gt; 1 and count(alto:TextLine) &lt; 8
 		         and count(alto:TextLine[number(@data-alto-above-space) &lt; 0]) &gt; 0)
@@ -131,7 +131,7 @@
 	                and (number(alto:TextLine[2]/@HPOS) &lt;= number(alto:TextLine[3]/@HPOS))
 		        and (number(alto:TextLine[3]/alto:String[last()]/@HPOS) &lt; number(alto:TextLine[4]/@HPOS)))
 		      or (count(alto:TextLine) = 1
-		          and count(alto:TextLine[1]/alto:String[matches(@CONTENT,'^[0-9]?[.]?[0-9]+')]) &gt; 2)
+		          and count(alto:TextLine[1]/alto:String[matches(@CONTENT,'^([0-9]*[.])?[0-9]+$')]) &gt; 2)
 		      ))">
 	<tr class="{descendant::alto:String[position()=last() and not(matches(@CONTENT,'^([0-9]+[.])?[0-9]+$'))]/@STYLEREFS}">
 	  <xsl:if test="preceding-sibling::*[1]/@HPOS">
