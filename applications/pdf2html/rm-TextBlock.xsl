@@ -42,7 +42,6 @@
 	    <xsl:apply-templates select="current-group()" />
 	  </alto:TextBlock>
 	</xsl:for-each-group>
- 	<xsl:apply-templates/>
       </xsl:when>
       <xsl:when test="count(alto:TextLine) &gt; 9">
  	<xsl:apply-templates/>
