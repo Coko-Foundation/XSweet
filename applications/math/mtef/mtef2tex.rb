@@ -26,9 +26,11 @@ end
 Dir.foreach(binaryWmfPath) do |filename|
     if filename.end_with?(".wmf")
         binaryFile = "#{binaryWmfPath}/#{filename}"
-        texFile = "#{outXMLDir}/#{filename.sub! '.wmf' , '.xml'}"
-        xml = Mathtype::Converter.new(binaryFile).to_xml
-        File.open(texFile, 'w') { |file| file.write(xml) }
+        if File.readlines(binaryFile).any?{|l|l['MathType']}        
+            texFile = "#{outXMLDir}/#{filename.sub! '.wmf' , '.xml'}"
+            xml = Mathtype::Converter.new(binaryFile).to_xml
+            File.open(texFile, 'w') { |file| file.write(xml) }
+        end
     end
 end
 
