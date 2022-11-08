@@ -96,8 +96,10 @@
 		                                           count(preceding-sibling::alto:String[matches(@CONTENT,'http')]) &lt; 1 
 		                                           and not(matches(@CONTENT,'http'))
 							   and matches(@CONTENT,$operators)]) &gt; 0
-		           or count(alto:TextLine/alto:String[matches(@CONTENT,'^[^0-9,.*∗-]$')]) &gt; 3)
-		      ">
+		           or count(alto:TextLine/alto:String[matches(@CONTENT,'^[^0-9,.*∗-]$')]) &gt; 3
+			   or (count(alto:TextLine/alto:String) &gt; 2
+			        and count(alto:TextLine/alto:String[string-length(@CONTENT) &gt; 1]) = 0)
+			  )">
 	<div data-alto-mode="math">
 	  <xsl:if test="preceding-sibling::*[1]/@HPOS">
 	    <xsl:attribute name="pHPOS" select="$pHPOS" />
@@ -133,7 +135,7 @@
 		      or (count(alto:TextLine) = 1
 		          and count(alto:TextLine[1]/alto:String[matches(@CONTENT,'^([0-9]*[.])?[0-9]+$')]) &gt; 2)
 		      ))">
-	<tr class="{descendant::alto:String[position()=last() and not(matches(@CONTENT,'^([0-9]+[.])?[0-9]+$'))]/@STYLEREFS}">
+	<tr class="functx:most-frequent(alto:TextLine/alto:String/@STYLEREFS)">
 	  <xsl:if test="preceding-sibling::*[1]/@HPOS">
 	    <xsl:attribute name="pHPOS" select="$pHPOS" />
 	  </xsl:if>
@@ -170,9 +172,11 @@
 
   <xsl:template match="alto:TextLine">
     <xsl:param name="alto-info" />
-    <xsl:param name="pHPOS" select="(preceding-sibling::*[1]/@HPOS) + (preceding-sibling::*[1]/@WIDTH)"/>
+    <xsl:param name="HPOS" select="number(@HPOS)"/>
+    <xsl:param name="pHPOS" select="number(preceding-sibling::*[1]/@HPOS)"/>
     <xsl:choose>
       <xsl:when test="$alto-info='table'">
+	<!--Depending on relative HPOS values table cells must be decided-->
 	<td>
 	  <xsl:if test="@STYLEREFS">
 	    <xsl:attribute name="class">
@@ -344,5 +348,27 @@
 		'(\.|\[|\]|\\|\||\-|\^|\$|\?|\*|\+|\{|\}|\(|\))','\\$1')
 		"
         />
+  </xsl:function>
+  <xsl:function name="functx:most-frequent">
+    <xsl:param name="tag"/>
+    <xsl:choose>
+      <xsl:when test="$tag">
+	<xsl:variable name="items">
+	  <items>
+	    <xsl:for-each select="distinct-values($tag)">
+	      <xsl:variable name="this" select="."/>
+	      <item count="{count($tag[.=$this])}">
+		<xsl:value-of select="."/>
+	      </item>
+	    </xsl:for-each>
+	  </items>
+	</xsl:variable>
+	<xsl:variable name="max" select="max($items//alto:item/@count)"/>
+	<xsl:value-of select="$items//alto:item[@count=$max][1]" />
+      </xsl:when>
+      <xsl:otherwise>
+	<xsl:text>???</xsl:text>
+      </xsl:otherwise>
+    </xsl:choose>
   </xsl:function>
 </xsl:stylesheet>

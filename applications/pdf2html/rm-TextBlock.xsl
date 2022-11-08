@@ -34,6 +34,16 @@
 		      count(//alto:Page[count(alto:PrintSpace/alto:TextBlock[$cText2=string-join(alto:TextLine[2]/alto:String/@CONTENT,' ')]) &gt; 0]) &gt; 3">
 	<header-footer><xsl:value-of select="$cText2"/></header-footer>
       </xsl:when>
+      <xsl:when test="count(alto:TextLine[preceding-sibling::*[1][local-name(.)='TextLine']
+		                           and number(@HPOS) &lt; number(preceding-sibling::*[1]/@HPOS)-100]) &gt; 0">
+	<xsl:for-each-group select="*" group-starting-with="*[position() = 0
+							    or number(@HPOS) &lt; number(preceding-sibling::*[1]/@HPOS)-10]">
+	  <alto:TextBlock>
+	    <xsl:apply-templates select="current-group()" />
+	  </alto:TextBlock>
+	</xsl:for-each-group>
+ 	<xsl:apply-templates/>
+      </xsl:when>
       <xsl:when test="count(alto:TextLine) &gt; 9">
  	<xsl:apply-templates/>
       </xsl:when>
@@ -42,17 +52,17 @@
  	<xsl:apply-templates/>
       </xsl:when>
       <xsl:when test="(number(alto:TextLine[1]/@HPOS) &lt;= number(alto:TextLine[2]/@HPOS)
-		         and number(alto:TextLine[2]/@HPOS) &lt; number(alto:TextLine[3]/@HPOS))
+		      and number(alto:TextLine[2]/@HPOS) &lt; number(alto:TextLine[3]/@HPOS))
 		      or (number(alto:TextLine[1]/@HPOS) &lt;= number(alto:TextLine[2]/@HPOS)
-		            and number(alto:TextLine[2]/@HPOS) &lt;= number(alto:TextLine[3]/@HPOS)
-			    and number(alto:TextLine[3]/@HPOS) &lt; number(alto:TextLine[4]/@HPOS))
+		      and number(alto:TextLine[2]/@HPOS) &lt;= number(alto:TextLine[3]/@HPOS)
+		      and number(alto:TextLine[3]/@HPOS) &lt; number(alto:TextLine[4]/@HPOS))
 		      or (count(alto:TextLine) &gt; 1 and count(alto:TextLine) &lt; 4)
 		      or (count(alto:TextLine) = 1 and count(alto:TextLine[1]/alto:String) &lt; 6
-			  and count(preceding-sibling::*[1]/alto:TextLine[1]/alto:String) &lt; 6)
+		      and count(preceding-sibling::*[1]/alto:TextLine[1]/alto:String) &lt; 6)
 		      or (count(alto:TextLine) = 1 and count(alto:TextLine[1]/alto:String) = 1
-		          and matches(alto:TextLine[1]/alto:String[1]/@CONTENT,'^(http|[a-z]+[.][a-z]+/)'))
+		      and matches(alto:TextLine[1]/alto:String[1]/@CONTENT,'^(http|[a-z]+[.][a-z]+/)'))
 		      or (count(alto:TextLine) = 1
-		           and //alto:TextStyle[@ID=fnc:most-frequent(current()/alto:TextLine[1]/alto:String/@STYLEREFS)]/@FONTSTYLE='bold')
+		      and //alto:TextStyle[@ID=fnc:most-frequent(current()/alto:TextLine[1]/alto:String/@STYLEREFS)]/@FONTSTYLE='bold')
 		      ">
 	<xsl:copy>
 	  <xsl:copy-of select="@*"/>
@@ -61,7 +71,7 @@
       </xsl:when>
       <xsl:otherwise>
 	<xsl:apply-templates/>
-       </xsl:otherwise>
+      </xsl:otherwise>
     </xsl:choose>
   </xsl:template>
   <xsl:template match="alto:TextLine[position() = 1
@@ -95,7 +105,7 @@
     </xsl:copy>
   </xsl:template>
 
-    <xsl:function name="fnc:most-frequent">
+  <xsl:function name="fnc:most-frequent">
     <xsl:param name="tag"/>
     <xsl:choose>
       <xsl:when test="$tag">
