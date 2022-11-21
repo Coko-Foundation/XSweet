@@ -8,9 +8,13 @@
   <xsl:output method="xml" indent="no" omit-xml-declaration="yes"/>
   <xsl:preserve-space elements="*"/>
 
+  <xsl:param name="col" />
+  
   <xsl:variable name="transformation-sequence">
     <xsw:transform>rm-empty-TextBlock.xsl</xsw:transform>
-    <!--xsw:transform>sort-vpos-TextBlock.xsl</xsw:transform-->
+    <xsl:if test="$col">
+      <xsw:transform>sort-vpos-TextBlock.xsl</xsw:transform>
+    </xsl:if>
     <xsw:transform>vpos-TextBlock.xsl</xsw:transform>
     <xsw:transform>rm-TextBlock.xsl</xsw:transform>
     <xsw:transform>above-space-TextLine.xsl</xsw:transform>
