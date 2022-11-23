@@ -29,9 +29,7 @@
 	<sub><xsl:apply-templates /></sub>
       </xsl:when>
       <xsl:otherwise>
-	<xsl:copy>
-	  <xsl:apply-templates />
-	</xsl:copy>
+	<xsl:apply-templates />
       </xsl:otherwise>
     </xsl:choose>
   </xsl:template>

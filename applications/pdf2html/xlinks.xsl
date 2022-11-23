@@ -11,38 +11,60 @@
       <xsl:apply-templates select="node()|*|@*" />
     </xsl:copy>
   </xsl:template>
-  <xsl:param name="author-pattern" as="xs:string">(\p{Lu}[\p{L}-]+)( et al.)?, ([0-9]{4})</xsl:param>
 
-  <!--xsl:mode on-no-match="shallow-copy"/-->
-
-  <xsl:template match="text()" priority="10">
-    <xsl:analyze-string select="." regex="Section\s(\d+)|Figure\s(\d+)|Table\s(\d+)|Equation\s(\d+)|\[(\d+)\]">
+  <xsl:param name="au-rgxp" as="xs:string">([A-Z][a-z-]+)(\s+et al[.],?)?\s+(?:\()?((?:17|18|19|20|21)[0-9][0-9])(?:\))?</xsl:param>
+  <xsl:param name="sec-rgxp" as="xs:string">Section\s(\d+)</xsl:param>
+  <xsl:param name="fig-rgxp" as="xs:string">Figure\s(\d+)</xsl:param>
+  <xsl:param name="tbl-rgxp" as="xs:string">Table\s(\d+)</xsl:param>
+  <xsl:param name="eqn-rgxp" as="xs:string">Equation\s(\d+)|\[(\d+)\]</xsl:param>
+  <xsl:param name="para-rgxp">
+    <text-patterns>
+      <sec>Section\s(\d+)</sec>
+      <fig>Figure\s(\d+)</fig>
+      <tbl>Table\s(\d+)</tbl>
+      <eqn>Equation\s(\d+)</eqn>    
+      <bib>\[(\d+)\]</bib>    
+      <au>([A-Z][a-z-]+)(\s+et al[.],?)?\s+(?:\()?((?:17|18|19|20|21)[0-9][0-9])(?:\))?</au>
+    </text-patterns>
+  </xsl:param>
+  <xsl:param name="bib-rgxp">
+    <text-patterns>
+      <brkno>^(?:\[)?([0-9]+[a-z]?)(?:\]|[.])?\s+</brkno>
+    </text-patterns>
+  </xsl:param>
+  <xsl:template match="div[not(preceding-sibling::*[matches(.,'^References')])]/text()" priority="10">
+    <xsl:analyze-string select="." regex="{string-join($para-rgxp/text-patterns/*,'|')}">
       <xsl:matching-substring>
 	<xsl:choose>
-	  <xsl:when test="matches(.,'Section\s(\d+)')" >
+	  <xsl:when test="matches(.,$para-rgxp/text-patterns/sec)" >
 	    <a href="#sec{regex-group(1)}">
 	      <xsl:value-of select="."/>     
 	    </a>
 	  </xsl:when>
-	  <xsl:when test="matches(.,'Figure\s(\d+)')" >
+	  <xsl:when test="matches(.,$para-rgxp/text-patterns/fig)" >
 	    <a href="#fig{regex-group(2)}">
 	      <xsl:value-of select="."/>     
-	    </a>       
+	    </a>
 	  </xsl:when>
-	  <xsl:when test="matches(.,'Table\s(\d+)')" >
+	  <xsl:when test="matches(.,$para-rgxp/text-patterns/tbl)" >
 	    <a href="#tbl{regex-group(3)}">
 	      <xsl:value-of select="."/>     
 	    </a>       
 	  </xsl:when>
-	  <xsl:when test="matches(.,'Equation\s(\d+)')" >
-	    <a href="#eq{regex-group(4)}">
+	  <xsl:when test="matches(.,$para-rgxp/text-patterns/eqn)" >
+	    <a href="#eqn{regex-group(4)}">
 	      <xsl:value-of select="."/>     
-	    </a>       
+	    </a>
 	  </xsl:when>
-	  <xsl:when test="matches(.,'\[(\d+)\]')" >
+	  <xsl:when test="matches(.,$para-rgxp/text-patterns/bib)" >
 	    <a href="#bib{regex-group(5)}">
 	      <xsl:value-of select="."/>     
-	    </a>       
+	    </a>
+	  </xsl:when>
+	  <xsl:when test="matches(.,$para-rgxp/text-patterns/au)" >
+	    <a href="#bib{regex-group(6)}{regex-group(8)}">
+	      <xsl:value-of select="."/>
+	    </a>
 	  </xsl:when>
 	  <xsl:otherwise>
 	    <xsl:value-of select="."/>
@@ -50,24 +72,32 @@
 	</xsl:choose>
       </xsl:matching-substring>
       <xsl:non-matching-substring>
-	<xsl:apply-templates select="analyze-string(., $author-pattern)" mode="wrap-authors"/>
+	<xsl:value-of select="."/>
       </xsl:non-matching-substring>
     </xsl:analyze-string>
   </xsl:template>
   
-  <xsl:template match="fn:match" mode="wraping-authors">
-    <a href="#bib{fn:group[@nr = 1]}{fn:group[@nr = 3]}">
-      <xsl:apply-templates mode="#current"/>
-    </a>
+  <xsl:template match="div[preceding-sibling::*[matches(.,'^References')]
+		       and matches(.,string-join($bib-rgxp/text-patterns/*,'|'))]/text()">
+    <xsl:analyze-string select="." regex="{string-join($bib-rgxp/text-patterns/*,'|')}">
+      <xsl:matching-substring>
+	<xsl:choose>
+	  <xsl:when test="matches(.,$bib-rgxp/text-patterns/brkno)" >
+	    <a name="bib{regex-group(1)}">
+	      <xsl:value-of select="."/>     
+	    </a>
+	  </xsl:when>
+	  <xsl:otherwise>
+	    <xsl:value-of select="."/>
+	  </xsl:otherwise>
+	</xsl:choose>
+      </xsl:matching-substring>
+      <xsl:non-matching-substring>
+	<xsl:value-of select="."/>
+      </xsl:non-matching-substring>
+    </xsl:analyze-string>
   </xsl:template>
 
-  <xsl:template match="span[ancestor::div[1]/preceding-sibling::*[matches(.,'^References')]
-		       and matches(.,'^[0-9]+[.]?$')]">
-    <xsl:variable name="bib" select="replace(.,'^([0-9]+)[.]?$','$1')" />
-    <a name="bib{$bib}">
-      <xsl:apply-templates />
-    </a>
-  </xsl:template>
   <!--
       <xsl:template match="span[matches(.,'^\[[0-9]+\]')]">
       <xsl:variable name="bib" select="replace(.,'^\[([0-9]+)\].*$','$1')" />
