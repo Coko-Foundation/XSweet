@@ -17,14 +17,18 @@
       <sec>Section\s(\d+)</sec>
       <fig>Figure\s(\d+)</fig>
       <tbl>Table\s(\d+)</tbl>
-      <eqn>Equation\s(\d+)</eqn>    
-      <bib>\[(\d+)\]</bib>    
+      <eqn>Equation\s(\d+)</eqn>
+      <bib>\[(\d+)\]</bib>
       <au>([A-Z][a-z-]+)(\s+et al[.],?)?\s+(?:\()?((?:17|18|19|20|21)[0-9][0-9])(?:\))?</au>
+      <www>http://(.*)</www>
     </text-patterns>
   </xsl:param>
   <xsl:param name="bib-rgxp">
     <text-patterns>
       <brkno>^(?:\[)?([0-9]+[a-z]?)(?:\]|[.])?\s+</brkno>
+      <doi>doi:(.*)</doi>
+      <www>http://(.*)</www>
+      <brkunno>(\p{Lu}[\p{L}-]+)(.*)\s+\(([0-9]{4})\)</brkunno>
     </text-patterns>
   </xsl:param>
   <xsl:template match="div[not(preceding-sibling::*[matches(.,'^References')])]/text()" priority="10">
@@ -61,6 +65,11 @@
 	      <xsl:value-of select="."/>
 	    </a>
 	  </xsl:when>
+	  <xsl:when test="matches(.,$para-rgxp/text-patterns/www)" >
+	    <a href="http:{regex-group(9)}">
+	      <xsl:value-of select="."/>
+	    </a>
+	  </xsl:when>
 	  <xsl:otherwise>
 	    <xsl:value-of select="."/>
 	  </xsl:otherwise>
@@ -71,14 +80,30 @@
       </xsl:non-matching-substring>
     </xsl:analyze-string>
   </xsl:template>
-  
+
   <xsl:template match="div[preceding-sibling::*[matches(.,'^References')]
-		       and matches(.,string-join($bib-rgxp/text-patterns/*,'|'))]/text()">
+		       and matches(.,string-join($bib-rgxp/text-patterns/*,'|'))
+		       ]/text()" priority="10">
     <xsl:analyze-string select="." regex="{string-join($bib-rgxp/text-patterns/*,'|')}">
       <xsl:matching-substring>
 	<xsl:choose>
 	  <xsl:when test="matches(.,$bib-rgxp/text-patterns/brkno)" >
 	    <a name="bib{regex-group(1)}">
+	      <xsl:value-of select="."/>     
+	    </a>
+	  </xsl:when>
+	  <xsl:when test="matches(.,$bib-rgxp/text-patterns/brkunno)" >
+	    <a name="bib{regex-group(4)}{regex-group(6)}">
+	      <xsl:value-of select="."/>     
+	    </a>
+	  </xsl:when>
+	  <xsl:when test="matches(.,$bib-rgxp/text-patterns/doi)" >
+	    <a href="http://doi.org/{regex-group(2)}">
+	      <xsl:value-of select="."/>     
+	    </a>
+	  </xsl:when>
+	  <xsl:when test="matches(.,$bib-rgxp/text-patterns/www)" >
+	    <a href="http:{regex-group(3)}">
 	      <xsl:value-of select="."/>     
 	    </a>
 	  </xsl:when>
