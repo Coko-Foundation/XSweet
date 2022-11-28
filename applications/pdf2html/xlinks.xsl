@@ -12,11 +12,6 @@
     </xsl:copy>
   </xsl:template>
 
-  <xsl:param name="au-rgxp" as="xs:string">([A-Z][a-z-]+)(\s+et al[.],?)?\s+(?:\()?((?:17|18|19|20|21)[0-9][0-9])(?:\))?</xsl:param>
-  <xsl:param name="sec-rgxp" as="xs:string">Section\s(\d+)</xsl:param>
-  <xsl:param name="fig-rgxp" as="xs:string">Figure\s(\d+)</xsl:param>
-  <xsl:param name="tbl-rgxp" as="xs:string">Table\s(\d+)</xsl:param>
-  <xsl:param name="eqn-rgxp" as="xs:string">Equation\s(\d+)|\[(\d+)\]</xsl:param>
   <xsl:param name="para-rgxp">
     <text-patterns>
       <sec>Section\s(\d+)</sec>
