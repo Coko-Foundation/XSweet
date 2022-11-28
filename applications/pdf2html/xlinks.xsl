@@ -66,7 +66,7 @@
 	    </a>
 	  </xsl:when>
 	  <xsl:when test="matches(.,$para-rgxp/text-patterns/www)" >
-	    <a href="http:{regex-group(9)}">
+	    <a href="http://{regex-group(9)}">
 	      <xsl:value-of select="."/>
 	    </a>
 	  </xsl:when>
