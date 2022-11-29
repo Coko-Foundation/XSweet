@@ -4,6 +4,7 @@
 		xmlns:xs="http://www.w3.org/2001/XMLSchema"
 		xmlns:fn="http://www.w3.org/2005/xpath-functions"
 		xmlns:xsw="http://coko.foundation/xsweet"
+		xmlns:fnc="http://www.xsweet.org/2022/ext"
 		exclude-result-prefixes="#all">
   <xsl:output method="xhtml" />
   <xsl:template match="/|node()|*|@*">
@@ -18,8 +19,9 @@
       <fig>Figure\s(\d+)</fig>
       <tbl>Table\s(\d+)</tbl>
       <eqn>Equation\s(\d+)</eqn>
-      <bib>\[(\d+)\]</bib>
-      <au>([A-Z][a-z-]+)(\s+et al[.],?)?\s+(?:\()?((?:17|18|19|20|21)[0-9][0-9])(?:\))?</au>
+      <bib>\[(\d[\d, -]*)\]</bib>
+      <name-date-direct>([A-Z][a-z-]+(?:\s+et al[.])?\s+\((?:17|18|19|20|21)[0-9][0-9]\))</name-date-direct>
+      <name-date-implicit>([A-Z][a-z-]+(?:\s+et al[.])?,\s+(?:17|18|19|20|21)[0-9][0-9])</name-date-implicit>
       <www>http://(.*)</www>
     </text-patterns>
   </xsl:param>
@@ -56,12 +58,25 @@
 	    </a>
 	  </xsl:when>
 	  <xsl:when test="matches(.,$para-rgxp/text-patterns/bib)" >
-	    <a href="#bib{regex-group(5)}">
-	      <xsl:value-of select="."/>     
+	    <xsl:text>[</xsl:text>
+	    <xsl:copy-of select="fnc:get-anchors(regex-group(5),'#bib')"/>
+	    <xsl:text>]</xsl:text>
+	  </xsl:when>
+	  <xsl:when test="matches(.,$para-rgxp/text-patterns/name-date-direct)" >	    
+	    <a>
+	      <xsl:attribute name="href">
+		<xsl:text>#bib</xsl:text>
+		<xsl:value-of select="replace(replace(regex-group(6),'[^A-Za-z0-9]',''),'etal','')"/>
+	      </xsl:attribute>
+	      <xsl:value-of select="."/>
 	    </a>
 	  </xsl:when>
-	  <xsl:when test="matches(.,$para-rgxp/text-patterns/au)" >
-	    <a href="#bib{regex-group(6)}{regex-group(8)}">
+	  <xsl:when test="matches(.,$para-rgxp/text-patterns/name-date-implicit)"> 
+	    <a>
+	      <xsl:attribute name="href">
+		<xsl:text>#bib</xsl:text>
+		<xsl:value-of select="replace(replace(regex-group(7),'[^A-Za-z0-9]',''),'etal','')"/>
+	      </xsl:attribute>
 	      <xsl:value-of select="."/>
 	    </a>
 	  </xsl:when>
@@ -137,5 +152,40 @@
       </a>
       </xsl:template>
   -->
+  <xsl:function name="fnc:get-anchors">
+    <xsl:param name="text" />
+    <xsl:param name="prefix" />
+    <span class="xref">
+      <xsl:for-each select="tokenize(normalize-space($text), ',\s*')">
+        <a>
+	  <xsl:attribute name="href">
+	    <xsl:value-of select="fnc:get-xids(.,$prefix)"/>
+	  </xsl:attribute>
+	  <xsl:value-of select="."/>
+	</a>
+	<xsl:if test="position() != last()">, </xsl:if>
+      </xsl:for-each>
+    </span>
+  </xsl:function>
+
+  <xsl:function name="fnc:get-xids">
+    <xsl:param name="text" />
+    <xsl:param name="prefix" />
+    <xsl:choose>
+      <xsl:when test="count(tokenize(normalize-space($text),'[-]')) &gt; 1">
+	<xsl:for-each select="xs:integer(tokenize(normalize-space($text),'[-]')[0]) to xs:integer(tokenize(normalize-space($text),'[-]')[1])">
+	  <xsl:value-of select="$prefix"/>
+	  <xsl:value-of select="."/>
+	  <xsl:if test="position() != last()">
+	    <xsl:text> </xsl:text>
+	  </xsl:if>
+	</xsl:for-each>
+      </xsl:when>
+      <xsl:otherwise>
+	<xsl:value-of select="$prefix"/>
+	<xsl:value-of select="$text"/>
+      </xsl:otherwise>
+    </xsl:choose>
+  </xsl:function>
 
 </xsl:stylesheet>
