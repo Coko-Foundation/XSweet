@@ -96,6 +96,12 @@
     </xsl:analyze-string>
   </xsl:template>
 
+  <xsl:template match="div[preceding-sibling::*[matches(.,'^References')]]/b[position() = 1]/text()[matches(.,'^(?:\[)?([0-9]+)[.]?(?:\])?$')]" priority="100">
+    <xsl:param name="no" select="replace(.,'^(?:\[)?([0-9]+)[.]?(?:\])?$','$1')"/>
+    <a name="bib{$no}">
+      <xsl:value-of select="."/>
+    </a>
+  </xsl:template>
   <xsl:template match="div[preceding-sibling::*[matches(.,'^References')]
 		       and matches(.,string-join($bib-rgxp/text-patterns/*,'|'))
 		       ]/text()" priority="10">
