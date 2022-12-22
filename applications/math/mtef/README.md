@@ -1,5 +1,12 @@
 # XSLT scripts for converting MTEF MathType Equations XML format to OMML (Microsoft XML format for Math Equations) or LaTeX
 
+
+Inserts MathType OLE's MTEF XML into imagedata element in `document.xml` and outputs it to STDOUT
+
+```
+./mtef4docx.rb path-to-unzipped-docx-folder/ 
+```
+
 Steps for running script (Linux):
 
 1. `gem install mathtype`

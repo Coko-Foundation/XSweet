@@ -43,6 +43,5 @@ if mt then
     #puts mtObject[target]
     object.children = mtObject[target].gsub(/<\?[^<>]+>/,"")
   end
-  puts doc.to_xml
-  
+  puts doc.to_xml  
 end
