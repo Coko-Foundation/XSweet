@@ -9,7 +9,7 @@
     <xsl:variable name="id" select="@r:id"/>
     <xsl:variable name="filename" select="$rels/Relationships/Relationship/@Target[@Id=$id]"/>
     <mtef:math>
-      <xsl:apply-templates select="$mtef[$filename]"/>
+      <xsl:copy-of select="parse-xml($mtef[$filename])"/>
     </mtef:math>
   </xsl:template>  
 </xsl:stylesheet>
