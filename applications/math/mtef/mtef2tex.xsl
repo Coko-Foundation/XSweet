@@ -12,9 +12,9 @@
   <xsl:strip-space elements="*" />
 
   <xsl:template match="root">
-    <tex>
+    <math>
       <xsl:apply-templates/>
-    </tex>
+    </math>
   </xsl:template>
   
   <xsl:template match="mtef/descendant::*[descendant::char]">
@@ -27,15 +27,15 @@
   <xsl:template match="slot[options and count(*) = 1]" />
 
   <xsl:template match="mtef">
-    <xsl:text>$</xsl:text>
-    <xsl:apply-templates select="pile | slot"/>
-    <xsl:text>$</xsl:text>
+    <tex display="inline">
+      <xsl:apply-templates select="pile | slot"/>
+    </tex>
   </xsl:template>
 
   <xsl:template match="mtef[equation_options = 'block']">
-    <xsl:text>$$</xsl:text>
-    <xsl:apply-templates select="pile | slot"/>
-    <xsl:text>$$</xsl:text>
+    <tex display="block">
+      <xsl:apply-templates select="pile | slot"/>
+    </tex>
   </xsl:template>
 
   <xsl:include href="tex/char.xsl" />
