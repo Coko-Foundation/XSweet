@@ -23,7 +23,8 @@
       <xsl:when test="@type != 'bullet'">
         <ol type="{@type}">
           <xsl:for-each-group select="*" group-starting-with="p">
-            <li>
+            <xsl:variable name="liOrderedListPosition" select="position()" />
+            <li data-listnumber="{$liOrderedListPosition}">
               <xsl:apply-templates select="current-group()"/>
             </li>
           </xsl:for-each-group>
@@ -32,7 +33,8 @@
       <xsl:otherwise>
         <ul>
           <xsl:for-each-group select="*" group-starting-with="p">
-            <li>
+            <xsl:variable name="liUnorderedListPosition" select="position()" />
+            <li data-listnumber="{$liUnorderedListPosition}">
               <xsl:apply-templates select="current-group()"/>
             </li>
           </xsl:for-each-group>
