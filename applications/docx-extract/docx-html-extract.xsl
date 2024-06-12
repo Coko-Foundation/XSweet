@@ -192,6 +192,10 @@
 
   <xsl:template match="w:p">
     <p>
+      <!-- Copying a pBdr element and binding to data-style=border -->
+      <xsl:for-each select="w:pPr/w:pBdr">
+        <xsl:attribute name="data-style"><xsl:text>border</xsl:text></xsl:attribute>
+      </xsl:for-each>
       <!-- Copying a named style binding to @class -->
       <xsl:for-each select="w:pPr/w:pStyle">
         <!-- strip periods, colons and non-XML name chars (this includes spaces) -->
